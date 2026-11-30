@@ -2060,13 +2060,18 @@ return ids;
         '<span class="bv">' + val + '</span></div>';
     }
     var APP_URL = "https://cimomu.github.io/H-P/";
+    /* 結果シェア専用URL：OGP／Twitter Cardを持たない中継ページ。
+       本体URLを直接シェアするとXでカード（サムネ）が出てポスター画像を
+       添付できなくなるため、シェア時だけこちらを使う。本体のOGPは
+       告知用に残す。「リンクをコピー」は本体URLのまま。 */
+    var SHARE_URL = "https://cimomu.github.io/H-P/go.html";
     function shareText() {
 /* 詳細（メンバー名・曲名）はポスター画像が担う。投稿文は短文＋リンクのみでXの文字数制限に収める */
 return [
 "私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
 "あなたも歴代ハロプロメンバーでユニットを組んでみて👇",
 "#ハロプロユニットガチャ #ハロプロ",
-APP_URL
+SHARE_URL
 ].join("\n");
 }
     /* Web Share API用：URLは url パラメータで別に渡すため本文には含めない（重複防止） */
@@ -2481,7 +2486,7 @@ list.appendChild(d);
        X投稿の経路では使わない。 */
     function refreshXLink() {
       var el = $("xBtn");
-      if (el) el.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareTextShort()) + "&url=" + encodeURIComponent(APP_URL);
+      if (el) el.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareTextShort()) + "&url=" + encodeURIComponent(SHARE_URL);
     }
     refreshXLink();
     function openShare() {
