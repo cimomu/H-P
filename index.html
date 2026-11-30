@@ -1,0 +1,2010 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ハロプロ ユニットガチャ</title>
+    <meta name="description" content="歴代ハロプロメンバー11人をガチャで引いて、ソロ・デュオ・トリオ・5人組のドリーム編成とセットリストを作るファンアプリ。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ハロプロ ユニットガチャ" />
+    <meta property="og:title" content="ハロプロ ユニットガチャ" />
+    <meta property="og:description" content="歴代ハロプロメンバー11人をガチャで引いて、ソロ・デュオ・トリオ・5人組のドリーム編成とセットリストを作ろう！" />
+    <meta property="og:url" content="https://cimomu.github.io/H-P/" />
+    <meta property="og:image" content="https://muse.ai/s/haropuro-yunitutogatiya-cy6xfxhxtxsxf3xhxa/f4GFIavzzYmqqxyuH6FJYdOC8hCy2iEUSzg_pDtiVnw/assets/ogp.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ハロプロ ユニットガチャ ― 私のドリーム編成＆セットリスト" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ハロプロ ユニットガチャ" />
+    <meta name="twitter:description" content="歴代ハロプロメンバー11人をガチャで引いて、ソロ・デュオ・トリオ・5人組のドリーム編成とセットリストを作ろう！" />
+    <meta name="twitter:image" content="https://muse.ai/s/haropuro-yunitutogatiya-cy6xfxhxtxsxf3xhxa/f4GFIavzzYmqqxyuH6FJYdOC8hCy2iEUSzg_pDtiVnw/assets/ogp.jpg" />
+    <meta name="twitter:image:alt" content="ハロプロ ユニットガチャ ― 私のドリーム編成＆セットリスト" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light dark;
+        --bg: #fdfbfc;
+        --surface: #ffffff;
+        --surface2: #f6eef2;
+        --ink: #2b1220;
+        --ink2: #6d5561;
+        --line: #ecdde4;
+        --accent: #e6007e;
+        --accent-ink: #ffffff;
+        --accent-soft: #fde3f1;
+        --gold: #d9930d;
+        --gold-soft: #fdf3d7;
+        --teal: #0e9594;
+        --teal-soft: #ddf3f2;
+        --good: #1d9e57;
+        --shadow: 0 2px 10px rgba(120, 20, 70, .08);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171017;
+          --surface: #241a22;
+          --surface2: #2e212b;
+          --ink: #f7ecf2;
+          --ink2: #c4a9b8;
+          --line: #45303f;
+          --accent: #ff4da6;
+          --accent-soft: #452035;
+          --gold: #f0b93e;
+          --gold-soft: #453a17;
+          --teal: #3ec6c4;
+          --teal-soft: #173d3d;
+          --shadow: 0 2px 10px rgba(0,0,0,.35);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+        line-height: 1.6;
+      }
+      main { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+      h1 { font-size: 1.65rem; font-weight: 800; margin: 0; letter-spacing: .02em; }
+      h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 4px; }
+      h3 { font-size: 1.02rem; font-weight: 800; margin: 0; }
+      p { margin: 0; }
+      .small { font-size: .82rem; color: var(--ink2); }
+      .lead { color: var(--ink2); margin-top: 6px; font-size: .95rem; }
+
+      .hero { padding: 26px 0 6px; }
+      .hero .kicker {
+        display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .14em;
+        color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; padding: 2px 12px;
+      }
+      .hero h1 { margin-top: 10px; }
+      .hero h1 .accent { color: var(--accent); }
+
+      /* stepper */
+      .stepper { display: flex; gap: 6px; margin: 20px 0 8px; flex-wrap: wrap; }
+      .stepper .st {
+        flex: 1 1 0; min-width: 70px; text-align: center; padding: 8px 4px; border-radius: 10px;
+        background: var(--surface2); color: var(--ink2); font-size: .8rem; font-weight: 700;
+        border: 2px solid transparent;
+      }
+      .stepper .st.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+      .stepper .st.done { color: var(--ink); }
+      .stepper .st .num { display: block; font-size: 1rem; font-weight: 800; }
+
+      section.step { display: none; padding: 18px 0 8px; }
+      section.step.show { display: block; }
+      .stephead { margin-bottom: 14px; }
+
+      /* option cards (radio-like) */
+      .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+      .opt {
+        display: block; cursor: pointer; background: var(--surface); border: 2px solid var(--line);
+        border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow);
+      }
+      .opt input { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; margin: 0 6px 0 0; vertical-align: -0.18em; }
+      .opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+      .opt .t { font-weight: 800; }
+      .opt .d { font-size: .8rem; color: var(--ink2); display: block; margin-top: 2px; }
+      .opt .mix { font-size: .78rem; font-weight: 700; color: var(--accent); display: block; margin-top: 4px; }
+
+      .btn {
+        appearance: none; border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+        font: inherit; font-weight: 800; border-radius: 999px; padding: 10px 22px; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 8px; justify-content: center; min-height: 44px;
+        text-decoration: none;
+      }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+      .btn.ghost { background: transparent; }
+      .btn:disabled { opacity: .38; cursor: not-allowed; }
+      .btn.small { padding: 6px 14px; min-height: 38px; font-size: .85rem; }
+      .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+      .btnrow .spacer { flex: 1; }
+
+      /* gacha cards */
+      .gacha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 14px; }
+      .gcard { perspective: 700px; height: 168px; cursor: pointer; }
+      .gcard .inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3,1.4,.5,1); }
+      .gcard.open .inner { transform: rotateY(180deg); }
+      .gcard .face {
+        position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+      }
+      .gcard .back {
+        background: var(--accent); color: #fff; align-items: center; justify-content: center; gap: 4px;
+        background-image: radial-gradient(rgba(255,255,255,.28) 2.2px, transparent 2.6px);
+        background-size: 18px 18px;
+      }
+      .gcard .back .q { font-size: 2rem; font-weight: 800; background: var(--accent); padding: 0 10px; border-radius: 8px; }
+      .gcard .back .lbl { font-size: .68rem; font-weight: 800; letter-spacing: .18em; background: var(--accent); padding: 0 8px; border-radius: 6px; }
+      .gcard .front { background: var(--surface); border: 2px solid var(--line); transform: rotateY(180deg); box-shadow: var(--shadow); }
+      .gcard .band { height: 8px; flex: none; }
+      .gcard .body { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+      .gcard .name { font-weight: 800; font-size: .98rem; line-height: 1.3; }
+      .gcard .grp { font-size: .72rem; color: var(--ink2); line-height: 1.35; }
+      .gcard .meta { margin-top: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+      .badge {
+        font-size: .66rem; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+        background: var(--surface2); color: var(--ink2); border: 1px solid var(--line);
+      }
+      .badge.act { background: var(--teal-soft); color: var(--teal); border-color: var(--teal); }
+      .badge.og { background: var(--surface2); }
+      .badge.grp { color: #fff; border: none; }
+
+      .progress-note { margin-top: 12px; font-weight: 700; }
+      .progress-note b { color: var(--accent); font-size: 1.15rem; }
+
+      /* formation */
+      .toolbar {
+        display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 10px 12px; box-shadow: var(--shadow); margin-bottom: 14px;
+      }
+      .ticket { font-weight: 800; font-size: .88rem; }
+      .ticket b { color: var(--accent); }
+      .tray {
+        border: 2px dashed var(--line); border-radius: var(--radius); padding: 12px; min-height: 74px;
+        background: var(--surface); margin-bottom: 14px;
+      }
+      .tray.sel-target { border-color: var(--accent); }
+      .tray .tray-title { font-size: .8rem; font-weight: 800; color: var(--ink2); margin-bottom: 8px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--line);
+        background: var(--surface2); color: var(--ink); border-radius: 999px; padding: 5px 6px 5px 12px;
+        font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; min-height: 38px;
+      }
+      .chip .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .chip.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .chip .mini {
+        border: none; background: var(--surface); color: var(--ink2); border-radius: 999px; cursor: pointer;
+        font-size: .72rem; font-weight: 800; padding: 4px 8px; min-height: 28px; display: inline-flex; align-items: center; gap: 3px;
+      }
+      .chip .mini.on { background: var(--gold); color: #fff; }
+      .chip { padding: 4px 4px 4px 6px; gap: 4px; }
+      .chip-main { display:inline-flex; align-items:center; gap:6px; border:none; background:transparent; color:inherit; font:inherit; font-weight:700; cursor:pointer; padding:6px 6px 6px 6px; min-height:36px; border-radius:999px; flex:1; text-align:left; }
+      .chip-main:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+      .chip-act { flex:none; width:36px; height:36px; min-width:36px; border-radius:50%; border:2px solid var(--line); background:var(--surface); color:var(--ink2); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:1rem; line-height:1; padding:0; }
+      .chip-act.lock.on { background:var(--gold); border-color:var(--gold); color:#fff; }
+      .chip-act.remove { width:auto; min-width:44px; height:36px; border-radius:999px; font-size:.72rem; font-weight:800; padding:0 10px; background:var(--accent-soft); color:var(--accent); border-color:transparent; }
+      .chip-act:disabled { opacity:.35; cursor:not-allowed; }
+      .chip.locked { border-color:var(--gold); background:var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold); }
+      .chip.locked .chip-main::after { content:"ロック中"; font-size:.62rem; font-weight:800; background:var(--gold); color:#fff; border-radius:999px; padding:1px 6px; margin-left:2px; }
+      .chip.selected { border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 3px var(--accent-soft), 0 0 0 5px var(--accent); }
+      .unit { position:relative; min-height:132px; }
+      .unit.selectable { border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 3px var(--accent-soft), var(--shadow); cursor:pointer; }
+      .place-hint { display:none; margin-top:10px; font-weight:800; font-size:.85rem; border-radius:10px; padding:8px 10px; text-align:center; }
+      .unit.selectable .place-hint { display:block; background:var(--accent); color:#fff; }
+      .unit.full-blocked .place-hint { display:block; background:var(--surface2); color:var(--ink2); border:2px dashed var(--line); }
+      .openall-sticky { position:sticky; bottom:12px; z-index:30; margin-top:14px; display:flex; gap:10px; align-items:center; justify-content:space-between; background:var(--surface); border:2px solid var(--accent); border-radius:999px; padding:8px 8px 8px 16px; box-shadow:0 8px 28px rgba(0,0,0,.22); }
+      .openall-sticky .os-label { font-weight:800; font-size:.88rem; }
+      .openall-sticky .os-label b { color:var(--accent); }
+      .sel-sticky { position:sticky; bottom:12px; z-index:30; margin-top:14px; display:flex; gap:10px; align-items:center; justify-content:space-between; background:var(--surface); border:2px solid var(--accent); border-radius:999px; padding:8px 8px 8px 16px; box-shadow:0 8px 28px rgba(0,0,0,.22); }
+      .sel-sticky .os-label { font-weight:800; font-size:.9rem; }
+      .sel-sticky .os-label b { color:var(--accent); font-size:1.1rem; }
+      .chip .sel-num { flex:none; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:.75rem; font-weight:800; display:inline-flex; align-items:center; justify-content:center; }
+      .tray-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+      .tray-head .tray-title { margin-bottom:0; flex:1; }
+      .tray-head .btn { min-height:32px; padding:4px 12px; font-size:.78rem; }
+      .setlist-box { margin-top:16px; background:var(--surface); border:2px solid var(--line); border-radius:var(--radius); padding:14px; box-shadow:var(--shadow); }
+      .setlist-row { display:flex; gap:10px; align-items:center; padding:10px 8px; border-top:1px dashed var(--line); }
+      .setlist-row .sl-no { flex:none; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
+      .setlist-row.is-all .sl-no { background:var(--gold); }
+      .setlist-row .sl-main { flex:1; min-width:0; }
+      .setlist-row .sl-title { font-weight:800; line-height:1.35; overflow-wrap:break-word; word-break:keep-all; }
+      .setlist-row .sl-meta { font-size:.8rem; color:var(--ink2); line-height:1.4; }
+      .sl-btns { flex:none; display:flex; flex-direction:column; gap:6px; }
+      .sl-btn { width:44px; height:40px; min-height:40px; border-radius:10px; border:2px solid var(--line); background:var(--surface); color:var(--ink); font-size:1.05rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+      .sl-btn:disabled { opacity:.3; cursor:not-allowed; }
+
+      .chip .mini:disabled { opacity: .35; cursor: not-allowed; }
+      .chip.static { cursor: default; }
+
+      .units { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+      .unit {
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 14px; box-shadow: var(--shadow); cursor: pointer;
+      }
+      .unit.drop-hint { border-color: var(--accent); }
+      .unit .uhead { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+      .unit .kind { font-weight: 800; color: var(--accent); font-size: .82rem; letter-spacing: .06em; }
+      .unit .count { margin-left: auto; font-size: .8rem; font-weight: 800; color: var(--ink2); }
+      .unit .count.full { color: var(--good); }
+      .unit input[type="text"] {
+        width: 100%; font: inherit; font-weight: 700; border: none; border-bottom: 2px solid var(--line);
+        background: transparent; color: var(--ink); padding: 4px 2px; margin-bottom: 10px; border-radius: 0;
+      }
+      .unit input[type="text"]:focus { outline: none; border-bottom-color: var(--accent); }
+      .unit .slots { display: flex; flex-wrap: wrap; gap: 8px; min-height: 38px; }
+      .unit .empty-note { font-size: .82rem; color: var(--ink2); }
+
+      /* songs */
+      .song-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+      .song {
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 14px; box-shadow: var(--shadow);
+      }
+      .song.hidden-gem { border-color: var(--gold); background: linear-gradient(var(--surface), var(--surface)) padding-box; position: relative; }
+      .song .shead { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+      .song .no {
+        flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff;
+        font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .9rem;
+      }
+      .song.hidden-gem .no { background: var(--gold); }
+      .song .title { font-weight: 800; font-size: 1.05rem; line-height: 1.35; flex: 1; min-width: 180px; }
+      .song .origin { font-size: .8rem; color: var(--ink2); }
+      .gem-badge {
+        display: inline-flex; align-items: center; gap: 4px; background: var(--gold); color: #fff;
+        font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 3px 10px;
+      }
+      .tier-badge { font-size: .7rem; font-weight: 800; border-radius: 999px; padding: 3px 10px; background: var(--surface2); color: var(--ink2); border: 1px solid var(--line); }
+      .tier-badge.t0 { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+      .song .tags { display: flex; gap: 5px; flex-wrap: wrap; margin: 8px 0 4px; }
+      .tag { font-size: .72rem; font-weight: 700; background: var(--teal-soft); color: var(--teal); border-radius: 999px; padding: 2px 9px; }
+      .song .desc { font-size: .9rem; margin-top: 4px; }
+      .song .fit { font-size: .82rem; color: var(--ink2); margin-top: 4px; }
+      .song .fit b { color: var(--ink); }
+      .song .assign { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+      .song .assign .lbl { font-size: .78rem; font-weight: 800; color: var(--ink2); display: block; margin-bottom: 6px; }
+      .assign-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+      .achip {
+        border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+        font: inherit; font-size: .82rem; font-weight: 700; padding: 6px 12px; cursor: pointer; min-height: 38px;
+      }
+      .achip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+      .achip .match { font-weight: 800; }
+      .song .sfoot { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+      .match-note { font-size: .82rem; font-weight: 700; }
+      .match-note .big { color: var(--accent); font-size: 1rem; }
+
+      /* result */
+      .score-hero {
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 18px; box-shadow: var(--shadow); display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+      }
+      .score-circle {
+        flex: none; width: 104px; height: 104px; border-radius: 50%; border: 7px solid var(--accent);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--accent-soft);
+      }
+      .score-circle .v { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--accent); }
+      .score-circle .u { font-size: .7rem; font-weight: 800; color: var(--ink2); }
+      .result-unit { margin-top: 14px; }
+      .bars { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+      .bar-row { display: grid; grid-template-columns: 86px 1fr 34px; gap: 8px; align-items: center; font-size: .8rem; }
+      .bar-row .bl { font-weight: 700; color: var(--ink2); }
+      .bar-track { height: 10px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+      .bar-fill.gold { background: var(--gold); }
+      .bar-fill.teal { background: var(--teal); }
+      .bar-row .bv { font-weight: 800; text-align: right; }
+      .facts { margin: 8px 0 0; padding-left: 18px; font-size: .84rem; color: var(--ink2); }
+      .facts li { margin: 2px 0; }
+      .unit-songs { margin-top: 8px; font-size: .88rem; }
+      .unit-songs .s { display: block; padding: 3px 0; }
+      .poster-wrap { margin-top: 16px; text-align: center; }
+      .poster-wrap img { max-width: 340px; width: 100%; border-radius: var(--radius); border: 2px solid var(--line); box-shadow: var(--shadow); }
+      .share-guide {
+        max-width: 560px; margin: 14px auto 0; text-align: left;
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 12px 16px; box-shadow: var(--shadow); font-size: .88rem; line-height: 1.7;
+      }
+      .share-guide .sg-title { font-weight: 800; color: var(--accent); display: block; margin-bottom: 2px; }
+      .share-guide ol { margin: 4px 0 0; padding-left: 20px; }
+      .share-guide ol li { margin: 2px 0; }
+      .history { margin-top: 22px; }
+      .history-item {
+        background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 10px 14px; margin-top: 8px; box-shadow: var(--shadow); font-size: .88rem;
+      }
+      .history-item .h-score { font-weight: 800; color: var(--accent); }
+      .history-empty { color: var(--ink2); font-size: .88rem; margin-top: 8px; }
+
+
+      /* gacha fx & assign states */
+      #fxLayer { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+      .fx-p { position: absolute; width: 9px; height: 9px; border-radius: 3px; animation: fxFly .9s ease-out forwards; }
+      @keyframes fxFly { to { transform: translate(var(--dx), var(--dy)) rotate(260deg) scale(.35); opacity: 0; } }
+      .gcard { transition: transform .25s; }
+      .gcard:not(.open):hover { transform: rotate(-1.6deg) scale(1.04); }
+      .gcard .back { animation: backPulse 2.4s ease-in-out infinite; }
+      @keyframes backPulse { 0%,100% { box-shadow: 0 0 0 rgba(230,0,126,0); } 50% { box-shadow: 0 0 22px rgba(230,0,126,.55); } }
+      .gcard .back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.38) 50%, transparent 68%); transform: translateX(-130%); animation: shine 3s ease-in-out infinite; }
+      @keyframes shine { 55%,100% { transform: translateX(130%); } }
+      .gcard .back .spark { position: absolute; font-size: .95rem; animation: twinkle 1.6s ease-in-out infinite; }
+      .gcard .back .spark.s1 { top: 12px; left: 12px; }
+      .gcard .back .spark.s2 { bottom: 12px; right: 12px; animation-delay: .8s; }
+      @keyframes twinkle { 0%,100% { transform: scale(.7); opacity: .4; } 50% { transform: scale(1.25); opacity: 1; } }
+      .gcard.just { animation: cardPop .6s ease; }
+      @keyframes cardPop { 35% { transform: scale(1.13); } }
+      .gacha-grid.finale .gcard .front { animation: finaleGlow .7s ease-in-out infinite alternate; }
+      .gacha-grid.finale .gcard:nth-child(2n) .front { animation-delay: .15s; }
+      .gacha-grid.finale .gcard:nth-child(3n) .front { animation-delay: .3s; }
+      @keyframes finaleGlow { from { box-shadow: var(--shadow); } to { box-shadow: 0 0 20px rgba(230,0,126,.65); border-color: var(--accent); } }
+      .assign-progress { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 10px 14px; box-shadow: var(--shadow); font-weight: 700; font-size: .9rem; }
+      .assign-progress b { color: var(--accent); }
+      .assign-progress .pill { background: var(--surface2); border-radius: 999px; padding: 4px 12px; }
+      .assign-progress .pill.done { background: var(--teal-soft); color: var(--teal); }
+      .achip.used { opacity: .48; background: var(--surface2); color: var(--ink2); border-style: dashed; cursor: not-allowed; }
+      .achip .used-badge { font-size: .68rem; font-weight: 800; background: var(--ink2); color: var(--bg); border-radius: 999px; padding: 2px 8px; margin-left: 5px; }
+      .achip.allchip.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+      .song.is-all { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft), var(--shadow); }
+      .unit.all-unit { border-color: var(--gold); }
+      .unit.full-blocked { opacity: .62; cursor: not-allowed; }
+      .chip .mini.remove { background: var(--accent-soft); color: var(--accent); }
+      .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; width: 100%; margin-top: 8px; }
+      @media (prefers-reduced-motion: reduce) {
+        .gcard .back, .gcard .back::after, .gcard .back .spark, .fx-p, .gacha-grid.finale .gcard .front, .gcard.just { animation: none !important; }
+      }
+      .modal-back { position: fixed; inset: 0; background: rgba(20,5,15,.5); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 20px; }
+      .modal-card { background: var(--surface); color: var(--ink); border-radius: var(--radius); padding: 20px; max-width: 420px; width: 100%; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+      .modal-title { font-weight: 800; font-size: 1.05rem; margin: 0 0 4px; }
+      .save-overlay { z-index: 90; padding: 12px; align-items: flex-start; overflow-y: auto; }
+      .save-overlay-card { max-width: 560px; text-align: center; margin: auto; }
+      .save-overlay-card img { width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--line); display: block; margin-top: 10px; -webkit-touch-callout: default; }
+      .save-overlay-hint { font-weight: 800; font-size: 1.02rem; line-height: 1.6; margin: 10px 0 2px; color: var(--ink); }
+      .save-overlay-hint b { color: var(--accent); }
+      .toast {
+        position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+        background: var(--ink); color: var(--bg); font-weight: 800; font-size: .9rem;
+        padding: 12px 22px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s;
+        z-index: 50; box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: 88vw; text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .hidden { display: none !important; }
+      .divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .gcard .inner { transition: none; }
+        .toast { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="hero">
+        <span class="kicker">HELLO! PROJECT FAN APP</span>
+        <h1>ハロプロ <span class="accent">ユニットガチャ</span></h1>
+        <p class="lead">11人でユニット＆セトリ作り</p>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn small ghost copyLinkBtn" type="button">🔗 リンクをコピー</button>
+          <button class="btn small ghost" id="resetTopBtn" type="button">最初から</button>
+        </div>
+      </div>
+
+      <nav class="stepper" id="stepper" aria-label="進行状況">
+        <div class="st active" data-st="1"><span class="num">1</span>ガチャ</div>
+        <div class="st" data-st="2"><span class="num">2</span>ユニット編成</div>
+        <div class="st" data-st="3"><span class="num">3</span>楽曲セトリ</div>
+        <div class="st" data-st="4"><span class="num">4</span>結果・シェア</div>
+      </nav>
+
+      <!-- STEP 1 : GACHA -->
+      <section class="step show" id="step1">
+        <div class="stephead">
+          <h2>STEP 1 ─ メンバーガチャ</h2>
+          <p class="small">カードをタップで開封</p>
+        </div>
+        <div class="opts" id="poolOpts" role="radiogroup" aria-label="ガチャのプール">
+          <label class="opt"><input type="radio" name="pool" value="all" checked />
+            <span class="t">全時代</span></label>
+          <label class="opt"><input type="radio" name="pool" value="active" />
+            <span class="t">現役のみ</span></label>
+          <label class="opt"><input type="radio" name="pool" value="og" />
+            <span class="t">OGのみ</span></label>
+          <label class="opt"><input type="radio" name="pool" value="golden" />
+            <span class="t">黄金期（〜2010）</span></label>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary" id="drawBtn">ガチャを回す（11人）</button>
+          <button class="btn hidden" id="openAllBtn">まとめて開封</button>
+        </div>
+        <p class="progress-note hidden" id="revealNote">開封 <b id="revealCount">0</b> / 11人</p>
+        <div class="gacha-grid" id="gachaGrid"></div>
+        <div class="openall-sticky hidden" id="openAllSticky">
+          <span class="os-label">開封 <b id="stickyRevealCount">0</b> / 11人</span>
+          <button class="btn primary small" id="openAllBtn2" type="button">まとめて開封</button>
+        </div>
+        <div class="btnrow">
+          <span class="spacer"></span>
+          <button class="btn primary hidden" id="toStep2Btn">11人を編成する →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 : FORMATION -->
+      <section class="step" id="step2">
+        <div class="stephead">
+          <h2>STEP 2 ─ ユニット編成</h2>
+          <p class="small">タップで配置</p>
+        </div>
+        <div class="toolbar">
+          <span class="ticket">引き直し 残り <b id="memberTickets">3</b> 枚</span>
+          <div class="toolbar-actions">
+            <button class="btn small primary" id="fillRestBtn" type="button">✦ 残りを自動で入れる</button>
+            <button class="btn small" id="autoBtn" type="button">全員を自動編成（組み直し）</button>
+            <button class="btn small ghost" id="clearBtn" type="button">全解除</button>
+          </div>
+        </div>
+        <div class="tray" id="tray">
+          <div class="tray-head"><div class="tray-title" id="trayTitle">未配置</div><button class="btn small ghost hidden" id="clearSelBtn" type="button">選択を解除</button></div>
+          <div class="chips" id="trayChips"></div>
+        </div>
+        <div class="units" id="unitsWrap"></div>
+        <div class="sel-sticky hidden" id="selSticky">
+          <span class="os-label" id="selStickyLabel"></span>
+          <button class="btn small" id="clearSelBtn2" type="button">選択を解除</button>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" data-back="1">← ガチャに戻る</button>
+          <span class="spacer"></span>
+          <span class="small" id="assignNote"></span>
+          <button class="btn primary" id="toStep3Btn" disabled>楽曲を選ぶ →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 : SONGS -->
+      <section class="step" id="step3">
+        <div class="stephead">
+          <h2>STEP 3 ─ 楽曲セトリ</h2>
+          <p class="small">5曲を割り当てよう</p>
+        </div>
+        <div class="opts" id="modeOpts" role="radiogroup" aria-label="楽曲の難易度モード">
+          <label class="opt"><input type="radio" name="mode" value="classic" />
+            <span class="t">定番中心</span><span class="mix">定番4 ＋ 知る人ぞ知る1</span></label>
+          <label class="opt"><input type="radio" name="mode" value="balance" checked />
+            <span class="t">バランス</span><span class="mix">定番3 ＋ 知る人ぞ知る1 ＋ 発掘1</span></label>
+          <label class="opt"><input type="radio" name="mode" value="deep" />
+            <span class="t">発掘多め</span><span class="mix">定番2 ＋ 知る人ぞ知る1 ＋ 発掘2</span></label>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary" id="drawSongsBtn">楽曲を5曲引く</button>
+          <span class="ticket hidden" id="songTicketWrap">引き直し 残り <b id="songTickets">2</b> 枚</span>
+        </div>
+        <div id="assignProgress" class="assign-progress hidden"></div>
+        <div class="song-list" id="songList"></div>
+        <div class="btnrow">
+          <button class="btn ghost" data-back="2">← 編成に戻る</button>
+          <span class="spacer"></span>
+          <span class="small" id="songNote"></span>
+          <button class="btn primary" id="toStep4Btn" disabled>結果を見る →</button>
+        </div>
+      </section>
+
+      <!-- STEP 4 : RESULT -->
+      <section class="step" id="step4">
+        <div class="stephead">
+          <h2>STEP 4 ─ 結果・シェア</h2>
+          <p class="small">↑↓で曲順入れ替え</p>
+        </div>
+        <div id="resultWrap"></div>
+        <div class="poster-wrap">
+          <img id="posterImg" alt="完成した編成とセットリストのポスター画像" />
+          <div class="btnrow" style="justify-content:center">
+            <button class="btn gold" id="openShareBtn" type="button">結果をシェア</button>
+          </div>
+        </div>
+        <hr class="divider" />
+        <div class="history">
+          <h3>履歴</h3>
+          <div id="historyList"><p class="history-empty">なし</p></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" data-back="3">← 楽曲に戻る</button>
+          <span class="spacer"></span>
+          <button class="btn primary" id="againBtn">はじめからもう一度</button>
+        </div>
+      </section>
+    </main>
+    <div id="fxLayer" aria-hidden="true"></div>
+    <div class="modal-back hidden" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="modal-card">
+        <div style="display:flex; align-items:center; gap:8px">
+          <p class="modal-title" id="shareModalTitle" style="flex:1">結果をシェア</p>
+          <button class="btn small ghost" id="shareCloseBtn" type="button" aria-label="シェアダイアログを閉じる">✕</button>
+        </div>
+        <img id="sharePosterImg" alt="完成した編成とセットリストのポスター画像" style="width:100%; border-radius:10px; border:2px solid var(--line); margin:8px 0" />
+        <p class="small">Xに画像を載せるときは、保存した画像を投稿に添付してください。</p>
+        <div class="btnrow" style="justify-content:center">
+          <button class="btn" id="savePosterBtn" type="button">画像を保存</button>
+          <a class="btn primary" id="xBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xで投稿</a>
+          <button class="btn" id="copyTextBtn" type="button">投稿文をコピー</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-back save-overlay hidden" id="saveOverlay" role="dialog" aria-modal="true" aria-labelledby="saveOverlayTitle">
+      <div class="modal-card save-overlay-card">
+        <div style="display:flex; align-items:center; gap:8px">
+          <p class="modal-title" id="saveOverlayTitle" style="flex:1; text-align:left">画像を保存</p>
+          <button class="btn small ghost" id="saveOverlayCloseBtn" type="button" aria-label="保存案内を閉じる">✕</button>
+        </div>
+        <p class="save-overlay-hint">画像を<b>長押し</b>すると保存できます</p>
+        <p class="small">下の画像を長押しして、メニューから「写真に追加」または「画像を保存」を選んでください。</p>
+        <img id="saveOverlayImg" alt="完成した編成とセットリストのポスター画像（長押しで保存）" />
+        <div class="btnrow" style="justify-content:center">
+          <button class="btn" id="saveOverlayCloseBtn2" type="button">閉じる</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-back hidden" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+      <div class="modal-card">
+        <p class="modal-title" id="resetModalTitle">最初からやり直しますか？</p>
+        <p class="small">いまの編成とセットリストは消えます。</p>
+        <div class="btnrow" style="justify-content:flex-end">
+          <button class="btn" id="resetCancelBtn" type="button">やめる</button>
+          <button class="btn primary" id="resetOkBtn" type="button">最初から</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+    /* ================= DATA : MEMBERS =================
+       [名前, 所属グループ(表示), ファミリーID, デビュー年, 現役=1/OG=0, 兼任ファミリー] */
+    var FAMILY = {
+      mm:      { label: "モーニング娘。", color: "#e0342f" },
+      angerme: { label: "アンジュルム", color: "#f08300" },
+      juice:   { label: "Juice=Juice", color: "#78b928" },
+      tsubaki: { label: "つばきファクトリー", color: "#ec6a9c" },
+      berryz:  { label: "Berryz工房", color: "#d9a400" },
+      cute:    { label: "℃-ute", color: "#0097c7" },
+      country: { label: "カントリー・ガールズ", color: "#43aa8b" },
+      kobushi: { label: "こぶしファクトリー", color: "#9c6644" },
+      beyo:    { label: "BEYOOOOONDS", color: "#5b7fc4" },
+      ocha:    { label: "OCHA NORMA", color: "#00a99d" },
+      rosy:    { label: "ロージークロニクル", color: "#d6336c" },
+      solo:    { label: "ソロ", color: "#7d5ba6" }
+    };
+    var MEMBERS = [
+      ["中澤裕子","モーニング娘。","mm",1997,0],["安倍なつみ","モーニング娘。","mm",1997,0],
+      ["飯田圭織","モーニング娘。","mm",1998,0],["矢口真里","モーニング娘。","mm",1998,0],
+      ["後藤真希","モーニング娘。","mm",1999,0],["石川梨華","モーニング娘。","mm",2000,0],
+      ["吉澤ひとみ","モーニング娘。","mm",2000,0],["辻希美","モーニング娘。","mm",2000,0],
+      ["加護亜依","モーニング娘。","mm",2000,0],["高橋愛","モーニング娘。","mm",2001,0],
+      ["紺野あさ美","モーニング娘。","mm",2001,0],["小川麻琴","モーニング娘。","mm",2001,0],
+      ["新垣里沙","モーニング娘。","mm",2001,0],["藤本美貴","モーニング娘。","mm",2003,0],
+      ["亀井絵里","モーニング娘。","mm",2003,0],["道重さゆみ","モーニング娘。","mm",2003,0],
+      ["田中れいな","モーニング娘。","mm",2003,0],["久住小春","モーニング娘。","mm",2005,0],
+      ["光井愛佳","モーニング娘。","mm",2006,0],["鞘師里保","モーニング娘。","mm",2011,0],
+      ["鈴木香音","モーニング娘。","mm",2011,0],["譜久村聖","モーニング娘。","mm",2011,0],
+      ["生田衣梨奈","モーニング娘。","mm",2011,0],["石田亜佑美","モーニング娘。","mm",2011,0],
+      ["佐藤優樹","モーニング娘。","mm",2011,0],["工藤遥","モーニング娘。","mm",2011,0],
+      ["小田さくら","モーニング娘。","mm",2012,1],["野中美希","モーニング娘。","mm",2014,1],
+      ["牧野真莉愛","モーニング娘。","mm",2014,1],["羽賀朱音","モーニング娘。","mm",2014,1],
+      ["加賀楓","モーニング娘。","mm",2016,0],["横山玲奈","モーニング娘。","mm",2016,1],
+      ["森戸知沙希","モーニング娘。","mm",2017,0,"country"],
+      ["岡村ほまれ","モーニング娘。","mm",2019,1],["山﨑愛生","モーニング娘。","mm",2019,1],
+      ["櫻井梨央","モーニング娘。","mm",2022,1],["井上春華","モーニング娘。","mm",2023,1],
+      ["弓桁朱琴","モーニング娘。","mm",2023,1],
+      ["和田彩花","スマイレージ","angerme",2009,0],["前田憂佳","スマイレージ","angerme",2009,0],
+      ["福田花音","スマイレージ","angerme",2009,0],["小川紗季","スマイレージ","angerme",2009,0],
+      ["竹内朱莉","アンジュルム","angerme",2011,0],["勝田里奈","アンジュルム","angerme",2011,0],
+      ["中西香菜","アンジュルム","angerme",2011,0],["田村芽実","アンジュルム","angerme",2011,0],
+      ["室田瑞希","アンジュルム","angerme",2014,0],["佐々木莉佳子","アンジュルム","angerme",2014,0],
+      ["相川茉穂","アンジュルム","angerme",2014,0],["上國料萌衣","アンジュルム","angerme",2015,0],
+      ["笠原桃奈","アンジュルム","angerme",2016,0],["船木結","アンジュルム","angerme",2017,0,"country"],
+      ["川村文乃","アンジュルム","angerme",2017,0],["太田遥香","アンジュルム","angerme",2018,0],
+      ["伊勢鈴蘭","アンジュルム","angerme",2018,1],["橋迫鈴","アンジュルム","angerme",2019,1],
+      ["川名凜","アンジュルム","angerme",2020,1],["為永幸音","アンジュルム","angerme",2020,1],
+      ["松本わかな","アンジュルム","angerme",2020,1],["平山遊季","アンジュルム","angerme",2021,1],
+      ["下井谷幸穂","アンジュルム","angerme",2023,1],["後藤花","アンジュルム","angerme",2023,1],
+      ["宮崎由加","Juice=Juice","juice",2013,0],["金澤朋子","Juice=Juice","juice",2013,0],
+      ["高木紗友希","Juice=Juice","juice",2013,0],["宮本佳林","Juice=Juice","juice",2013,0],
+      ["植村あかり","Juice=Juice","juice",2013,0],["大塚愛菜","Juice=Juice","juice",2013,0],
+      ["梁川奈々美","Juice=Juice","juice",2017,0,"country"],["段原瑠々","Juice=Juice","juice",2017,1],
+      ["稲場愛香","Juice=Juice","juice",2014,0,"country"],
+      ["井上玲音","Juice=Juice","juice",2015,1,"kobushi"],
+      ["工藤由愛","Juice=Juice","juice",2019,1],["松永里愛","Juice=Juice","juice",2019,1],
+      ["有澤一華","Juice=Juice","juice",2021,1],["入江里咲","Juice=Juice","juice",2021,1],
+      ["江端妃咲","Juice=Juice","juice",2021,1],["石山咲良","Juice=Juice","juice",2022,1],
+      ["遠藤彩加里","Juice=Juice","juice",2022,1],["川嶋美楓","Juice=Juice","juice",2023,1],
+      ["山岸理子","つばきファクトリー","tsubaki",2015,0],["小片リサ","つばきファクトリー","tsubaki",2015,0],
+      ["新沼希空","つばきファクトリー","tsubaki",2015,0],["谷本安美","つばきファクトリー","tsubaki",2015,0],
+      ["岸本ゆめの","つばきファクトリー","tsubaki",2015,0],["浅倉樹々","つばきファクトリー","tsubaki",2015,0],
+      ["小野瑞歩","つばきファクトリー","tsubaki",2016,1],["小野田紗栞","つばきファクトリー","tsubaki",2016,1],
+      ["秋山眞緒","つばきファクトリー","tsubaki",2016,1],["河西結心","つばきファクトリー","tsubaki",2021,1],
+      ["八木栞","つばきファクトリー","tsubaki",2021,0],["福田真琳","つばきファクトリー","tsubaki",2021,1],
+      ["豫風瑠乃","つばきファクトリー","tsubaki",2021,1],["石井泉羽","つばきファクトリー","tsubaki",2024,1],
+      ["村田結生","つばきファクトリー","tsubaki",2024,1],["土居楓奏","つばきファクトリー","tsubaki",2024,1],
+      ["清水佐紀","Berryz工房","berryz",2004,0],["嗣永桃子","Berryz工房","berryz",2004,0,"country"],
+      ["徳永千奈美","Berryz工房","berryz",2004,0],["須藤茉麻","Berryz工房","berryz",2004,0],
+      ["夏焼雅","Berryz工房","berryz",2004,0],["熊井友理奈","Berryz工房","berryz",2004,0],
+      ["菅谷梨沙子","Berryz工房","berryz",2004,0],
+      ["矢島舞美","℃-ute","cute",2006,0],["中島早貴","℃-ute","cute",2006,0],
+      ["鈴木愛理","℃-ute","cute",2006,0],["岡井千聖","℃-ute","cute",2006,0],
+      ["萩原舞","℃-ute","cute",2006,0],["梅田えりか","℃-ute","cute",2006,0],
+      ["山木梨沙","カントリー・ガールズ","country",2014,0],["小関舞","カントリー・ガールズ","country",2014,0],
+      ["島村嬉唄","カントリー・ガールズ","country",2014,0],
+      ["藤井梨央","こぶしファクトリー","kobushi",2015,0],["広瀬彩海","こぶしファクトリー","kobushi",2015,0],
+      ["野村みな美","こぶしファクトリー","kobushi",2015,0],["小川麗奈","こぶしファクトリー","kobushi",2015,0],
+      ["浜浦彩乃","こぶしファクトリー","kobushi",2015,0],["田口夏実","こぶしファクトリー","kobushi",2015,0],
+      ["和田桜子","こぶしファクトリー","kobushi",2015,0],
+      ["一岡伶奈","BEYOOOOONDS","beyo",2018,0],["高瀬くるみ","BEYOOOOONDS","beyo",2018,1],
+      ["前田こころ","BEYOOOOONDS","beyo",2018,1],["山﨑夢羽","BEYOOOOONDS","beyo",2018,0],
+      ["岡村美波","BEYOOOOONDS","beyo",2018,1],["清野桃々姫","BEYOOOOONDS","beyo",2018,1],
+      ["平井美葉","BEYOOOOONDS","beyo",2018,1],["小林萌花","BEYOOOOONDS","beyo",2018,1],
+      ["里吉うたの","BEYOOOOONDS","beyo",2018,1],["島倉りか","BEYOOOOONDS","beyo",2018,0],
+      ["西田汐里","BEYOOOOONDS","beyo",2018,1],["江口紗耶","BEYOOOOONDS","beyo",2018,1],
+      ["斉藤円香","OCHA NORMA","ocha",2022,1],["広本瑠璃","OCHA NORMA","ocha",2022,1],
+      ["米村姫良々","OCHA NORMA","ocha",2022,1],["窪田七海","OCHA NORMA","ocha",2022,1],
+      ["中山夏月姫","OCHA NORMA","ocha",2022,1],["西﨑美空","OCHA NORMA","ocha",2022,1],
+      ["北原もも","OCHA NORMA","ocha",2022,1],["筒井澪心","OCHA NORMA","ocha",2022,1],
+      ["田代すみれ","OCHA NORMA","ocha",2022,0],["石栗奏美","OCHA NORMA","ocha",2022,0],
+      ["橋田歩果","ロージークロニクル","rosy",2024,1],["吉田姫杷","ロージークロニクル","rosy",2024,1],
+      ["小野田華凜","ロージークロニクル","rosy",2024,1],["村越彩菜","ロージークロニクル","rosy",2024,1],
+      ["植村葉純","ロージークロニクル","rosy",2024,1],["松原ユリヤ","ロージークロニクル","rosy",2024,1],
+      ["島川華菜","ロージークロニクル","rosy",2024,1],["上村麗菜","ロージークロニクル","rosy",2024,1],
+      ["相馬優芽","ロージークロニクル","rosy",2024,1],
+      ["松浦亜弥","ソロ","solo",2001,0]
+    ].map(function (r, i) {
+      return { id: i, name: r[0], group: r[1], fam: r[2], year: r[3], active: r[4] === 1, alt: r[5] || null };
+    });
+
+    /* ================= DATA : SONGS =================
+       tier: 0=定番 1=知る人ぞ知る 2=発掘 / fit: solo|small|harmony|large|any */
+    var FIT_LABEL = {
+      solo: "ソロでじっくり聴かせる曲",
+      small: "少人数で映える曲",
+      harmony: "ハモリ・コーラスが映える曲",
+      large: "大人数で迫力が出る曲",
+      any: "どの編成でもハマる曲"
+    };
+    var SONGS = [
+      /* ---- 定番 ---- */
+      { t:"LOVEマシーン", g:"モーニング娘。", y:1999, tier:0, moods:["明るい","ダンス"], fit:"large", d:"国民的ヒット曲。" },
+      { t:"恋愛レボリューション21", g:"モーニング娘。", y:2000, tier:0, moods:["明るい","ダンス"], fit:"large", d:"掛け声で盛り上がる定番。" },
+      { t:"ザ☆ピース！", g:"モーニング娘。", y:2001, tier:0, moods:["明るい","かわいい"], fit:"large", d:"ピースフルな応援歌。" },
+      { t:"ハッピーサマーウェディング", g:"モーニング娘。", y:2000, tier:0, moods:["明るい","感動"], fit:"large", d:"両親への感謝の歌。" },
+      { t:"ミニモニ。ジャンケンぴょん！", g:"ミニモニ。", y:2001, tier:0, moods:["かわいい","明るい"], fit:"small", d:"じゃんけんキッズソング。" },
+      { t:"桃色片想い", g:"松浦亜弥", y:2002, tier:0, moods:["かわいい","切ない"], fit:"solo", d:"片想いのソロ名曲。" },
+      { t:"Yeah! めっちゃホリディ", g:"松浦亜弥", y:2002, tier:0, moods:["明るい","夏"], fit:"solo", d:"夏全開のソロ曲。" },
+      { t:"シャボン玉", g:"モーニング娘。", y:2003, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"ロックな失恋ソング。" },
+      { t:"浪漫 〜MY DEAR BOY〜", g:"モーニング娘。", y:2004, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"和風ダンスナンバー。" },
+      { t:"わがまま 気のまま 愛のジョーク", g:"モーニング娘。", y:2013, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"フォーメーションダンス曲。" },
+      { t:"What is LOVE?", g:"モーニング娘。'14", y:2014, tier:0, moods:["ダンス","かっこいい"], fit:"large", d:"EDMダンスナンバー。" },
+      { t:"泡沫サタデーナイト！", g:"モーニング娘。'16", y:2016, tier:0, moods:["ダンス","かっこいい"], fit:"large", d:"ディスコファンク曲。" },
+      { t:"夢見る 15歳", g:"スマイレージ", y:2010, tier:0, moods:["明るい","かわいい"], fit:"small", d:"15歳のデビュー曲。" },
+      { t:"私、ちょいとカワイイ裏番長", g:"スマイレージ", y:2011, tier:0, moods:["かっこいい","かわいい"], fit:"small", d:"裏番長のギャップ曲。" },
+      { t:"大器晩成", g:"アンジュルム", y:2015, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"魂のロックナンバー。" },
+      { t:"次々続々", g:"アンジュルム", y:2016, tier:0, moods:["ダンス","かっこいい"], fit:"large", d:"高速ダンスの代表曲。" },
+      { t:"「ひとりで生きられそう」って それってねえ、褒めているの？", g:"Juice=Juice", y:2019, tier:0, moods:["切ない","大人っぽい"], fit:"harmony", d:"強がりな女心の歌。" },
+      { t:"Fiesta! Fiesta!", g:"Juice=Juice", y:2017, tier:0, moods:["明るい","ダンス","ラテン"], fit:"large", d:"ラテンのお祭りソング。" },
+      { t:"初恋サンライズ", g:"つばきファクトリー", y:2017, tier:0, moods:["明るい","爽やか"], fit:"large", d:"爽やかなデビュー曲。" },
+      { t:"低温火傷", g:"つばきファクトリー", y:2018, tier:0, moods:["切ない","バラード"], fit:"harmony", d:"切ない恋の名曲。" },
+      { t:"今夜だけ浮かれたかった", g:"つばきファクトリー", y:2018, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"夏の夜のダンス曲。" },
+      { t:"ジンギスカン", g:"Berryz工房", y:2008, tier:0, moods:["明るい","ダンス"], fit:"large", d:"賑やかなカバー曲。" },
+      { t:"付き合ってるのに片思い", g:"Berryz工房", y:2007, tier:0, moods:["明るい","切ない"], fit:"large", d:"恋のモヤモヤソング。" },
+      { t:"雄叫びボーイ WAO!", g:"Berryz工房", y:2010, tier:0, moods:["明るい","元気"], fit:"large", d:"元気な応援ソング。" },
+      { t:"Danceでバコーン！", g:"℃-ute", y:2010, tier:0, moods:["ダンス","かっこいい"], fit:"large", d:"踊らせるダンス曲。" },
+      { t:"Kiss me 愛してる", g:"℃-ute", y:2011, tier:0, moods:["かっこいい","大人っぽい"], fit:"large", d:"大人のダンス曲。" },
+      { t:"眼鏡の男の子", g:"BEYOOOOONDS", y:2019, tier:0, moods:["明るい","演劇的"], fit:"large", d:"寸劇仕立ての人気曲。" },
+      { t:"ニッポンノD・N・A！", g:"BEYOOOOONDS", y:2019, tier:0, moods:["明るい","ダンス"], fit:"large", d:"和風ポップチューン。" },
+      { t:"運命 CHACHACHACHA〜N", g:"OCHA NORMA", y:2022, tier:0, moods:["明るい","かわいい"], fit:"large", d:"チャチャなデビュー曲。" },
+      { t:"愛おしくってごめんね", g:"カントリー・ガールズ", y:2015, tier:0, moods:["かわいい","明るい"], fit:"small", d:"昭和歌謡風デビュー曲。" },
+      { t:"ドスコイ！ケンキョにダイタン", g:"こぶしファクトリー", y:2015, tier:0, moods:["明るい","元気"], fit:"large", d:"相撲がテーマのデビュー曲。" },
+      { t:"へいらっしゃい！〜ニッポンで会いましょう〜", g:"ロージークロニクル", y:2025, tier:0, moods:["明るい","和風"], fit:"large", d:"元気なデビュー曲。" },
+      { t:"サマーナイトタウン", g:"モーニング娘。", y:1998, tier:0, moods:["大人っぽい","切ない"], fit:"harmony", d:"都会的で大人な曲。" },
+      /* ---- 知る人ぞ知る ---- */
+      { t:"リゾナント ブルー", g:"モーニング娘。", y:2008, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"クールな代表曲。" },
+      { t:"なんちゃって恋愛", g:"モーニング娘。", y:2009, tier:1, moods:["切ない","大人っぽい"], fit:"harmony", d:"切ない大人の恋の歌。" },
+      { t:"気まぐれプリンセス", g:"モーニング娘。", y:2009, tier:1, moods:["かっこいい","大人っぽい"], fit:"large", d:"アラビアンなダンス曲。" },
+      { t:"Only you", g:"モーニング娘。", y:2011, tier:1, moods:["明るい","爽やか"], fit:"large", d:"フレッシュな一曲。" },
+      { t:"恋愛ハンター", g:"モーニング娘。", y:2012, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"ダブステップな一曲。" },
+      { t:"そうじゃない", g:"モーニング娘。'16", y:2016, tier:1, moods:["かっこいい","切ない"], fit:"harmony", d:"エモーショナルな曲。" },
+      { t:"女子かしまし物語", g:"モーニング娘。", y:2004, tier:1, moods:["明るい","個性的"], fit:"large", d:"メンバー紹介ソング。" },
+      { t:"ふるさと", g:"モーニング娘。", y:1999, tier:1, moods:["バラード","感動"], fit:"harmony", d:"故郷を歌うバラード。" },
+      { t:"スッペシャル ジェネレーション", g:"Berryz工房", y:2005, tier:1, moods:["明るい","ダンス"], fit:"large", d:"初期のライブ定番。" },
+      { t:"恋の呪縛", g:"Berryz工房", y:2004, tier:1, moods:["かっこいい","切ない"], fit:"small", d:"インパクト強い初期曲。" },
+      { t:"都会っ子 純情", g:"℃-ute", y:2007, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"クールなデビュー曲。" },
+      { t:"涙の色", g:"℃-ute", y:2008, tier:1, moods:["切ない","バラード"], fit:"harmony", d:"しっとりした失恋歌。" },
+      { t:"悲しき雨降り", g:"℃-ute", y:2013, tier:1, moods:["切ない","雨"], fit:"harmony", d:"雨の日の名曲。" },
+      { t:"I miss you", g:"℃-ute", y:2014, tier:1, moods:["バラード","ハモリ"], fit:"harmony", d:"コーラスが聴きどころ。" },
+      { t:"臥薪嘗胆", g:"アンジュルム", y:2015, tier:1, moods:["かっこいい","ロック"], fit:"large", d:"魂のロック曲。" },
+      { t:"七転び八起き", g:"アンジュルム", y:2015, tier:1, moods:["明るい","元気"], fit:"large", d:"前向きな応援歌。" },
+      { t:"カラダだけが大人になったんじゃない", g:"Juice=Juice", y:2016, tier:1, moods:["かっこいい","大人っぽい"], fit:"large", d:"等身大の歌。" },
+      { t:"生まれたての Baby Love", g:"Juice=Juice", y:2015, tier:1, moods:["明るい","爽やか"], fit:"large", d:"恋のきらめきソング。" },
+      { t:"意識高い乙女のジレンマ", g:"つばきファクトリー", y:2020, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"意識高い系の話題作。" },
+      { t:"涙のヒロイン降板劇", g:"つばきファクトリー", y:2021, tier:1, moods:["切ない","演劇的"], fit:"harmony", d:"ドラマチックな切ない曲。" },
+      { t:"桜ナイトフィーバー", g:"こぶしファクトリー", y:2016, tier:1, moods:["明るい","和風"], fit:"large", d:"桜の下の和風ディスコ。" },
+      { t:"ホントのじぶん", g:"Buono!", y:2007, tier:1, moods:["明るい","ロック"], fit:"small", d:"アニメ主題歌のトリオ曲。" },
+      { t:"GOOD BYE 夏男", g:"松浦亜弥", y:2003, tier:1, moods:["明るい","夏"], fit:"solo", d:"夏の終わりの恋の歌。" },
+      /* ---- 発掘（カップリング／アルバム／インディーズ） ---- */
+      { t:"悲しきヘブン", g:"℃-ute", y:2012, tier:2, moods:["切ない","ハモリ"], fit:"small", d:"伝説的デュエット曲。" },
+      { t:"五線譜のたすき", g:"アンジュルム", y:2015, tier:2, moods:["バラード","ハモリ"], fit:"harmony", d:"珠玉のバラード。" },
+      { t:"アツイ！", g:"BEYOOOOONDS", y:2019, tier:2, moods:["明るい","元気"], fit:"large", d:"ライブで盛り上がる曲。" },
+      { t:"ギューされたいだけなのに", g:"モーニング娘。'20", y:2020, tier:2, moods:["かわいい","切ない"], fit:"small", d:"抱きしめられたい乙女心。" },
+      { t:"愛されすぎることはないのよ", g:"モーニング娘。", y:2010, tier:2, moods:["かっこいい","大人っぽい"], fit:"harmony", d:"大人のアルバム曲。" },
+      { t:"でっかい宇宙に愛がある", g:"モーニング娘。", y:2001, tier:2, moods:["明るい","感動"], fit:"large", d:"宇宙規模の愛の歌。" },
+      { t:"NEVER FORGET", g:"モーニング娘。", y:1999, tier:2, moods:["バラード","感動"], fit:"harmony", d:"卒業と旅立ちの歌。" },
+      { t:"友情 純情 oh 青春", g:"Berryz工房", y:2010, tier:2, moods:["明るい","青春"], fit:"large", d:"隠れた青春ソング。" },
+      { t:"愛のスキスキ指数 上昇中", g:"Berryz工房", y:2012, tier:2, moods:["かわいい","明るい"], fit:"large", d:"スキスキな恋の歌。" },
+      { t:"青春ソング", g:"℃-ute", y:2009, tier:2, moods:["明るい","青春"], fit:"large", d:"卒業の季節の曲。" },
+      { t:"私が本気を出す夜", g:"つばきファクトリー", y:2021, tier:2, moods:["かっこいい","ダンス"], fit:"large", d:"クールなアルバム曲。" },
+      { t:"約束・連絡・記念日", g:"つばきファクトリー", y:2018, tier:2, moods:["切ない","バラード"], fit:"harmony", d:"連絡待ちの切ない曲。" },
+      { t:"ハナモヨウ", g:"つばきファクトリー", y:2016, tier:2, moods:["爽やか","明るい"], fit:"large", d:"可憐なインディーズ曲。" },
+      { t:"微炭酸", g:"Juice=Juice", y:2018, tier:2, moods:["爽やか","切ない"], fit:"harmony", d:"淡く弾ける恋心の歌。" },
+      { t:"ロマンスに目覚める妄想女子の歌", g:"Juice=Juice", y:2013, tier:2, moods:["かわいい","明るい"], fit:"small", d:"妄想女子の楽しい曲。" },
+      { t:"そこらのやつとは同じにされたくない", g:"雨ノ森 川海（BEYOOOOONDS）", y:2019, tier:2, moods:["かっこいい","ダンス"], fit:"small", d:"雨ノ森 川海の曲。" }
+    ];
+    var TIER_NAME = ["定番", "知る人ぞ知る", "発掘"];
+    var MIXES = {
+      classic: [4, 1, 0],
+      balance: [3, 1, 1],
+      deep:    [2, 1, 2]
+    };
+    </script>
+    <script>
+    /* ================= APP LOGIC ================= */
+    var $ = function (id) { return document.getElementById(id); };
+    var UNIT_DEFS = [
+      { key: "solo", kind: "ソロ", size: 1 },
+      { key: "duo", kind: "デュオ", size: 2 },
+      { key: "trio", kind: "トリオ", size: 3 },
+      { key: "five", kind: "5人組", size: 5 }
+    ];
+    /* fit points: unit size key x song fit type (max 30) */
+    var FIT_POINTS = {
+      solo: { solo: 30, small: 18, harmony: 22, large: 12, any: 24 },
+      duo:  { solo: 22, small: 30, harmony: 26, large: 16, any: 24 },
+      trio: { solo: 16, small: 28, harmony: 30, large: 22, any: 24 },
+      five: { solo: 10, small: 18, harmony: 28, large: 30, any: 24 }
+    };
+    var state = null;
+    function freshState() {
+      return {
+        drawn: [], revealed: {}, memberTickets: 3, locks: {},
+        units: UNIT_DEFS.map(function (d) { return { key: d.key, kind: d.kind, size: d.size, name: "", members: [] }; }),
+        selected: [],
+        songs: [], songTickets: 2, songsDrawn: false, order: [],
+        history: state ? state.history : []
+      };
+    }
+    state = freshState();
+
+    /* ---------- 状態の保存・復元（localStorage） ----------
+       離脱（画像保存・X投稿・共有シート）から戻っても続きから遊べるよう、
+       状態が変わるたびに保存し、読み込み時に検証してから復元する。 */
+    var SAVE_KEY = "haropro-unit-gacha-save-v1";
+    var currentStep = 1;
+    function radioVal(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
+    function saveState() {
+      try {
+        if (!state) return;
+        var data = {
+          v: 1,
+          step: currentStep,
+          pool: radioVal("pool"),
+          mode: radioVal("mode"),
+          drawn: state.drawn,
+          revealed: state.revealed,
+          memberTickets: state.memberTickets,
+          locks: state.locks,
+          units: state.units.map(function (u) { return { name: u.name, members: u.members.slice() }; }),
+          selected: selectedIds(),
+          songs: state.songs,
+          songTickets: state.songTickets,
+          songsDrawn: state.songsDrawn,
+          order: state.order,
+          finaleShown: !!state._finaleShown,
+          history: state.history.map(function (h) { return { time: h.time instanceof Date ? h.time.toISOString() : h.time, units: h.units, songs: h.songs }; })
+        };
+        localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      } catch (e) { /* 保存できない環境では何もしない */ }
+    }
+    function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+    function validIdArray(a, max) {
+      if (!Array.isArray(a)) return null;
+      var seen = {}, out = [];
+      for (var i = 0; i < a.length; i++) {
+        var v = a[i];
+        if (typeof v !== "number" || v % 1 !== 0 || v < 0 || v >= max || seen[v]) return null;
+        seen[v] = true; out.push(v);
+      }
+      return out;
+    }
+    function songsComplete(st) {
+      var unitsUsed = {}, allUsed = false;
+      st.songs.forEach(function (x) {
+        if (x.unit === "all") allUsed = true;
+        else if (x.unit !== null && x.unit !== undefined) unitsUsed[x.unit] = true;
+      });
+      return allUsed && Object.keys(unitsUsed).length === 4;
+    }
+    function loadSave() {
+      var raw = null;
+      try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { return null; }
+      if (!raw) return null;
+      try {
+        var d = JSON.parse(raw);
+        if (!d || d.v !== 1) throw new Error("ver");
+        var drawn = validIdArray(d.drawn, MEMBERS.length);
+        if (!drawn || (drawn.length !== 0 && drawn.length !== 11)) throw new Error("drawn");
+        if (!Array.isArray(d.units) || d.units.length !== UNIT_DEFS.length) throw new Error("units");
+        var drawnSet = {}; drawn.forEach(function (id) { drawnSet[id] = true; });
+        var placedSet = {};
+        d.units.forEach(function (u) {
+          if (!u || typeof u.name !== "string" || !Array.isArray(u.members)) throw new Error("unit");
+          u.members.forEach(function (id) {
+            if (!drawnSet[id] || placedSet[id]) throw new Error("member");
+            placedSet[id] = true;
+          });
+        });
+        var songs = [];
+        if (d.songsDrawn) {
+          if (!Array.isArray(d.songs) || d.songs.length !== 5) throw new Error("songs");
+          d.songs.forEach(function (x) {
+            if (!x || typeof x.idx !== "number" || x.idx % 1 !== 0 || x.idx < 0 || x.idx >= SONGS.length) throw new Error("song");
+            if (!(x.unit === null || x.unit === undefined || x.unit === "all" || (typeof x.unit === "number" && x.unit >= 0 && x.unit < UNIT_DEFS.length))) throw new Error("songunit");
+            songs.push({ idx: x.idx, unit: x.unit === undefined ? null : x.unit });
+          });
+        }
+        var order = [];
+        if (Array.isArray(d.order) && d.order.length === songs.length) {
+          var o = validIdArray(d.order, Math.max(songs.length, 1));
+          if (o && o.length === songs.length) order = o;
+        }
+        var st = freshState();
+        st.drawn = drawn;
+        st.revealed = {};
+        if (d.revealed && typeof d.revealed === "object") drawn.forEach(function (id) { if (d.revealed[id]) st.revealed[id] = true; });
+        st.memberTickets = (typeof d.memberTickets === "number" && d.memberTickets >= 0 && d.memberTickets <= 3) ? Math.floor(d.memberTickets) : 3;
+        st.songTickets = (typeof d.songTickets === "number" && d.songTickets >= 0 && d.songTickets <= 2) ? Math.floor(d.songTickets) : 2;
+        st.locks = {};
+        if (d.locks && typeof d.locks === "object") drawn.forEach(function (id) { if (d.locks[id]) st.locks[id] = true; });
+        st.units.forEach(function (u, ui) { u.name = d.units[ui].name.slice(0, 40); u.members = d.units[ui].members.slice(); });
+        var sel = validIdArray(Array.isArray(d.selected) ? d.selected : [], MEMBERS.length);
+        st.selected = sel ? sel.filter(function (id) { return !!drawnSet[id]; }) : [];
+        st.songs = songs;
+        st.songsDrawn = !!d.songsDrawn && songs.length === 5;
+        st.order = order;
+        st._finaleShown = !!d.finaleShown;
+        if (Array.isArray(d.history)) {
+          st.history = d.history.filter(function (h) { return h && Array.isArray(h.units) && Array.isArray(h.songs); }).slice(0, 20).map(function (h) {
+            var t = new Date(h.time); if (isNaN(t.getTime())) t = new Date();
+            return { time: t, units: h.units.map(String), songs: h.songs.map(String) };
+          });
+        }
+        var step = (typeof d.step === "number" && d.step >= 1 && d.step <= 4) ? Math.floor(d.step) : 1;
+        if (!drawn.length) step = 1;
+        else if (step >= 3 && !st.songsDrawn) step = 2;
+        else if (step === 4 && !songsComplete(st)) step = 3;
+        return { state: st, step: step, pool: d.pool, mode: d.mode };
+      } catch (e) {
+        clearSave();
+        return null;
+      }
+    }
+
+    function toast(msg, dur) {
+      var t = $("toast"); t.textContent = msg; t.classList.add("show");
+      clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, dur || 2400);
+    }
+    /* ---------- gacha fx ---------- */
+    var openTimers = [];
+    function spawnParticles(cx, cy, n) {
+      var layer = $("fxLayer"); if (!layer) return;
+      var colors = ["#e6007e", "#f0b93e", "#0e9594", "#ff7ab8", "#78b928"];
+      for (var i = 0; i < n; i++) {
+        var p = document.createElement("span"); p.className = "fx-p";
+        p.style.background = colors[i % colors.length];
+        p.style.left = cx + "px"; p.style.top = cy + "px";
+        var ang = Math.random() * Math.PI * 2, dist = 46 + Math.random() * 120;
+        p.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        p.style.setProperty("--dy", (Math.sin(ang) * dist - 34) + "px");
+        layer.appendChild(p);
+        (function (el) { setTimeout(function () { el.remove(); }, 950); })(p);
+      }
+    }
+    function burstAt(el, n) {
+      if (!el || !el.getBoundingClientRect) return;
+      var r = el.getBoundingClientRect();
+      spawnParticles(r.left + r.width / 2, r.top + r.height / 2, n || 14);
+    }
+    function confettiRain() {
+      var w = window.innerWidth || 360;
+      for (var k = 0; k < 5; k++) {
+        (function (kk) { setTimeout(function () { spawnParticles(40 + (w - 80) * kk / 4, 90, 16); }, kk * 130); })(k);
+      }
+    }
+    function finaleCelebration() {
+      var grid = $("gachaGrid");
+      grid.classList.add("finale");
+      confettiRain();
+      setTimeout(function () { grid.classList.remove("finale"); }, 2800);
+    }
+    function openCardEl(idx) {
+      var grid = $("gachaGrid");
+      var card = grid.children[idx];
+      var id = state.drawn[idx];
+      if (!card || state.revealed[id]) return;
+      state.revealed[id] = true;
+      card.classList.add("open", "just");
+      card.setAttribute("aria-label", memberById(id).name);
+      burstAt(card, 14);
+      setTimeout(function () { card.classList.remove("just"); }, 650);
+      updateReveal();
+    }
+    function shuffle(a) {
+      a = a.slice();
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; }
+      return a;
+    }
+    function sample(arr, n) { return shuffle(arr).slice(0, n); }
+    function memberById(id) { return MEMBERS[id]; }
+    function eraOf(year) {
+      if (year <= 1999) return "黎明期";
+      if (year <= 2005) return "黄金期";
+      if (year <= 2012) return "拡大期";
+      if (year <= 2018) return "新世代";
+      return "現行世代";
+    }
+    function poolMembers() {
+      var v = document.querySelector('input[name="pool"]:checked').value;
+      return MEMBERS.filter(function (m) {
+        if (v === "active") return m.active;
+        if (v === "og") return !m.active;
+        if (v === "golden") return m.year <= 2010;
+        return true;
+      });
+    }
+    function goStep(n) {
+      currentStep = n;
+      [1, 2, 3, 4].forEach(function (i) {
+        $("step" + i).classList.toggle("show", i === n);
+        var st = document.querySelector('.stepper .st[data-st="' + i + '"]');
+        st.classList.toggle("active", i === n);
+        st.classList.toggle("done", i < n);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      saveState();
+    }
+
+    /* ---------- STEP 1 : gacha ---------- */
+    $("drawBtn").addEventListener("click", function () {
+      var pool = poolMembers();
+      var keepHistory = state.history;
+      state = freshState(); state.history = keepHistory;
+      state.drawn = sample(pool, 11).map(function (m) { return m.id; });
+      openTimers.forEach(function (t) { clearTimeout(t); }); openTimers = [];
+      $("openAllBtn").textContent = "まとめて開封";
+      var _b2 = $("openAllBtn2"); if (_b2) _b2.textContent = "まとめて開封";
+      renderGacha();
+      $("revealNote").classList.remove("hidden");
+      $("openAllBtn").classList.remove("hidden");
+      $("toStep2Btn").classList.add("hidden");
+      updateReveal();
+    });
+    function renderGacha() {
+      var grid = $("gachaGrid"); grid.innerHTML = "";
+      state.drawn.forEach(function (id, idx) {
+        var m = memberById(id);
+        var card = document.createElement("div");
+        card.className = "gcard" + (state.revealed[id] ? " open" : "");
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", state.revealed[id] ? m.name : "未開封のカード " + (idx + 1));
+        card.innerHTML =
+          '<div class="inner">' +
+            '<div class="face back"><span class="spark s1">✦</span><span class="q">?</span><span class="lbl">HELLO! PROJECT</span><span class="spark s2">✦</span></div>' +
+            '<div class="face front"><div class="band" style="background:' + FAMILY[m.fam].color + '"></div>' +
+              '<div class="body"><div class="name">' + m.name + '</div>' +
+              '<div class="grp">' + m.group + "／" + m.year + "年デビュー</div>" +
+              '<div class="meta"><span class="badge grp" style="background:' + FAMILY[m.fam].color + '">' + m.group + '</span>' +
+              (m.active ? '<span class="badge act">現役</span>' : '<span class="badge og">OG</span>') +
+              '<span class="badge">' + eraOf(m.year) + '</span></div>' +
+            '</div></div>' +
+          '</div>';
+        card.addEventListener("click", function () {
+          if (!state.revealed[id]) {
+            state.revealed[id] = true;
+            card.classList.add("open", "just");
+            burstAt(card, 14);
+            setTimeout(function () { card.classList.remove("just"); }, 650);
+            updateReveal();
+          }
+        });
+        grid.appendChild(card);
+      });
+      saveState();
+    }
+    function updateReveal() {
+      var n = state.drawn.filter(function (id) { return state.revealed[id]; }).length;
+      $("revealCount").textContent = n;
+      var sc = $("stickyRevealCount"); if (sc) sc.textContent = n;
+      var sticky = $("openAllSticky");
+      if (sticky) sticky.classList.toggle("hidden", !(state.drawn.length && n < 11));
+      var b2 = $("openAllBtn2"); if (b2) b2.textContent = $("openAllBtn").textContent;
+      if (n === 11) {
+        $("toStep2Btn").classList.remove("hidden");
+        $("openAllBtn").classList.add("hidden");
+        if (sticky) sticky.classList.add("hidden");
+        if (!state._finaleShown) { state._finaleShown = true; finaleCelebration(); }
+      }
+      saveState();
+    }
+    function finishOpenAll() {
+      openTimers.forEach(function (t) { clearTimeout(t); });
+      openTimers = [];
+      $("openAllBtn").textContent = "まとめて開封";
+      var b2x = $("openAllBtn2"); if (b2x) b2x.textContent = "まとめて開封";
+    }
+    function handleOpenAll() {
+      if (openTimers.length) {
+        finishOpenAll();
+        state.drawn.forEach(function (id) { state.revealed[id] = true; });
+        renderGacha(); updateReveal();
+        return;
+      }
+      var pending = [];
+      state.drawn.forEach(function (id, idx) { if (!state.revealed[id]) pending.push(idx); });
+      if (!pending.length) return;
+      $("openAllBtn").textContent = "演出をスキップ ⏩";
+      pending.forEach(function (idx, k) {
+        openTimers.push(setTimeout(function () { openCardEl(idx); }, 220 * k + 60));
+      });
+      openTimers.push(setTimeout(function () { finishOpenAll(); }, 220 * pending.length + 700));
+      var b2y = $("openAllBtn2"); if (b2y) b2y.textContent = $("openAllBtn").textContent;
+    }
+    $("openAllBtn").addEventListener("click", handleOpenAll);
+    $("openAllBtn2").addEventListener("click", handleOpenAll);
+    $("toStep2Btn").addEventListener("click", function () { renderFormation(); goStep(2); });
+    document.querySelectorAll("[data-back]").forEach(function (b) {
+      b.addEventListener("click", function () { goStep(parseInt(b.getAttribute("data-back"), 10)); });
+    });
+
+    /* ---------- STEP 2 : formation ---------- */
+    /* 編成（所属ユニット）が変わったら、割り当て済みの楽曲は意味が変わるのでリセットする */
+    function invalidateSongs() {
+      if (!state.songsDrawn) return false;
+      var had = state.songs.some(function (x) { return x.unit !== null && x.unit !== undefined; });
+      if (!had) return false;
+      state.songs.forEach(function (x) { x.unit = null; });
+      toast("割り当てをリセットしました");
+      return true;
+    }
+    function unassigned() {
+      var used = {};
+      state.units.forEach(function (u) { u.members.forEach(function (id) { used[id] = true; }); });
+      return state.drawn.filter(function (id) { return !used[id]; });
+    }
+    function selectedIds() { return Array.isArray(state.selected) ? state.selected.slice() : (state.selected == null ? [] : [state.selected]); }
+    function isSelected(id) { return selectedIds().indexOf(id) !== -1; }
+    function clearSelection() { state.selected = []; }
+    function chipEl(m, opts) {
+      opts = opts || {};
+      var wrap = document.createElement("div");
+      wrap.className = "chip" + (isSelected(m.id) ? " selected" : "") + (state.locks[m.id] ? " locked" : "") + (opts.static ? " static" : "");
+      var main = document.createElement("button");
+      main.type = "button";
+      main.className = "chip-main";
+      var selOrder = selectedIds().indexOf(m.id);
+      main.innerHTML = (selOrder !== -1 ? '<span class="sel-num">' + (selOrder + 1) + '</span>' : '') + '<span class="dot" style="background:' + FAMILY[m.fam].color + '"></span>' + esc(m.name);
+      main.setAttribute("aria-label", m.name + (selOrder !== -1 ? "（選択中）" : "を選択"));
+      main.setAttribute("aria-pressed", selOrder !== -1 ? "true" : "false");
+      if (opts.static) { main.disabled = true; main.style.cursor = "default"; }
+      else {
+        main.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var a = selectedIds(); var ix = a.indexOf(m.id);
+          if (ix === -1) a.push(m.id); else a.splice(ix, 1);
+          state.selected = a;
+          renderFormation();
+        });
+      }
+      wrap.appendChild(main);
+      if (opts.placed) {
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "chip-act remove";
+        rm.textContent = "× 戻す";
+        rm.setAttribute("aria-label", m.name + "を未配置に戻す");
+        rm.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var u = state.units[opts.unit];
+          var ix = u.members.indexOf(m.id);
+          if (ix === -1) return;
+          u.members.splice(ix, 1);
+          state.selected = selectedIds().filter(function (x) { return x !== m.id; });
+          if (!invalidateSongs()) toast(m.name + " を未配置に戻しました");
+          renderFormation();
+        });
+        wrap.appendChild(rm);
+      }
+      if (opts.tray) {
+        var lock = document.createElement("button");
+        lock.type = "button";
+        lock.className = "chip-act lock" + (state.locks[m.id] ? " on" : "");
+        lock.textContent = state.locks[m.id] ? "\uD83D\uDD12" : "\uD83D\uDD13";
+        lock.title = state.locks[m.id] ? "ロック中（タップで解除）" : "ロックする（引き直し対象外）";
+        lock.setAttribute("aria-label", m.name + (state.locks[m.id] ? "のロックを解除" : "をロック"));
+        lock.setAttribute("aria-pressed", state.locks[m.id] ? "true" : "false");
+        lock.addEventListener("click", function (e) {
+          e.stopPropagation();
+          state.locks[m.id] = !state.locks[m.id];
+          renderFormation();
+        });
+        wrap.appendChild(lock);
+        var re = document.createElement("button");
+        re.type = "button";
+        re.className = "chip-act";
+        re.textContent = "\u21BB";
+        re.title = "引き直す";
+        re.setAttribute("aria-label", m.name + "を引き直す");
+        var canRe = state.memberTickets > 0 && !state.locks[m.id];
+        re.disabled = !canRe;
+        re.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (state.memberTickets <= 0 || state.locks[m.id]) return;
+          redrawMember(m.id);
+        });
+        wrap.appendChild(re);
+      }
+      return wrap;
+    }
+    function redrawMember(oldId) {
+      var pool = poolMembers().filter(function (m) { return state.drawn.indexOf(m.id) === -1; });
+      if (!pool.length) { toast("プールに残りのメンバーがいません"); return; }
+      var nm = sample(pool, 1)[0];
+      var idx = state.drawn.indexOf(oldId);
+      state.drawn[idx] = nm.id;
+      delete state.revealed[oldId]; state.revealed[nm.id] = true;
+      delete state.locks[oldId];
+      state.selected = selectedIds().filter(function (x) { return x !== oldId; });
+      state.memberTickets--;
+      toast(memberById(oldId).name + " → " + nm.name + " に引き直しました");
+      renderFormation();
+    }
+    function renderFormation() {
+      $("memberTickets").textContent = state.memberTickets;
+      var sel = selectedIds();
+      var selCount = sel.length;
+      var tray = $("trayChips"); tray.innerHTML = "";
+      var rest = unassigned();
+      if (!rest.length) {
+        tray.innerHTML = '<span class="small">全員配置できました！</span>';
+      }
+      rest.forEach(function (id) { tray.appendChild(chipEl(memberById(id), { tray: true })); });
+      var tt = $("trayTitle");
+      if (tt) tt.textContent = selCount ? "未配置 \u30FB " + selCount + "人選択中" : "未配置";
+      var csb = $("clearSelBtn");
+      if (csb) csb.classList.toggle("hidden", selCount === 0);
+      $("tray").classList.toggle("sel-target", sel.some(function (id) { return rest.indexOf(id) === -1; }));
+
+      var wrap = $("unitsWrap"); wrap.innerHTML = "";
+      state.units.forEach(function (u, ui) {
+        var box = document.createElement("div");
+        var free = u.size - u.members.length;
+        var inThis = sel.filter(function (id) { return u.members.indexOf(id) !== -1; }).length;
+        var moving = selCount - inThis;
+        var allInThis = selCount > 0 && moving === 0;
+        var canPlace = selCount > 0 && moving > 0 && moving <= free;
+        var blocked = selCount > 0 && moving > 0 && moving > free;
+        box.className = "unit" + (canPlace ? " drop-hint selectable" : "") + (blocked ? " full-blocked" : "");
+        box.setAttribute("role", canPlace ? "button" : "group");
+        if (canPlace) box.setAttribute("aria-label", u.kind + "\u306B" + moving + "人を配置する");
+        if (blocked) { box.setAttribute("aria-disabled", "true"); box.title = "\u7A7A\u304D" + free; }
+        var head = document.createElement("div"); head.className = "uhead";
+        head.innerHTML = '<span class="kind">' + u.kind + '</span>' +
+          '<span class="count' + (u.members.length === u.size ? " full" : "") + '">' + u.members.length + " / " + u.size + "人 \u30FB \u7A7A\u304D" + free + '</span>';
+        box.appendChild(head);
+        var input = document.createElement("input");
+        input.type = "text"; input.maxLength = 20;
+        input.placeholder = "ユニット名（自由）";
+        input.value = u.name;
+        input.setAttribute("aria-label", u.kind + "のユニット名");
+        input.addEventListener("click", function (e) { e.stopPropagation(); });
+        input.addEventListener("input", function () { state.units[ui].name = input.value; saveState(); });
+        box.appendChild(input);
+        var slots = document.createElement("div"); slots.className = "slots";
+        if (!u.members.length) slots.innerHTML = '<span class="empty-note">タップで配置</span>';
+        u.members.forEach(function (id) { slots.appendChild(chipEl(memberById(id), { placed: true, unit: ui })); });
+        box.appendChild(slots);
+        var hint = document.createElement("div"); hint.className = "place-hint";
+        if (canPlace) hint.textContent = "\u2192 ここに" + (moving > 1 ? moving + "人を" : "") + "配置";
+        else if (blocked) hint.textContent = "\u7A7A\u304D" + free + " \u2715 " + moving + "人は入らない";
+        else if (allInThis) hint.textContent = "選択中";
+        box.appendChild(hint);
+        box.addEventListener("click", function () {
+          if (!selCount) return;
+          if (allInThis) { clearSelection(); renderFormation(); return; }
+          if (blocked) { toast("\u7A7A\u304D" + free + " \u30FB 入りません"); return; }
+          var candidates = sel.filter(function (id) { return u.members.indexOf(id) === -1; });
+          var movedFromUnit = false;
+          candidates.forEach(function (id) {
+            state.units.forEach(function (uu) { var ix = uu.members.indexOf(id); if (ix !== -1) { uu.members.splice(ix, 1); movedFromUnit = true; } });
+          });
+          candidates.forEach(function (id) { u.members.push(id); });
+          clearSelection();
+          if (movedFromUnit) invalidateSongs();
+          renderFormation();
+        });
+        wrap.appendChild(box);
+      });
+      $("tray").onclick = function () {
+        if (!selCount) return;
+        var placedSel = sel.filter(function (id) { return rest.indexOf(id) === -1; });
+        if (!placedSel.length) return;
+        placedSel.forEach(function (id) {
+          state.units.forEach(function (uu) { var ix = uu.members.indexOf(id); if (ix !== -1) uu.members.splice(ix, 1); });
+        });
+        clearSelection();
+        if (!invalidateSongs()) toast(placedSel.length + "人を未配置に戻しました");
+        renderFormation();
+      };
+      var sticky = $("selSticky");
+      if (sticky) {
+        sticky.classList.toggle("hidden", selCount === 0);
+        var lbl = $("selStickyLabel");
+        if (lbl) lbl.innerHTML = "<b>" + selCount + "人</b>選択中 \u30FB ユニットをタップ";
+      }
+      var done = rest.length === 0;
+      $("toStep3Btn").disabled = !done;
+      $("assignNote").textContent = done ? "全員配置できました" : "あと " + rest.length + " 人が未配置です";
+      var emptySlots = state.units.reduce(function (sum, u) { return sum + (u.size - u.members.length); }, 0);
+      var fillBtn = $("fillRestBtn");
+      if (fillBtn) {
+        var canFill = rest.length > 0 && emptySlots > 0;
+        fillBtn.disabled = !canFill;
+        fillBtn.textContent = canFill ? "✦ 残りを自動で入れる（あと" + rest.length + "人）" : "✦ 残りを自動で入れる";
+        fillBtn.title = canFill ? "残りを入れる" : "残りなし";
+      }
+      saveState();
+    }
+    ["clearSelBtn", "clearSelBtn2"].forEach(function (bid) {
+      var b = $(bid);
+      if (b) b.addEventListener("click", function (e) { e.stopPropagation(); clearSelection(); renderFormation(); });
+    });
+    $("fillRestBtn").addEventListener("click", function () {
+      var rest = unassigned();
+      var emptySlots = state.units.reduce(function (sum, u) { return sum + (u.size - u.members.length); }, 0);
+      if (!rest.length || emptySlots === 0) { toast("割り当てる残りがありません"); return; }
+      /* 配置済みは一切動かさない。未配置だけをシャッフルして空き枠へ順に入れる */
+      var queue = shuffle(rest);
+      var total = queue.length;
+      state.units.forEach(function (u) {
+        while (u.members.length < u.size && queue.length) u.members.push(queue.shift());
+      });
+      var assignedCount = total - queue.length;
+      state.selected = [];
+      var wasReset = invalidateSongs();
+      renderFormation();
+      if (wasReset) {
+        toast("残り " + assignedCount + "人を入れました");
+      } else {
+        toast("残り " + assignedCount + "人を入れました");
+      }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      state.units.forEach(function (u) { u.members = []; });
+      state.selected = [];
+      invalidateSongs();
+      renderFormation();
+    });
+    $("autoBtn").addEventListener("click", function () {
+      /* group by family so bonds form naturally, then fill big units first */
+      var byFam = {};
+      state.drawn.forEach(function (id) { var f = memberById(id).fam; (byFam[f] = byFam[f] || []).push(id); });
+      var clusters = Object.keys(byFam).map(function (f) { return shuffle(byFam[f]); });
+      clusters.sort(function (a, b) { return b.length - a.length; });
+      var queue = [];
+      clusters.forEach(function (c) { queue = queue.concat(c); });
+      var order = [3, 2, 1, 0]; /* five, trio, duo, solo */
+      state.units.forEach(function (u) { u.members = []; });
+      order.forEach(function (ui) {
+        var u = state.units[ui];
+        while (u.members.length < u.size && queue.length) u.members.push(queue.shift());
+      });
+      state.selected = [];
+      invalidateSongs();
+      renderFormation();
+      toast("自動編成しました");
+    });
+    $("toStep3Btn").addEventListener("click", function () {
+      if (state.songsDrawn) renderSongs();
+      goStep(3);
+    });
+
+    /* ---------- STEP 3 : songs ---------- */
+    function drawSongs() {
+      var mode = document.querySelector('input[name="mode"]:checked').value;
+      var mix = MIXES[mode];
+      var picked = [], used = {};
+      [0, 1, 2].forEach(function (tier) {
+        var pool = SONGS.map(function (s, i) { return i; }).filter(function (i) { return SONGS[i].tier === tier; });
+        sample(pool, mix[tier]).forEach(function (i) { picked.push(i); used[i] = true; });
+      });
+      /* order: classics first, then known, hidden last for a reveal feel */
+      picked.sort(function (a, b) { return SONGS[a].tier - SONGS[b].tier; });
+      state.songs = picked.map(function (i) { return { idx: i, unit: null }; });
+      state.songsDrawn = true;
+      state.order = [];
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+    function unitLabel(ui) {
+      var u = state.units[ui];
+      if (u.name.trim()) return u.name.trim();
+      return u.kind + "（" + u.members.map(function (id) { return memberById(id).name; }).join("・") + "）";
+    }
+    function unitLabelEsc(ui) { return esc(unitLabel(ui)); }
+    function renderSongs() {
+var list = $("songList"); list.innerHTML = "";
+$("songTicketWrap").classList.toggle("hidden",!state.songsDrawn);
+$("songTickets").textContent = state.songTickets;
+var unitUsedBy = {}, allUsedBy = -1;
+state.songs.forEach(function (x, xi) {
+if (x.unit === "all") allUsedBy = xi;
+else if (x.unit!== null && x.unit!== undefined) unitUsedBy[x.unit] = xi;
+});
+state.songs.forEach(function (ss, si) {
+var s = SONGS[ss.idx];
+var isAll = ss.unit === "all";
+var card = document.createElement("div");
+card.className = "song" + (s.tier === 2? " hidden-gem": "") + (isAll? " is-all": "");
+var head = '<div class="shead"><span class="no">' + (si + 1) + '</span>' +
+'<div class="title">' + s.t + '<div class="origin">' + s.g + "／" + s.y + "年</div></div>";
+if (isAll) head += '<span class="gem-badge">全体曲・全員で歌う</span>';
+if (s.tier === 2) head += '<span class="gem-badge">✦ 今日の発掘曲</span>';
+head += '<span class="tier-badge' + (s.tier === 0? " t0": "") + '">' + TIER_NAME[s.tier] + '</span></div>';
+card.innerHTML = head +
+'<div class="tags">' + s.moods.map(function (mo) { return '<span class="tag">' + mo + '</span>';}).join("") + '</div>' +
+'<p class="desc">' + s.d + '</p>';
+var assign = document.createElement("div"); assign.className = "assign";
+assign.innerHTML = '<span class="lbl">誰が歌う？</span>';
+var chips = document.createElement("div"); chips.className = "assign-chips";
+var allUsed = allUsedBy!== -1 && allUsedBy!== si;
+var ac = document.createElement("button");
+ac.type = "button";
+ac.className = "achip allchip" + (isAll? " on": "") + (allUsed? " used": "");
+ac.disabled = allUsed;
+ac.innerHTML = "全体曲（全員11人）" + (allUsed? '<span class="used-badge">✓ 割当済</span>': (isAll? " ✓": ""));
+ac.addEventListener("click", function () { ss.unit = isAll? null: "all"; state.order = []; updateAssignProgress(); renderSongs();});
+chips.appendChild(ac);
+state.units.forEach(function (u, ui) {
+var used = (ui in unitUsedBy) && unitUsedBy[ui]!== si;
+var on = ss.unit === ui;
+var c = document.createElement("button");
+c.type = "button";
+c.className = "achip" + (on? " on": "") + (used? " used": "");
+c.disabled = used;
+c.innerHTML = unitLabelEsc(ui) + (used? '<span class="used-badge">✓ 割当済</span>': (on? " ✓": ""));
+c.addEventListener("click", function () { ss.unit = on? null: ui; state.order = []; updateAssignProgress(); renderSongs();});
+chips.appendChild(c);
+});
+assign.appendChild(chips);
+card.appendChild(assign);
+var foot = document.createElement("div"); foot.className = "sfoot";
+var re = document.createElement("button");
+re.type = "button"; re.className = "btn small ghost";
+re.textContent = "↻ この曲を引き直す";
+re.disabled = state.songTickets <= 0;
+re.addEventListener("click", function () {
+if (state.songTickets <= 0) return;
+var usedIdx = state.songs.map(function (x) { return x.idx;});
+var pool = SONGS.map(function (x, i) { return i;}).filter(function (i) {
+return SONGS[i].tier === s.tier && usedIdx.indexOf(i) === -1;
+});
+if (!pool.length) { toast("同じ枠の曲がもうありません"); return;}
+ss.idx = sample(pool, 1)[0];
+state.order = [];
+state.songTickets--;
+toast("「" + SONGS[ss.idx].t + "」に交換");
+renderSongs();
+});
+foot.appendChild(re);
+card.appendChild(foot);
+list.appendChild(card);
+});
+updateAssignProgress();
+saveState();
+}
+function computeAssignStats() {
+  var unitsUsed = {}, allIdx = -1;
+  state.songs.forEach(function (x, xi) {
+    if (x.unit === "all") allIdx = xi;
+    else if (x.unit !== null && x.unit !== undefined) unitsUsed[x.unit] = xi;
+  });
+  return { assignedUnits: Object.keys(unitsUsed).length, allUsedBy: allIdx, unitsUsed: unitsUsed };
+}
+function updateAssignProgress() {
+  /* Fix3: always recompute from current state at call time (no cached counts) */
+  var prog = $("assignProgress"); if (!prog) return;
+  var st = computeAssignStats();
+  if (state.songsDrawn) {
+    prog.classList.remove("hidden");
+    prog.innerHTML =
+      '<span class="pill' + (st.assignedUnits === 4 ? " done" : "") + '">ユニット割当 <b>' + st.assignedUnits + " / 4</b>" + (st.assignedUnits === 4 ? " \u2713" : "") + '</span>' +
+      '<span class="pill' + (st.allUsedBy !== -1 ? " done" : "") + '">全体曲 <b>' + (st.allUsedBy !== -1 ? "選択済 \u2713" : "未選択") + '</b></span>' +
+      '';
+  } else { prog.classList.add("hidden"); prog.innerHTML = ""; }
+  var complete = state.songsDrawn && st.assignedUnits === 4 && st.allUsedBy !== -1;
+  $("toStep4Btn").disabled = !complete;
+  $("songNote").textContent = state.songsDrawn ? (complete ? "完成！" : "") : "";
+}
+ $("drawSongsBtn").addEventListener("click", function () { drawSongs(); renderSongs(); });
+    document.querySelectorAll('input[name="mode"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        if (state.songsDrawn) { drawSongs(); renderSongs(); toast("引き直しました"); }
+        else saveState();
+      });
+    });
+    document.querySelectorAll('input[name="pool"]').forEach(function (r) {
+      r.addEventListener("change", saveState);
+    });
+    $("toStep4Btn").addEventListener("click", function () { ensureOrder(); renderResult(true); goStep(4); });
+
+    /* ---------- song assignment helpers ---------- */
+function songsForUnit(ui) {
+return state.songs.filter(function (x) { return x.unit === ui;});
+}
+function allSong() {
+var f = state.songs.filter(function (x) { return x.unit === "all";});
+return f.length? f[0]: null;
+}
+function allMemberIds() {
+var ids = [];
+state.units.forEach(function (u) { u.members.forEach(function (id) { ids.push(id);});});
+return ids;
+}
+
+ /* ---------- setlist order helpers ---------- */
+    function unitRank(uv) {
+      if (uv === "all") return 0;
+      if (uv === null || uv === undefined) return 99;
+      var k = state.units[uv].key;
+      return { solo: 1, duo: 2, trio: 3, five: 4 }[k] || 5;
+    }
+    function ensureOrder() {
+      if (!state.order || state.order.length !== state.songs.length) {
+        state.order = state.songs.map(function (_, i) { return i; });
+        state.order.sort(function (a, b) { return unitRank(state.songs[a].unit) - unitRank(state.songs[b].unit) || a - b; });
+      }
+    }
+    function orderedIndices() { ensureOrder(); return state.order.slice(); }
+    function moveSong(pos, dir) {
+      ensureOrder();
+      var nxt = pos + dir;
+      if (nxt < 0 || nxt >= state.order.length) return;
+      var tmp = state.order[pos]; state.order[pos] = state.order[nxt]; state.order[nxt] = tmp;
+      renderResult(false);
+    }
+
+ /* ---------- STEP 4 : result ---------- */
+    function barRow(label, val, max, cls) {
+      return '<div class="bar-row"><span class="bl">' + label + '</span>' +
+        '<div class="bar-track"><div class="bar-fill ' + (cls || "") + '" style="width:' + Math.round(val / max * 100) + '%"></div></div>' +
+        '<span class="bv">' + val + '</span></div>';
+    }
+    var APP_URL = "https://cimomu.github.io/H-P/";
+    function shareText() {
+/* 詳細（メンバー名・曲名）はポスター画像が担う。投稿文は短文＋リンクのみでXの文字数制限に収める */
+return [
+"私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
+"あなたも歴代ハロプロメンバーでユニットを組んでみて👇",
+"#ハロプロユニットガチャ #ハロプロ",
+APP_URL
+].join("\n");
+}
+    /* Web Share API用：URLは url パラメータで別に渡すため本文には含めない（重複防止） */
+    function shareTextShort() {
+return [
+"私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
+"あなたも歴代ハロプロメンバーでユニットを組んでみて👇",
+"#ハロプロユニットガチャ #ハロプロ"
+].join("\n");
+}
+ var posterCanvas = null;
+ var posterBlob = null;
+ var posterFile = null;
+ var posterObjectUrl = null;
+ /* ポスターは結果表示時点で Blob／File として先に作ってキャッシュしておき、
+    プレビュー img はその Blob URL を指す。保存のたびに再生成はしない。
+    「画像を保存」の分岐（共有シート／LINE向け長押しオーバーレイ／ダウンロード）は
+    savePosterBtn のハンドラ側に集約する。window.open や location 遷移は使わない。 */
+ function applyPosterBlobUrl() {
+   if (!posterBlob) return null;
+   try {
+     if (posterObjectUrl) URL.revokeObjectURL(posterObjectUrl);
+     posterObjectUrl = URL.createObjectURL(posterBlob);
+   } catch (e) { posterObjectUrl = null; return null; }
+   var main = $("posterImg");
+   if (main) main.src = posterObjectUrl;
+   var prev = $("sharePosterImg");
+   if (prev && !$("shareModal").classList.contains("hidden")) prev.src = posterObjectUrl;
+   return posterObjectUrl;
+ }
+ function triggerPosterDownload(url) {
+   if (!url) return false;
+   var a = document.createElement("a");
+   a.href = url;
+   a.download = "haropro-unit-gacha.png";
+   a.style.display = "none";
+   document.body.appendChild(a);
+   a.click();
+   a.remove();
+   return true;
+ }
+ /* ポスターの Blob/File を結果表示時点で先に作ってキャッシュする。
+    ダイアログを開いた瞬間に Blob URL が使えるよう、生成はここで済ませておく。 */
+ function cachePosterFile() {
+   posterBlob = null; posterFile = null;
+   if (posterObjectUrl) { try { URL.revokeObjectURL(posterObjectUrl); } catch (e) {} posterObjectUrl = null; }
+   if (!posterCanvas || !posterCanvas.toBlob) return;
+   try {
+     posterCanvas.toBlob(function (blob) {
+       if (!blob) return;
+       posterBlob = blob;
+       try { posterFile = new File([blob], "haropro-unit-gacha.png", { type: "image/png" }); } catch (e) { posterFile = null; }
+       applyPosterBlobUrl();
+     }, "image/png");
+   } catch (e) {}
+ }
+    function memberChipsHtml(ids) {
+return ids.map(function (id) { var m = memberById(id); return '<span class="chip static"><span class="dot" style="background:' + FAMILY[m.fam].color + '"></span>' + m.name + ' <span class="small">(' + m.group + ')</span></span>';}).join("");
+}
+function renderResult(recordHistory) {
+var wrap = $("resultWrap"); wrap.innerHTML = "";
+var hero = document.createElement("div"); hero.className = "score-hero";
+hero.innerHTML = '<div><h3>完成！</h3></div>';
+wrap.appendChild(hero);
+/* --- Setlist with reorder controls --- */
+ensureOrder();
+var slBox = document.createElement("div"); slBox.className = "setlist-box";
+slBox.innerHTML = '<h3>セットリスト（全5曲）\u3000<span class="small">\u2191 \u2193 \u3067\u66F2\u9806\u3092\u5165\u308C\u66FF\u3048</span></h3>';
+orderedIndices().forEach(function (si2, pos) {
+  var ss2 = state.songs[si2]; var sg = SONGS[ss2.idx];
+  var who = ss2.unit === "all" ? "全員11人（全体曲）" : unitLabel(ss2.unit);
+  var row = document.createElement("div");
+  row.className = "setlist-row" + (ss2.unit === "all" ? " is-all" : "");
+  var mainHtml = '<span class="sl-no">' + (pos + 1) + '</span><div class="sl-main"><div class="sl-title">\u300C' + esc(sg.t) + '\u300D' + (sg.tier === 2 ? ' <span class="gem-badge">\u2726 \u767A\u6398\u66F2</span>' : '') + '</div><div class="sl-meta">' + esc(sg.g) + "\uFF08" + sg.y + "\u5E74\uFF09 \u2192 " + esc(who) + '</div></div>';
+  row.innerHTML = mainHtml;
+  var btns = document.createElement("div"); btns.className = "sl-btns";
+  var up = document.createElement("button"); up.type = "button"; up.className = "sl-btn"; up.textContent = "\u2191";
+  up.setAttribute("aria-label", sg.t + "を上へ移動"); up.disabled = pos === 0;
+  (function (pp) { up.addEventListener("click", function () { moveSong(pp, -1); }); })(pos);
+  var dn = document.createElement("button"); dn.type = "button"; dn.className = "sl-btn"; dn.textContent = "\u2193";
+  dn.setAttribute("aria-label", sg.t + "を下へ移動"); dn.disabled = pos === state.order.length - 1;
+  (function (pp) { dn.addEventListener("click", function () { moveSong(pp, 1); }); })(pos);
+  btns.appendChild(up); btns.appendChild(dn); row.appendChild(btns);
+  slBox.appendChild(row);
+});
+wrap.appendChild(slBox);
+var as = allSong();
+if (as) {
+var s0 = SONGS[as.idx];
+var abox = document.createElement("div");
+abox.className = "unit result-unit all-unit";
+abox.style.cursor = "default";
+abox.innerHTML =
+'<div class="uhead"><span class="kind">全体曲</span><h3>全員11人で歌う</h3></div>' +
+'<div class="chips">' + memberChipsHtml(allMemberIds()) + '</div>' +
+'<div class="unit-songs"><span class="s">♪「' + s0.t + '」' + s0.g + "（" + s0.y + "年）" + (s0.tier === 2? ' <span class="gem-badge">✦ 発掘曲</span>': "") + '</span></div>';
+wrap.appendChild(abox);
+}
+state.units.forEach(function (u, ui) {
+var my = songsForUnit(ui);
+var box = document.createElement("div");
+box.className = "unit result-unit";
+box.style.cursor = "default";
+var songsHtml = my.length
+? my.map(function (x) { return '<span class="s">♪「' + SONGS[x.idx].t + '」' + SONGS[x.idx].g + "（" + SONGS[x.idx].y + "年）" + (SONGS[x.idx].tier === 2? ' <span class="gem-badge">✦ 発掘曲</span>': "") + '</span>';}).join("")
+: '<span class="s small">担当曲なし</span>';
+box.innerHTML =
+'<div class="uhead"><span class="kind">' + u.kind + '</span><h3>' + unitLabelEsc(ui) + '</h3></div>' +
+'<div class="chips">' + memberChipsHtml(u.members) + '</div>' +
+'<div class="unit-songs">' + songsHtml + '</div>';
+wrap.appendChild(box);
+});
+drawPoster();
+$("posterImg").src = posterCanvas.toDataURL("image/png");
+refreshXLink();
+if (recordHistory !== false) {
+  state.history.unshift({
+    time: new Date(),
+    units: state.units.map(function (u, ui) { return unitLabel(ui);}),
+    songs: orderedIndices().map(function (ix) { return SONGS[state.songs[ix].idx].t;})
+  });
+}
+renderHistory();
+saveState();
+}
+ function renderHistory() {
+var list = $("historyList");
+if (!state.history.length) { list.innerHTML = '<p class="history-empty">なし</p>'; return;}
+list.innerHTML = "";
+state.history.forEach(function (h) {
+var d = document.createElement("div"); d.className = "history-item";
+var hh = ("0" + h.time.getHours()).slice(-2), mm = ("0" + h.time.getMinutes()).slice(-2);
+d.innerHTML = '<b>' + hh + ":" + mm + ' の編成</b>' +
+'<br>' + h.units.map(esc).join("／") + '<br><span class="small">♪ ' + h.songs.map(esc).join("、") + '</span>';
+list.appendChild(d);
+});
+}
+
+ /* ---------- poster (canvas) ---------- */
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function wrapText(ctx, text, x, y, maxW, lh) {
+      var chars = text.split(""), line = "", yy = y;
+      for (var i = 0; i < chars.length; i++) {
+        var test = line + chars[i];
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = chars[i]; yy += lh; }
+        else line = test;
+      }
+      if (line) ctx.fillText(line, x, yy);
+      return yy + lh;
+    }
+    function drawPoster() {
+      var W = 1080;
+      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var ink = dark ? "#f7ecf2" : "#2b1220";
+      var sub = dark ? "#c4a9b8" : "#6d5561";
+      var cardBg = dark ? "#2e212b" : "#fdf3f8";
+      var F_TITLE = "800 28px 'M PLUS Rounded 1c', sans-serif";
+      var F_NAME = "700 29px 'M PLUS Rounded 1c', sans-serif";
+      var F_SONG = "500 27px 'M PLUS Rounded 1c', sans-serif";
+      var F_LIST = "700 27px 'M PLUS Rounded 1c', sans-serif";
+      var mc = document.createElement("canvas").getContext("2d");
+      function tokenizeForWrap(text) {
+        var s = String(text), toks = [], i = 0;
+        while (i < s.length) {
+          var m = s.slice(i).match(/^[A-Za-z0-9]+(?:[=\u0027\u2019.\-][A-Za-z0-9]+)*/);
+          if (m) { toks.push(m[0]); i += m[0].length; }
+          else { toks.push(s[i]); i++; }
+        }
+        var merged = [];
+        for (var k = 0; k < toks.length; k++) {
+          if ((toks[k] === "\u0027" || toks[k] === "\u2019") && k + 1 < toks.length) { toks[k + 1] = toks[k] + toks[k + 1]; continue; }
+          merged.push(toks[k]);
+        }
+        return merged;
+      }
+      function linesOf(text, font, maxW) {
+        mc.font = font;
+        /* Fix5: wrap only at token boundaries; English words (BEYOOOOONDS, Juice=Juice, '14 etc.) are single tokens and never split */
+        var toks = tokenizeForWrap(text), out = [], line = "";
+        for (var i = 0; i < toks.length; i++) {
+          var tok = toks[i], cand = line + tok;
+          if (mc.measureText(cand).width > maxW && line) { out.push(line); line = tok; }
+          else line = cand;
+        }
+        if (line) out.push(line);
+        return out.length ? out : [""];
+      }
+      function fillFitted(ctx2, txt, fx, fy, font, maxW) {
+        ctx2.font = font;
+        var wdt = ctx2.measureText(txt).width;
+        if (wdt > maxW) {
+          var mm = font.match(/(\d+)px/);
+          var sz = mm ? parseInt(mm[1], 10) : 28;
+          var ns = Math.max(15, Math.floor(sz * maxW / wdt));
+          ctx2.font = font.replace(/\d+px/, ns + "px");
+        }
+        ctx2.fillText(txt, fx, fy);
+        ctx2.font = font;
+      }
+      var innerW = W - 152;
+      var blocks = [];
+      var as = allSong();
+      if (as) {
+        var s0 = SONGS[as.idx];
+        blocks.push({
+          kind: "全体曲",
+          title: "♪「" + s0.t + "」（" + s0.y + "年）",
+          names: allMemberIds().map(function (id) { var m = memberById(id); return m.name; }).join("／"),
+          song: "全員11人で歌う全体曲"
+        });
+      }
+      state.units.forEach(function (u, ui) {
+        var my = songsForUnit(ui);
+        blocks.push({
+          kind: u.kind,
+          title: u.name.trim() ? u.name.trim() : u.kind + "ユニット",
+          names: u.members.map(function (id) { var m = memberById(id); return m.name; }).join("／"),
+          song: my.length ? "♪「" + SONGS[my[0].idx].t + "」（" + SONGS[my[0].idx].y + "年）" : "担当曲なし"
+        });
+      });
+      blocks.forEach(function (b) {
+        b.titleLines = linesOf(b.kind + "　" + b.title, F_TITLE, innerW);
+        b.nameLines = linesOf(b.names, F_NAME, innerW);
+        b.songLines = linesOf(b.song, F_SONG, innerW);
+        b.h = 46 + (b.titleLines.length - 1) * 38 + 48 + (b.nameLines.length - 1) * 40 + 44 + (b.songLines.length - 1) * 37 + 28;
+      });
+      var listLines = [];
+      orderedIndices().forEach(function (sidx, pos) {
+        var ss = state.songs[sidx];
+        var s = SONGS[ss.idx];
+        var who = ss.unit === "all" ? "全員（全体曲）" : unitLabel(ss.unit);
+        var txt = (pos + 1) + ".「" + s.t + "」 → " + who;
+        linesOf(txt, F_LIST, W - 112).forEach(function (l) { listLines.push(l); });
+      });
+      var headerH = 168;
+      var blocksH = 0;
+      blocks.forEach(function (b) { blocksH += b.h + 12; });
+      var H = headerH + 34 + blocksH + 30 + 52 + listLines.length * 40 + 92;
+      var c = document.createElement("canvas"); c.width = W; c.height = H;
+      var x = c.getContext("2d");
+      x.fillStyle = dark ? "#241a22" : "#ffffff"; x.fillRect(0, 0, W, H);
+      x.fillStyle = "#e6007e"; x.fillRect(0, 0, W, headerH);
+      x.fillStyle = "#ffffff";
+      x.font = "800 46px 'M PLUS Rounded 1c', sans-serif";
+      x.fillText("ハロプロ ユニットガチャ", 56, 76);
+      x.font = "700 30px 'M PLUS Rounded 1c', sans-serif";
+      x.fillText("私のドリーム編成＆セットリスト", 56, 128);
+      var yy = headerH + 34;
+      blocks.forEach(function (b) {
+        x.fillStyle = cardBg;
+        roundRect(x, 48, yy, W - 96, b.h, 18); x.fill();
+        var cur = yy + 46;
+        x.font = F_TITLE; x.fillStyle = "#e6007e";
+        b.titleLines.forEach(function (l, li) { if (li) cur += 38; fillFitted(x, l, 76, cur, F_TITLE, innerW); });
+        cur += 48;
+        x.font = F_NAME; x.fillStyle = ink;
+        b.nameLines.forEach(function (l, li) { if (li) cur += 40; fillFitted(x, l, 76, cur, F_NAME, innerW); });
+        cur += 44;
+        x.font = F_SONG; x.fillStyle = sub;
+        b.songLines.forEach(function (l, li) { if (li) cur += 37; fillFitted(x, l, 76, cur, F_SONG, innerW); });
+        yy += b.h + 12;
+      });
+      yy += 18;
+      x.fillStyle = "#e6007e";
+      x.font = "800 30px 'M PLUS Rounded 1c', sans-serif";
+      x.fillText("セットリスト（全5曲）", 56, yy + 30);
+      yy += 52;
+      x.fillStyle = ink;
+      x.font = F_LIST;
+      listLines.forEach(function (l) { yy += 40; fillFitted(x, l, 56, yy - 10, F_LIST, W - 112); });
+      x.fillStyle = sub;
+      x.font = "700 24px 'M PLUS Rounded 1c', sans-serif";
+      var now = new Date();
+      x.fillText(now.getFullYear() + "/" + (now.getMonth() + 1) + "/" + now.getDate() + "　#ハロプロユニットガチャ #ハロプロ", 56, H - 38);
+      posterCanvas = c;
+      cachePosterFile();
+    }
+
+    /* ---------- share actions ---------- */
+    /* 「画像を保存」だけ環境分岐にする（iOSはブラウザごとに download の挙動が違うため）。
+       前提：ポスターの File（haropro-unit-gacha.png / image/png）は結果表示時点で
+       cachePosterFile() が Blob から先に作って posterFile にキャッシュ済み。
+       クリック時に canvas の非同期生成（toBlob等）は挟まない。
+       優先順位：
+       1) navigator.canShare({files:[file]}) が true なら navigator.share({files:[file]})
+          → iOSの共有シート（「画像を保存」含む）＝ユーザーの言う保存ウィンドウ。
+          reject／例外時は握りつぶさずフォールバックへ（AbortError＝ユーザーが
+          閉じた場合はフォールバックしない）。
+       2) LINE内ブラウザ等 download が効かない環境では、画像ページへ遷移させず
+          画面内オーバーレイでポスターを表示し「長押しで保存」を案内する。
+       3) それ以外（PC・Android・iOS Safari等で共有シート不可の場合）は従来通り
+          一時的な a 要素（download属性付き）のプログラムクリックでダウンロード発火。 */
+    function isLineInAppBrowser() {
+      var ua = navigator.userAgent || "";
+      return /Line\//i.test(ua) || ua.indexOf("Line") !== -1;
+    }
+    function ensurePosterObjectUrl() {
+      if (!posterObjectUrl && posterBlob) applyPosterBlobUrl();
+      return posterObjectUrl;
+    }
+    function showSaveOverlay() {
+      var url = ensurePosterObjectUrl();
+      if (!url) {
+        var mainImg = $("posterImg");
+        var cur = mainImg ? mainImg.getAttribute("src") : null;
+        if (cur) url = cur;
+      }
+      if (!url) { toast("画像を作れませんでした"); return; }
+      var img = $("saveOverlayImg");
+      if (img) img.src = url;
+      var ov = $("saveOverlay");
+      if (ov) ov.classList.remove("hidden");
+    }
+    function closeSaveOverlay() {
+      var ov = $("saveOverlay");
+      if (ov) ov.classList.add("hidden");
+    }
+    function fallbackSave() {
+      if (isLineInAppBrowser()) { showSaveOverlay(); return; }
+      var url = ensurePosterObjectUrl();
+      if (!url) { toast("画像を作れませんでした"); return; }
+      if (triggerPosterDownload(url)) {
+        toast("保存を開始しました。ダウンロード／写真への保存を確認してください");
+      } else {
+        showSaveOverlay();
+      }
+    }
+    $("savePosterBtn").addEventListener("click", function () {
+      if (!posterBlob && !posterObjectUrl && !posterFile) {
+        toast("画像を作れませんでした");
+        return;
+      }
+      /* キャッシュ済み Blob から File が無い場合のみ同期的に包み直す（非同期生成はしない） */
+      if (!posterFile && posterBlob) {
+        try { posterFile = new File([posterBlob], "haropro-unit-gacha.png", { type: "image/png" }); } catch (e) { posterFile = null; }
+      }
+      /* 分岐1：ファイル共有シート */
+      if (posterFile && navigator.share && typeof navigator.canShare === "function") {
+        var canShareFiles = false;
+        try { canShareFiles = navigator.canShare({ files: [posterFile] }); } catch (e) { canShareFiles = false; }
+        if (canShareFiles) {
+          try {
+            var sharePromise = navigator.share({ files: [posterFile] });
+            if (sharePromise && typeof sharePromise.catch === "function") {
+              sharePromise.then(function () {}, function (err) {
+                if (err && err.name === "AbortError") return;
+                fallbackSave();
+              });
+            }
+          } catch (e) {
+            fallbackSave();
+          }
+          return;
+        }
+      }
+      /* 分岐2（LINE→オーバーレイ）／分岐3（ダウンロード） */
+      fallbackSave();
+    });
+    (function wireSaveOverlay() {
+      var c1 = $("saveOverlayCloseBtn");
+      if (c1) c1.addEventListener("click", closeSaveOverlay);
+      var c2 = $("saveOverlayCloseBtn2");
+      if (c2) c2.addEventListener("click", closeSaveOverlay);
+      var ov = $("saveOverlay");
+      if (ov) ov.addEventListener("click", function (e) { if (e.target === this) closeSaveOverlay(); });
+    })();
+    function legacyCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      return ok;
+    }
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, function () {
+          toast(legacyCopy(text) ? okMsg : "コピーできませんでした");
+        });
+      } else {
+        toast(legacyCopy(text) ? okMsg : "コピーできませんでした");
+      }
+    }
+    function writeClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () { legacyCopy(text); });
+      } else legacyCopy(text);
+    }
+    $("copyTextBtn").addEventListener("click", function () {
+      copyText(shareText(), "投稿文をコピーしました ✓");
+    });
+    document.querySelectorAll(".copyLinkBtn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        copyText(APP_URL, "リンクをコピーしました ✓");
+      });
+    });
+    /* 共有ダイアログは参考サイト（idol-dream-gacha）と同じ仕様：
+       「結果をシェア」でダイアログを開き、プレビュー＋3ボタンだけ。
+       「Xで投稿」は素の <a> リンクで、クリック時に非同期処理を一切挟まない。
+       href は結果が描画されるたびに計算して埋め込んでおく
+       （text=短文＋ハッシュタグ、url=公開URLに分離。text にURLは含めない）。
+       ※ navigator.share を使うのは「画像を保存」の分岐1（ファイル共有シート）だけ。
+       X投稿の経路では使わない。 */
+    function refreshXLink() {
+      var el = $("xBtn");
+      if (el) el.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareTextShort()) + "&url=" + encodeURIComponent(APP_URL);
+    }
+    refreshXLink();
+    function openShare() {
+      refreshXLink();
+      /* ダイアログを開いた時点でポスターの Blob を用意し、
+         プレビューにその Blob URL を指させる（保存は button の
+         ハンドラが同じキャッシュ済み Blob を使う） */
+      $("shareModal").classList.remove("hidden");
+      var img = $("sharePosterImg");
+      if (posterObjectUrl) { img.src = posterObjectUrl; }
+      else if (posterBlob) { applyPosterBlobUrl(); if (posterObjectUrl) img.src = posterObjectUrl; }
+      else if (posterCanvas) {
+        posterCanvas.toBlob(function (blob) {
+          if (!blob) { img.src = posterCanvas.toDataURL("image/png"); return; }
+          posterBlob = blob;
+          try { posterFile = new File([blob], "haropro-unit-gacha.png", { type: "image/png" }); } catch (e) {}
+          applyPosterBlobUrl();
+        }, "image/png");
+        var cur = $("posterImg").getAttribute("src");
+        if (cur) img.src = cur;
+      }
+    }
+    function closeShare() { $("shareModal").classList.add("hidden"); }
+    $("openShareBtn").addEventListener("click", openShare);
+    $("shareCloseBtn").addEventListener("click", closeShare);
+    $("shareModal").addEventListener("click", function (e) { if (e.target === this) closeShare(); });
+    /* ---------- リセット（確認ダイアログ付き） ---------- */
+    function askReset() { $("resetModal").classList.remove("hidden"); }
+    function closeReset() { $("resetModal").classList.add("hidden"); }
+    $("resetCancelBtn").addEventListener("click", closeReset);
+    $("resetModal").addEventListener("click", function (e) { if (e.target === this) closeReset(); });
+    $("resetOkBtn").addEventListener("click", function () {
+      closeReset();
+      clearSave();
+      var keepHistory = state.history;
+      state = freshState(); state.history = keepHistory;
+      openTimers.forEach(function (t) { clearTimeout(t); }); openTimers = [];
+      $("gachaGrid").innerHTML = "";
+      $("resultWrap").innerHTML = "";
+      posterCanvas = null; posterBlob = null; posterFile = null;
+      if (posterObjectUrl) { try { URL.revokeObjectURL(posterObjectUrl); } catch (e) {} posterObjectUrl = null; }
+      $("posterImg").removeAttribute("src");
+      $("revealNote").classList.add("hidden");
+      $("openAllBtn").classList.add("hidden");
+      $("openAllSticky").classList.add("hidden");
+      $("toStep2Btn").classList.add("hidden");
+      $("songList").innerHTML = "";
+      $("assignProgress").classList.add("hidden");
+      $("toStep4Btn").disabled = true;
+      $("songNote").textContent = "";
+      currentStep = 1;
+      goStep(1);
+      toast("最初からはじめます");
+    });
+    $("againBtn").addEventListener("click", askReset);
+    $("resetTopBtn").addEventListener("click", askReset);
+
+    /* ---------- 離脱直前にも保存（保険） ---------- */
+    window.addEventListener("pagehide", saveState);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") saveState();
+    });
+
+    /* ---------- 起動時：保存済み状態があれば復元 ---------- */
+    (function restoreOnLoad() {
+      var saved = loadSave();
+      if (!saved) { renderHistory(); return; }
+      state = saved.state;
+      if (saved.pool) { var pr = document.querySelector('input[name="pool"][value="' + saved.pool + '"]'); if (pr) pr.checked = true; }
+      if (saved.mode) { var mr = document.querySelector('input[name="mode"][value="' + saved.mode + '"]'); if (mr) mr.checked = true; }
+      if (!state.drawn.length) { renderHistory(); return; }
+      renderGacha();
+      $("revealNote").classList.remove("hidden");
+      updateReveal();
+      if (saved.step >= 2) renderFormation();
+      if (state.songsDrawn) renderSongs();
+      if (saved.step === 4) renderResult(false);
+      goStep(saved.step);
+      toast("前回の続きを復元しました");
+    })();
+    </script>
+  </body>
+</html>
