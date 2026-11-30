@@ -673,7 +673,17 @@
     });
 
     /* ================= DATA : SONGS =================
-       tier: 0=定番 1=知る人ぞ知る 2=発掘 / fit: solo|small|harmony|large|any */
+       tier: 0=定番 1=知る人ぞ知る 2=発掘 / fit: solo|small|harmony|large|any
+       【楽曲の管理方法】アプリ内に埋め込んだ固定リスト（全214曲）。区分は
+       hp-setlist.com「歌唱回数ランキング」（2026-11-30取得）の全期間と
+       2026年（1/1〜12/31指定・データは11/9まで）の合算で決める：
+       定番=両ランキングの1〜50位の和集合(93曲)／知る人ぞ知る=両ランキングの
+       51〜100位の和集合から定番を除いたもの(83曲)／どちらも圏外=発掘(38曲)。
+       他アーティストのカバー曲などハロプロ以外の楽曲は含めない。
+       抽選はモード別の配分（MIXES）で区分ごとに数を決め、区分内は一様ランダム。
+       偏り対策として、前回のプレイで出た5曲は次回の抽選プールから
+       （候補が足りる区分では）外す。並び順は保存データ（曲インデックス）の
+       互換のため従来順を維持し、ランキングで新規追加した曲は末尾に置く。 */
     var FIT_LABEL = {
       solo: "ソロでじっくり聴かせる曲",
       small: "少人数で映える曲",
@@ -682,65 +692,65 @@
       any: "どの編成でもハマる曲"
     };
     var SONGS = [
-      /* ---- 定番 ---- */
+      /* ---- 従来リスト（区分は各行の tier が正。並びは保存互換のため従来順） ---- */
       { t:"LOVEマシーン", g:"モーニング娘。", y:1999, tier:0, moods:["明るい","ダンス"], fit:"large", d:"国民的ヒット曲。" },
       { t:"恋愛レボリューション21", g:"モーニング娘。", y:2000, tier:0, moods:["明るい","ダンス"], fit:"large", d:"掛け声で盛り上がる定番。" },
       { t:"ザ☆ピース！", g:"モーニング娘。", y:2001, tier:0, moods:["明るい","かわいい"], fit:"large", d:"ピースフルな応援歌。" },
-      { t:"ハッピーサマーウェディング", g:"モーニング娘。", y:2000, tier:0, moods:["明るい","感動"], fit:"large", d:"両親への感謝の歌。" },
-      { t:"ミニモニ。ジャンケンぴょん！", g:"ミニモニ。", y:2001, tier:0, moods:["かわいい","明るい"], fit:"small", d:"じゃんけんキッズソング。" },
+      { t:"ハッピーサマーウェディング", g:"モーニング娘。", y:2000, tier:1, moods:["明るい","感動"], fit:"large", d:"両親への感謝の歌。" },
+      { t:"ミニモニ。ジャンケンぴょん！", g:"ミニモニ。", y:2001, tier:2, moods:["かわいい","明るい"], fit:"small", d:"じゃんけんキッズソング。" },
       { t:"桃色片想い", g:"松浦亜弥", y:2002, tier:0, moods:["かわいい","切ない"], fit:"solo", d:"片想いのソロ名曲。" },
       { t:"Yeah! めっちゃホリディ", g:"松浦亜弥", y:2002, tier:0, moods:["明るい","夏"], fit:"solo", d:"夏全開のソロ曲。" },
-      { t:"シャボン玉", g:"モーニング娘。", y:2003, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"ロックな失恋ソング。" },
+      { t:"シャボン玉", g:"モーニング娘。", y:2003, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"ロックな失恋ソング。" },
       { t:"浪漫 〜MY DEAR BOY〜", g:"モーニング娘。", y:2004, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"和風ダンスナンバー。" },
       { t:"わがまま 気のまま 愛のジョーク", g:"モーニング娘。", y:2013, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"フォーメーションダンス曲。" },
       { t:"What is LOVE?", g:"モーニング娘。'14", y:2014, tier:0, moods:["ダンス","かっこいい"], fit:"large", d:"EDMダンスナンバー。" },
       { t:"泡沫サタデーナイト！", g:"モーニング娘。'16", y:2016, tier:0, moods:["ダンス","かっこいい"], fit:"large", d:"ディスコファンク曲。" },
       { t:"夢見る 15歳", g:"スマイレージ", y:2010, tier:0, moods:["明るい","かわいい"], fit:"small", d:"15歳のデビュー曲。" },
-      { t:"私、ちょいとカワイイ裏番長", g:"スマイレージ", y:2011, tier:0, moods:["かっこいい","かわいい"], fit:"small", d:"裏番長のギャップ曲。" },
+      { t:"私、ちょいとカワイイ裏番長", g:"スマイレージ", y:2011, tier:1, moods:["かっこいい","かわいい"], fit:"small", d:"裏番長のギャップ曲。" },
       { t:"大器晩成", g:"アンジュルム", y:2015, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"魂のロックナンバー。" },
       { t:"次々続々", g:"アンジュルム", y:2016, tier:0, moods:["ダンス","かっこいい"], fit:"large", d:"高速ダンスの代表曲。" },
       { t:"「ひとりで生きられそう」って それってねえ、褒めているの？", g:"Juice=Juice", y:2019, tier:0, moods:["切ない","大人っぽい"], fit:"harmony", d:"強がりな女心の歌。" },
-      { t:"Fiesta! Fiesta!", g:"Juice=Juice", y:2017, tier:0, moods:["明るい","ダンス","ラテン"], fit:"large", d:"ラテンのお祭りソング。" },
+      { t:"Fiesta! Fiesta!", g:"Juice=Juice", y:2017, tier:1, moods:["明るい","ダンス","ラテン"], fit:"large", d:"ラテンのお祭りソング。" },
       { t:"初恋サンライズ", g:"つばきファクトリー", y:2017, tier:0, moods:["明るい","爽やか"], fit:"large", d:"爽やかなデビュー曲。" },
-      { t:"低温火傷", g:"つばきファクトリー", y:2018, tier:0, moods:["切ない","バラード"], fit:"harmony", d:"切ない恋の名曲。" },
+      { t:"低温火傷", g:"つばきファクトリー", y:2018, tier:1, moods:["切ない","バラード"], fit:"harmony", d:"切ない恋の名曲。" },
       { t:"今夜だけ浮かれたかった", g:"つばきファクトリー", y:2018, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"夏の夜のダンス曲。" },
-      { t:"ジンギスカン", g:"Berryz工房", y:2008, tier:0, moods:["明るい","ダンス"], fit:"large", d:"賑やかなカバー曲。" },
-      { t:"付き合ってるのに片思い", g:"Berryz工房", y:2007, tier:0, moods:["明るい","切ない"], fit:"large", d:"恋のモヤモヤソング。" },
-      { t:"雄叫びボーイ WAO!", g:"Berryz工房", y:2010, tier:0, moods:["明るい","元気"], fit:"large", d:"元気な応援ソング。" },
+      { t:"ジンギスカン", g:"Berryz工房", y:2008, tier:2, moods:["明るい","ダンス"], fit:"large", d:"賑やかなカバー曲。" },
+      { t:"付き合ってるのに片思い", g:"Berryz工房", y:2007, tier:2, moods:["明るい","切ない"], fit:"large", d:"恋のモヤモヤソング。" },
+      { t:"雄叫びボーイ WAO!", g:"Berryz工房", y:2010, tier:2, moods:["明るい","元気"], fit:"large", d:"元気な応援ソング。" },
       { t:"Danceでバコーン！", g:"℃-ute", y:2010, tier:0, moods:["ダンス","かっこいい"], fit:"large", d:"踊らせるダンス曲。" },
       { t:"Kiss me 愛してる", g:"℃-ute", y:2011, tier:0, moods:["かっこいい","大人っぽい"], fit:"large", d:"大人のダンス曲。" },
-      { t:"眼鏡の男の子", g:"BEYOOOOONDS", y:2019, tier:0, moods:["明るい","演劇的"], fit:"large", d:"寸劇仕立ての人気曲。" },
-      { t:"ニッポンノD・N・A！", g:"BEYOOOOONDS", y:2019, tier:0, moods:["明るい","ダンス"], fit:"large", d:"和風ポップチューン。" },
-      { t:"運命 CHACHACHACHA〜N", g:"OCHA NORMA", y:2022, tier:0, moods:["明るい","かわいい"], fit:"large", d:"チャチャなデビュー曲。" },
-      { t:"愛おしくってごめんね", g:"カントリー・ガールズ", y:2015, tier:0, moods:["かわいい","明るい"], fit:"small", d:"昭和歌謡風デビュー曲。" },
-      { t:"ドスコイ！ケンキョにダイタン", g:"こぶしファクトリー", y:2015, tier:0, moods:["明るい","元気"], fit:"large", d:"相撲がテーマのデビュー曲。" },
-      { t:"へいらっしゃい！〜ニッポンで会いましょう〜", g:"ロージークロニクル", y:2025, tier:0, moods:["明るい","和風"], fit:"large", d:"元気なデビュー曲。" },
+      { t:"眼鏡の男の子", g:"BEYOOOOONDS", y:2019, tier:2, moods:["明るい","演劇的"], fit:"large", d:"寸劇仕立ての人気曲。" },
+      { t:"ニッポンノD・N・A！", g:"BEYOOOOONDS", y:2019, tier:1, moods:["明るい","ダンス"], fit:"large", d:"和風ポップチューン。" },
+      { t:"運命 CHACHACHACHA〜N", g:"OCHA NORMA", y:2022, tier:2, moods:["明るい","かわいい"], fit:"large", d:"チャチャなデビュー曲。" },
+      { t:"愛おしくってごめんね", g:"カントリー・ガールズ", y:2015, tier:2, moods:["かわいい","明るい"], fit:"small", d:"昭和歌謡風デビュー曲。" },
+      { t:"ドスコイ！ケンキョにダイタン", g:"こぶしファクトリー", y:2015, tier:2, moods:["明るい","元気"], fit:"large", d:"相撲がテーマのデビュー曲。" },
+      { t:"へいらっしゃい！〜ニッポンで会いましょう〜", g:"ロージークロニクル", y:2025, tier:2, moods:["明るい","和風"], fit:"large", d:"元気なデビュー曲。" },
       { t:"サマーナイトタウン", g:"モーニング娘。", y:1998, tier:0, moods:["大人っぽい","切ない"], fit:"harmony", d:"都会的で大人な曲。" },
-      /* ---- 知る人ぞ知る ---- */
+
       { t:"リゾナント ブルー", g:"モーニング娘。", y:2008, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"クールな代表曲。" },
       { t:"なんちゃって恋愛", g:"モーニング娘。", y:2009, tier:1, moods:["切ない","大人っぽい"], fit:"harmony", d:"切ない大人の恋の歌。" },
-      { t:"気まぐれプリンセス", g:"モーニング娘。", y:2009, tier:1, moods:["かっこいい","大人っぽい"], fit:"large", d:"アラビアンなダンス曲。" },
-      { t:"Only you", g:"モーニング娘。", y:2011, tier:1, moods:["明るい","爽やか"], fit:"large", d:"フレッシュな一曲。" },
-      { t:"恋愛ハンター", g:"モーニング娘。", y:2012, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"ダブステップな一曲。" },
-      { t:"そうじゃない", g:"モーニング娘。'16", y:2016, tier:1, moods:["かっこいい","切ない"], fit:"harmony", d:"エモーショナルな曲。" },
+      { t:"気まぐれプリンセス", g:"モーニング娘。", y:2009, tier:0, moods:["かっこいい","大人っぽい"], fit:"large", d:"アラビアンなダンス曲。" },
+      { t:"Only you", g:"モーニング娘。", y:2011, tier:2, moods:["明るい","爽やか"], fit:"large", d:"フレッシュな一曲。" },
+      { t:"恋愛ハンター", g:"モーニング娘。", y:2012, tier:2, moods:["かっこいい","ダンス"], fit:"large", d:"ダブステップな一曲。" },
+      { t:"そうじゃない", g:"モーニング娘。'16", y:2016, tier:2, moods:["かっこいい","切ない"], fit:"harmony", d:"エモーショナルな曲。" },
       { t:"女子かしまし物語", g:"モーニング娘。", y:2004, tier:1, moods:["明るい","個性的"], fit:"large", d:"メンバー紹介ソング。" },
-      { t:"ふるさと", g:"モーニング娘。", y:1999, tier:1, moods:["バラード","感動"], fit:"harmony", d:"故郷を歌うバラード。" },
+      { t:"ふるさと", g:"モーニング娘。", y:1999, tier:0, moods:["バラード","感動"], fit:"harmony", d:"故郷を歌うバラード。" },
       { t:"スッペシャル ジェネレーション", g:"Berryz工房", y:2005, tier:1, moods:["明るい","ダンス"], fit:"large", d:"初期のライブ定番。" },
-      { t:"恋の呪縛", g:"Berryz工房", y:2004, tier:1, moods:["かっこいい","切ない"], fit:"small", d:"インパクト強い初期曲。" },
-      { t:"都会っ子 純情", g:"℃-ute", y:2007, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"クールなデビュー曲。" },
-      { t:"涙の色", g:"℃-ute", y:2008, tier:1, moods:["切ない","バラード"], fit:"harmony", d:"しっとりした失恋歌。" },
-      { t:"悲しき雨降り", g:"℃-ute", y:2013, tier:1, moods:["切ない","雨"], fit:"harmony", d:"雨の日の名曲。" },
-      { t:"I miss you", g:"℃-ute", y:2014, tier:1, moods:["バラード","ハモリ"], fit:"harmony", d:"コーラスが聴きどころ。" },
+      { t:"恋の呪縛", g:"Berryz工房", y:2004, tier:2, moods:["かっこいい","切ない"], fit:"small", d:"インパクト強い初期曲。" },
+      { t:"都会っ子 純情", g:"℃-ute", y:2007, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"クールなデビュー曲。" },
+      { t:"涙の色", g:"℃-ute", y:2008, tier:2, moods:["切ない","バラード"], fit:"harmony", d:"しっとりした失恋歌。" },
+      { t:"悲しき雨降り", g:"℃-ute", y:2013, tier:2, moods:["切ない","雨"], fit:"harmony", d:"雨の日の名曲。" },
+      { t:"I miss you", g:"℃-ute", y:2014, tier:2, moods:["バラード","ハモリ"], fit:"harmony", d:"コーラスが聴きどころ。" },
       { t:"臥薪嘗胆", g:"アンジュルム", y:2015, tier:1, moods:["かっこいい","ロック"], fit:"large", d:"魂のロック曲。" },
-      { t:"七転び八起き", g:"アンジュルム", y:2015, tier:1, moods:["明るい","元気"], fit:"large", d:"前向きな応援歌。" },
-      { t:"カラダだけが大人になったんじゃない", g:"Juice=Juice", y:2016, tier:1, moods:["かっこいい","大人っぽい"], fit:"large", d:"等身大の歌。" },
-      { t:"生まれたての Baby Love", g:"Juice=Juice", y:2015, tier:1, moods:["明るい","爽やか"], fit:"large", d:"恋のきらめきソング。" },
-      { t:"意識高い乙女のジレンマ", g:"つばきファクトリー", y:2020, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"意識高い系の話題作。" },
-      { t:"涙のヒロイン降板劇", g:"つばきファクトリー", y:2021, tier:1, moods:["切ない","演劇的"], fit:"harmony", d:"ドラマチックな切ない曲。" },
-      { t:"桜ナイトフィーバー", g:"こぶしファクトリー", y:2016, tier:1, moods:["明るい","和風"], fit:"large", d:"桜の下の和風ディスコ。" },
-      { t:"ホントのじぶん", g:"Buono!", y:2007, tier:1, moods:["明るい","ロック"], fit:"small", d:"アニメ主題歌のトリオ曲。" },
-      { t:"GOOD BYE 夏男", g:"松浦亜弥", y:2003, tier:1, moods:["明るい","夏"], fit:"solo", d:"夏の終わりの恋の歌。" },
-      /* ---- 発掘（カップリング／アルバム／インディーズ） ---- */
+      { t:"七転び八起き", g:"アンジュルム", y:2015, tier:2, moods:["明るい","元気"], fit:"large", d:"前向きな応援歌。" },
+      { t:"カラダだけが大人になったんじゃない", g:"Juice=Juice", y:2016, tier:2, moods:["かっこいい","大人っぽい"], fit:"large", d:"等身大の歌。" },
+      { t:"生まれたての Baby Love", g:"Juice=Juice", y:2015, tier:0, moods:["明るい","爽やか"], fit:"large", d:"恋のきらめきソング。" },
+      { t:"意識高い乙女のジレンマ", g:"つばきファクトリー", y:2020, tier:2, moods:["かっこいい","ダンス"], fit:"large", d:"意識高い系の話題作。" },
+      { t:"涙のヒロイン降板劇", g:"つばきファクトリー", y:2021, tier:2, moods:["切ない","演劇的"], fit:"harmony", d:"ドラマチックな切ない曲。" },
+      { t:"桜ナイトフィーバー", g:"こぶしファクトリー", y:2016, tier:2, moods:["明るい","和風"], fit:"large", d:"桜の下の和風ディスコ。" },
+      { t:"ホントのじぶん", g:"Buono!", y:2007, tier:2, moods:["明るい","ロック"], fit:"small", d:"アニメ主題歌のトリオ曲。" },
+      { t:"GOOD BYE 夏男", g:"松浦亜弥", y:2003, tier:2, moods:["明るい","夏"], fit:"solo", d:"夏の終わりの恋の歌。" },
+
       { t:"悲しきヘブン", g:"℃-ute", y:2012, tier:2, moods:["切ない","ハモリ"], fit:"small", d:"伝説的デュエット曲。" },
       { t:"五線譜のたすき", g:"アンジュルム", y:2015, tier:2, moods:["バラード","ハモリ"], fit:"harmony", d:"珠玉のバラード。" },
       { t:"アツイ！", g:"BEYOOOOONDS", y:2019, tier:2, moods:["明るい","元気"], fit:"large", d:"ライブで盛り上がる曲。" },
@@ -748,7 +758,7 @@
       { t:"愛されすぎることはないのよ", g:"モーニング娘。", y:2010, tier:2, moods:["かっこいい","大人っぽい"], fit:"harmony", d:"大人のアルバム曲。" },
       { t:"でっかい宇宙に愛がある", g:"モーニング娘。", y:2001, tier:2, moods:["明るい","感動"], fit:"large", d:"宇宙規模の愛の歌。" },
       { t:"NEVER FORGET", g:"モーニング娘。", y:1999, tier:2, moods:["バラード","感動"], fit:"harmony", d:"卒業と旅立ちの歌。" },
-      { t:"友情 純情 oh 青春", g:"Berryz工房", y:2010, tier:2, moods:["明るい","青春"], fit:"large", d:"隠れた青春ソング。" },
+      { t:"友情 純情 oh 青春", g:"Berryz工房", y:2010, tier:1, moods:["明るい","青春"], fit:"large", d:"隠れた青春ソング。" },
       { t:"愛のスキスキ指数 上昇中", g:"Berryz工房", y:2012, tier:2, moods:["かわいい","明るい"], fit:"large", d:"スキスキな恋の歌。" },
       { t:"青春ソング", g:"℃-ute", y:2009, tier:2, moods:["明るい","青春"], fit:"large", d:"卒業の季節の曲。" },
       { t:"私が本気を出す夜", g:"つばきファクトリー", y:2021, tier:2, moods:["かっこいい","ダンス"], fit:"large", d:"クールなアルバム曲。" },
@@ -756,7 +766,151 @@
       { t:"ハナモヨウ", g:"つばきファクトリー", y:2016, tier:2, moods:["爽やか","明るい"], fit:"large", d:"可憐なインディーズ曲。" },
       { t:"微炭酸", g:"Juice=Juice", y:2018, tier:2, moods:["爽やか","切ない"], fit:"harmony", d:"淡く弾ける恋心の歌。" },
       { t:"ロマンスに目覚める妄想女子の歌", g:"Juice=Juice", y:2013, tier:2, moods:["かわいい","明るい"], fit:"small", d:"妄想女子の楽しい曲。" },
-      { t:"そこらのやつとは同じにされたくない", g:"雨ノ森 川海（BEYOOOOONDS）", y:2019, tier:2, moods:["かっこいい","ダンス"], fit:"small", d:"雨ノ森 川海の曲。" }
+      { t:"そこらのやつとは同じにされたくない", g:"雨ノ森 川海（BEYOOOOONDS）", y:2019, tier:2, moods:["かっこいい","ダンス"], fit:"small", d:"雨ノ森 川海の曲。" },
+      /* ---- ここから歌唱回数ランキング上位100で新規追加した67曲（順位順） ---- */
+      { t:"One・Two・Three", g:"モーニング娘。", y:2012, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"フォーメーションダンスの転機となった曲。" },
+      { t:"私が言う前に抱きしめなきゃね", g:"Juice=Juice", y:2013, tier:0, moods:["爽やか","かっこいい"], fit:"large", d:"Juice=Juiceのメジャーデビュー曲。" },
+      { t:"Magic of Love", g:"太陽とシスコムーン", y:1999, tier:0, moods:["大人っぽい","切ない"], fit:"harmony", d:"太陽とシスコムーンの代表曲。" },
+      { t:"そうだ! We're ALIVE", g:"モーニング娘。", y:2002, tier:0, moods:["明るい","元気"], fit:"large", d:"ポジティブな応援ソング。" },
+      { t:"ロマンスの途中", g:"Juice=Juice", y:2013, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"情熱的なメジャーデビュー曲。" },
+      { t:"I WISH", g:"モーニング娘。", y:2000, tier:0, moods:["明るい","感動"], fit:"large", d:"卒業ソングとしても知られる曲。" },
+      { t:"イジワルしないで 抱きしめてよ", g:"Juice=Juice", y:2013, tier:0, moods:["かっこいい","大人っぽい"], fit:"large", d:"大人の色気のダンス曲。" },
+      { t:"抱いて HOLD ON ME!", g:"モーニング娘。", y:1998, tier:0, moods:["大人っぽい","ダンス"], fit:"large", d:"初期モーニング娘。の代表曲。" },
+      { t:"ここにいるぜぇ!", g:"モーニング娘。", y:2002, tier:0, moods:["明るい","元気"], fit:"large", d:"会場が一体になる定番曲。" },
+      { t:"有頂天LOVE", g:"スマイレージ", y:2011, tier:0, moods:["明るい","かわいい"], fit:"small", d:"スマイレージの人気曲。" },
+      { t:"CHOICE&CHANCE", g:"Juice=Juice", y:2015, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"アルバム収録のダンス曲。" },
+      { t:"みかん", g:"モーニング娘。", y:2007, tier:0, moods:["明るい","爽やか"], fit:"large", d:"人生を歌う応援ソング。" },
+      { t:"スキちゃん", g:"S/mileage", y:2009, tier:0, moods:["かわいい","明るい"], fit:"small", d:"インディーズ時代の人気曲。" },
+      { t:"ドッキドキ! LOVEメール", g:"松浦亜弥", y:2001, tier:0, moods:["かわいい","明るい"], fit:"solo", d:"メール時代の恋の歌。" },
+      { t:"まっさらブルージーンズ", g:"℃-ute", y:2006, tier:0, moods:["爽やか","明るい"], fit:"large", d:"℃-uteのメジャーデビュー曲。" },
+      { t:"浮気なハニーパイ", g:"カントリー娘。に紺野と藤本(モーニング娘。)", y:2003, tier:0, moods:["明るい","かわいい"], fit:"small", d:"コミカルな浮気ソング。" },
+      { t:"Wonderful World", g:"Juice=Juice", y:2015, tier:0, moods:["爽やか","明るい"], fit:"large", d:"世界への愛を歌う曲。" },
+      { t:"Mr.Moonlight 〜愛のビッグバンド〜", g:"モーニング娘。", y:2001, tier:0, moods:["かっこいい","演劇的"], fit:"large", d:"ビッグバンド風の男役曲。" },
+      { t:"LOVE涙色", g:"松浦亜弥", y:2001, tier:0, moods:["切ない","大人っぽい"], fit:"solo", d:"失恋を歌うソロ曲。" },
+      { t:"赤いフリージア", g:"メロン記念日", y:2003, tier:0, moods:["爽やか","明るい"], fit:"small", d:"メロン記念日の代表曲。" },
+      { t:"Go Girl 〜恋のヴィクトリー〜", g:"モーニング娘。", y:2003, tier:0, moods:["明るい","元気"], fit:"large", d:"恋の勝利を歌う曲。" },
+      { t:"モーニングコーヒー", g:"モーニング娘。", y:1998, tier:0, moods:["爽やか","切ない"], fit:"harmony", d:"モーニング娘。のデビュー曲。" },
+      { t:"五月雨美女がさ乱れる", g:"Juice=Juice", y:2013, tier:0, moods:["かっこいい","大人っぽい"], fit:"large", d:"妖しい魅力の曲。" },
+      { t:"ドンデンガエシ", g:"アンジュルム", y:2015, tier:0, moods:["かっこいい","ロック"], fit:"large", d:"逆転を歌うロック曲。" },
+      { t:"伊達じゃないよ うちの人生は", g:"Juice=Juice", y:2014, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"人生を歌うダンス曲。" },
+      { t:"香水", g:"メロン記念日", y:2002, tier:0, moods:["大人っぽい","切ない"], fit:"small", d:"大人の恋の名曲。" },
+      { t:"46億年LOVE", g:"アンジュルム", y:2018, tier:0, moods:["明るい","ダンス"], fit:"large", d:"壮大な愛のダンス曲。" },
+      { t:"This is 運命", g:"メロン記念日", y:2001, tier:0, moods:["明るい","かわいい"], fit:"small", d:"メロン記念日のデビュー曲。" },
+      { t:"GIRLS BE AMBITIOUS", g:"Juice=Juice", y:2015, tier:0, moods:["明るい","元気"], fit:"large", d:"野心を歌うアルバム曲。" },
+      { t:"念には念", g:"こぶしファクトリー", y:2015, tier:0, moods:["かっこいい","元気"], fit:"large", d:"デビューシングル収録曲。" },
+      { t:"天まで登れ!", g:"ハロプロ研修生 feat. Juice=Juice", y:2013, tier:1, moods:["明るい","元気"], fit:"large", d:"研修生とJuice=Juiceのコラボ曲。" },
+      { t:"JUMP", g:"℃-ute", y:2007, tier:1, moods:["明るい","元気"], fit:"large", d:"跳ねるような初期の人気曲。" },
+      { t:"Help me!!", g:"モーニング娘。", y:2013, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"フォーメーションダンス曲。" },
+      { t:"恋のダンスサイト", g:"モーニング娘。", y:2000, tier:1, moods:["明るい","ダンス"], fit:"large", d:"掛け声で盛り上がる曲。" },
+      { t:"スクランブル", g:"後藤真希", y:2003, tier:1, moods:["かっこいい","ダンス"], fit:"solo", d:"後藤真希のダンス曲。" },
+      { t:"SEXY BOY 〜そよ風に寄り添って〜", g:"モーニング娘。", y:2004, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"セクシーなダンス曲。" },
+      { t:"アレコレしたい!", g:"Juice=Juice", y:2014, tier:1, moods:["かわいい","明るい"], fit:"large", d:"欲張りな乙女心の曲。" },
+      { t:"Memory 青春の光", g:"モーニング娘。", y:1999, tier:1, moods:["バラード","感動"], fit:"harmony", d:"卒業を歌うバラード。" },
+      { t:"HOW DO YOU LIKE JAPAN? 〜日本はどんな感じでっか?〜", g:"モーニング娘。", y:2004, tier:1, moods:["かっこいい","個性的"], fit:"large", d:"問いかけるアルバム曲。" },
+      { t:"Do it! Now", g:"モーニング娘。", y:2002, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"クールなダンス曲。" },
+      { t:"100回のKISS", g:"松浦亜弥", y:2001, tier:1, moods:["切ない","バラード"], fit:"solo", d:"切ないソロバラード。" },
+      { t:"ラーメン大好き小泉さんの唄", g:"こぶしファクトリー", y:2015, tier:1, moods:["明るい","元気"], fit:"large", d:"ラーメン愛を歌う曲。" },
+      { t:"The 美学", g:"松浦亜弥", y:2002, tier:1, moods:["かっこいい","大人っぽい"], fit:"solo", d:"美学を歌うソロ曲。" },
+      { t:"大きな愛でもてなして", g:"℃-ute", y:2006, tier:1, moods:["かわいい","明るい"], fit:"large", d:"おもてなしの心の曲。" },
+      { t:"手を握って歩きたい", g:"後藤真希", y:2002, tier:1, moods:["爽やか","明るい"], fit:"solo", d:"爽やかなソロ曲。" },
+      { t:"cha cha SING", g:"Berryz工房", y:2012, tier:1, moods:["明るい","ダンス"], fit:"large", d:"タイの楽曲のカバーで知られる曲。" },
+      { t:"愛の軍団", g:"モーニング娘。", y:2013, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"一体感のあるダンス曲。" },
+      { t:"さぁ! 恋人になろう", g:"メロン記念日", y:2002, tier:1, moods:["明るい","かわいい"], fit:"small", d:"恋人への誘いの曲。" },
+      { t:"絶対解ける問題 X=♥", g:"松浦亜弥", y:2002, tier:1, moods:["かわいい","個性的"], fit:"solo", d:"数学と恋のユニークな曲。" },
+      { t:"ラヴ&ピィ〜ス! HEROがやって来たっ。", g:"モーニング娘。", y:2004, tier:1, moods:["明るい","元気"], fit:"large", d:"平和を歌うアルバム曲。" },
+      { t:"マナーモード", g:"アンジュルム", y:2017, tier:1, moods:["かっこいい","個性的"], fit:"large", d:"マナーモードが題材の曲。" },
+      { t:"世界一HAPPYな女の子", g:"℃-ute", y:2011, tier:1, moods:["明るい","かわいい"], fit:"large", d:"幸せ全開の曲。" },
+      { t:"抱いてよ! PLEASE GO ON", g:"後藤真希", y:2003, tier:1, moods:["かっこいい","大人っぽい"], fit:"solo", d:"後藤真希のソロ曲。" },
+      { t:"青空がいつまでも続くような未来であれ!", g:"モーニング娘。", y:2006, tier:1, moods:["明るい","感動"], fit:"large", d:"未来への希望の曲。" },
+      { t:"恋のクラウチングスタート", g:"OCHA NORMA", y:2022, tier:1, moods:["明るい","かわいい"], fit:"large", d:"OCHA NORMAのデビュー曲。" },
+      { t:"SHALL WE LOVE?", g:"ごまっとう", y:2002, tier:1, moods:["かっこいい","大人っぽい"], fit:"small", d:"ごまっとうのデビュー曲。" },
+      { t:"裸の裸の裸のKISS", g:"Juice=Juice", y:2014, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"刺激的なダンス曲。" },
+      { t:"Ambitious! 野心的でいいじゃん", g:"モーニング娘。", y:2006, tier:1, moods:["明るい","元気"], fit:"large", d:"野心を歌う曲。" },
+      { t:"トロピカ〜ル恋して〜る", g:"松浦亜弥", y:2001, tier:1, moods:["明るい","夏"], fit:"solo", d:"南国ムードのソロ曲。" },
+      { t:"出すぎた杭は打たれない", g:"アンジュルム", y:2015, tier:1, moods:["かっこいい","ロック"], fit:"large", d:"反骨精神のロック曲。" },
+      { t:"真夏の光線", g:"モーニング娘。", y:1999, tier:1, moods:["爽やか","夏"], fit:"large", d:"初期の夏ソング。" },
+      { t:"ちょこっとLOVE", g:"プッチモニ", y:1999, tier:1, moods:["かわいい","明るい"], fit:"small", d:"プッチモニのデビュー曲。" },
+      { t:"初めてを経験中", g:"Juice=Juice", y:2013, tier:1, moods:["爽やか","切ない"], fit:"large", d:"初恋を歌うカップリング曲。" },
+      { t:"選ばれし私達", g:"Juice=Juice", y:2015, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"アルバム収録のダンス曲。" },
+      { t:"I Know", g:"松浦亜弥", y:2002, tier:1, moods:["切ない","大人っぽい"], fit:"solo", d:"大人のソロ曲。" },
+      { t:"THE マンパワー!!!", g:"モーニング娘。", y:2005, tier:1, moods:["明るい","元気"], fit:"large", d:"力強い応援ソング。" },
+      { t:"好きすぎて バカみたい", g:"DEF.DIVA", y:2005, tier:1, moods:["かっこいい","大人っぽい"], fit:"small", d:"DEF.DIVAのデビュー曲。" },
+      /* ---- ここから2026年歌唱回数ランキングで新規追加した75曲（順位順） ---- */
+      { t:"盛れ！ミ・アモーレ", g:"Juice=Juice", y:2025, tier:0, moods:["明るい","ラテン"], fit:"large", d:"情熱的なラテンナンバー。" },
+      { t:"ダントツで愛して", g:"OCHA NORMA", y:2026, tier:0, moods:["明るい","かわいい"], fit:"large", d:"愛を歌うポップチューン。" },
+      { t:"Misery～愛の天秤～", g:"ロージークロニクル", y:2026, tier:0, moods:["切ない","かっこいい"], fit:"large", d:"愛の天秤を歌う曲。" },
+      { t:"女の愛想は武器じゃない", g:"OCHA NORMA", y:2025, tier:0, moods:["かっこいい","個性的"], fit:"large", d:"強気な女心の曲。" },
+      { t:"まっぴらだってば！", g:"つばきファクトリー", y:2026, tier:0, moods:["明るい","元気"], fit:"large", d:"勢いのあるポップ曲。" },
+      { t:"なんとかなるでしょ", g:"ロージークロニクル", y:2026, tier:0, moods:["明るい","爽やか"], fit:"large", d:"前向きな応援ソング。" },
+      { t:"好きって言ってよ", g:"Juice=Juice", y:2020, tier:0, moods:["かわいい","切ない"], fit:"large", d:"素直になれない恋の歌。" },
+      { t:"四の五の言わず颯と別れてあげた", g:"Juice=Juice", y:2025, tier:0, moods:["かっこいい","切ない"], fit:"large", d:"きっぱり別れる女の歌。" },
+      { t:"想定内！", g:"OCHA NORMA", y:2026, tier:0, moods:["明るい","かわいい"], fit:"large", d:"想定内の恋を歌う曲。" },
+      { t:"ライアーライナー", g:"OCHA NORMA", y:2026, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"嘘と本音のダンス曲。" },
+      { t:"なじられたって泣けない 愛されたって泣けない", g:"ロージークロニクル", y:2026, tier:0, moods:["切ない","演劇的"], fit:"harmony", d:"感情を歌うドラマチックな曲。" },
+      { t:"FireWorks", g:"つばきファクトリー", y:2026, tier:0, moods:["明るい","夏"], fit:"large", d:"花火のような夏の曲。" },
+      { t:"BLOODY BULLET", g:"Juice=Juice", y:2026, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"攻撃的なダンス曲。" },
+      { t:"甘えんな", g:"Juice=Juice", y:2026, tier:0, moods:["かっこいい","ロック"], fit:"large", d:"強気なロックナンバー。" },
+      { t:"表面張力〜Surface Tension〜", g:"つばきファクトリー", y:2018, tier:0, moods:["切ない","大人っぽい"], fit:"harmony", d:"心の張力を歌う曲。" },
+      { t:"アドレナリン・ダメ", g:"つばきファクトリー", y:2022, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"中毒性のあるダンス曲。" },
+      { t:"記念日未満", g:"ロージークロニクル", y:2026, tier:0, moods:["切ない","爽やか"], fit:"harmony", d:"記念日前の心模様の曲。" },
+      { t:"Pi-Pi-Pit-a-pat！", g:"ロージークロニクル", y:2026, tier:0, moods:["かわいい","明るい"], fit:"large", d:"心拍数の上がる恋の曲。" },
+      { t:"大好きなのに、大好きだから", g:"つばきファクトリー", y:2025, tier:0, moods:["切ない","バラード"], fit:"harmony", d:"好きゆえの葛藤の歌。" },
+      { t:"ウブとズル", g:"ロージークロニクル", y:2025, tier:0, moods:["かわいい","明るい"], fit:"small", d:"ロージークロニクルのデビュー曲。" },
+      { t:"BaBaBa Burning Love！", g:"アンジュルム", y:2026, tier:0, moods:["明るい","ダンス"], fit:"large", d:"燃える恋のダンス曲。" },
+      { t:"純愛クラッシャー", g:"つばきファクトリー", y:2026, tier:0, moods:["かっこいい","切ない"], fit:"large", d:"純愛を揺さぶる恋の曲。" },
+      { t:"Power Flower ～今こそ一丸となれ～", g:"つばきファクトリー", y:2024, tier:0, moods:["明るい","元気"], fit:"large", d:"一丸となる応援ソング。" },
+      { t:"Wake-up Call～目覚めるとき～", g:"モーニング娘。'23", y:2023, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"目覚めを歌うダンス曲。" },
+      { t:"学校では教えてくれないこと", g:"OCHA NORMA", y:2025, tier:0, moods:["明るい","個性的"], fit:"large", d:"学校外の学びを歌う曲。" },
+      { t:"貪欲シンデレラ", g:"譜久村聖", y:2026, tier:0, moods:["かっこいい","大人っぽい"], fit:"solo", d:"譜久村聖のソロ曲。" },
+      { t:"アイノケダモノ", g:"アンジュルム", y:2023, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"愛の獣を歌う曲。" },
+      { t:"ガオガオガオ", g:"ロージークロニクル", y:2025, tier:0, moods:["明るい","かわいい"], fit:"large", d:"元気いっぱいの曲。" },
+      { t:"私のラミンタッチオーネ（Lamentazione）", g:"モーニング娘。'25", y:2025, tier:0, moods:["切ない","演劇的"], fit:"harmony", d:"嘆きを歌うドラマチックな曲。" },
+      { t:"てか HAPPYのHAPPY！", g:"モーニング娘。'25", y:2025, tier:0, moods:["明るい","元気"], fit:"large", d:"幸せ全開の曲。" },
+      { t:"トラブルメーカー", g:"アンジュルム", y:2025, tier:0, moods:["かっこいい","個性的"], fit:"large", d:"騒動を起こす曲。" },
+      { t:"ノンフィクション", g:"譜久村聖", y:2026, tier:0, moods:["切ない","大人っぽい"], fit:"solo", d:"譜久村聖のソロ曲。" },
+      { t:"8bit片想い", g:"ロージークロニクル", y:2025, tier:0, moods:["かわいい","切ない"], fit:"small", d:"ゲーム風の片想いソング。" },
+      { t:"彼女になりたいっ!!!", g:"ハロプロ研修生", y:2012, tier:0, moods:["明るい","かわいい"], fit:"large", d:"ハロプロ研修生の代表曲。" },
+      { t:"月夜のパ・ド・ドゥ", g:"つばきファクトリー", y:2025, tier:0, moods:["切ない","バラード"], fit:"harmony", d:"月夜の二人踊りの曲。" },
+      { t:"愛が愛のままでいられますように", g:"アンジュルム", y:2026, tier:0, moods:["切ない","バラード"], fit:"harmony", d:"愛の願いを歌う曲。" },
+      { t:"黙ってついてこい！", g:"OCHA NORMA", y:2025, tier:0, moods:["かっこいい","元気"], fit:"large", d:"強気なリードソング。" },
+      { t:"プライド・ブライト", g:"Juice=Juice", y:2023, tier:0, moods:["かっこいい","ダンス"], fit:"large", d:"誇りを歌うダンス曲。" },
+      { t:"ちはやぶる", g:"OCHA NORMA", y:2024, tier:0, moods:["かっこいい","和風"], fit:"large", d:"百人一首モチーフの曲。" },
+      { t:"クラクラ☆クライマックス", g:"Juice=Juice", y:2026, tier:0, moods:["明るい","ダンス"], fit:"large", d:"目眩くクライマックスの曲。" },
+      { t:"ポジティブプログラム", g:"BEYOOOOONDS", y:2025, tier:0, moods:["明るい","元気"], fit:"large", d:"前向きなプログラムの曲。" },
+      { t:"圧倒的LØVE", g:"稲場愛香", y:2024, tier:1, moods:["かっこいい","大人っぽい"], fit:"solo", d:"稲場愛香のソロ曲。" },
+      { t:"愛されルート A or B?", g:"アンジュルム", y:2021, tier:1, moods:["かわいい","明るい"], fit:"large", d:"愛され方の選択の曲。" },
+      { t:"トウキョウ・ブラー", g:"Juice=Juice", y:2024, tier:1, moods:["大人っぽい","切ない"], fit:"large", d:"東京の夜の曲。" },
+      { t:"バッターズボックスはどこ？", g:"ロージークロニクル", y:2026, tier:1, moods:["明るい","個性的"], fit:"large", d:"野球モチーフの曲。" },
+      { t:"3、2、1 BREAKIN'OUT!", g:"モーニング娘。", y:2009, tier:1, moods:["明るい","ダンス"], fit:"large", d:"カウントダウンで弾ける曲。" },
+      { t:"ソリスト・ダンス", g:"宮本佳林", y:2023, tier:1, moods:["かっこいい","ダンス"], fit:"solo", d:"宮本佳林のソロダンス曲。" },
+      { t:"バカにしないで", g:"Berryz工房", y:2008, tier:1, moods:["かっこいい","ロック"], fit:"large", d:"Berryz工房のロック曲。" },
+      { t:"本気ボンバー!!", g:"Berryz工房", y:2010, tier:1, moods:["明るい","元気"], fit:"large", d:"本気全開の応援曲。" },
+      { t:"ナイモノラブ", g:"Juice=Juice", y:2024, tier:1, moods:["切ない","かわいい"], fit:"large", d:"無いものねだりの恋の曲。" },
+      { t:"HANAKIN", g:"宮本佳林", y:2026, tier:1, moods:["明るい","元気"], fit:"solo", d:"金曜の夜を歌うソロ曲。" },
+      { t:"Celebrate! Celebrate!", g:"アンジュルム", y:2025, tier:1, moods:["明るい","元気"], fit:"large", d:"お祝いムードの曲。" },
+      { t:"My Darling 〜Do you love me?〜", g:"つばきファクトリー", y:2020, tier:1, moods:["かわいい","切ない"], fit:"harmony", d:"愛を確かめる曲。" },
+      { t:"バラ色アンソロージー", g:"ロージークロニクル", y:2026, tier:1, moods:["爽やか","明るい"], fit:"large", d:"バラ色の詩集のような曲。" },
+      { t:"この地球の平和を本気で願ってるんだよ!", g:"モーニング娘。", y:2011, tier:1, moods:["明るい","元気"], fit:"large", d:"平和を願う人気曲。" },
+      { t:"とどめ", g:"佐藤優樹", y:2024, tier:1, moods:["かっこいい","大人っぽい"], fit:"solo", d:"佐藤優樹のソロ曲。" },
+      { t:"なんてったって I Love You", g:"宮本佳林", y:2022, tier:1, moods:["かわいい","明るい"], fit:"solo", d:"宮本佳林のラブソング。" },
+      { t:"れでぃぱんさぁ", g:"Buono!", y:2008, tier:1, moods:["明るい","ロック"], fit:"small", d:"Buono!のロックな曲。" },
+      { t:"メインキャスト", g:"小関舞", y:2024, tier:1, moods:["爽やか","明るい"], fit:"solo", d:"小関舞のソロ曲。" },
+      { t:"明るく良い子", g:"モーニング娘。'25", y:2025, tier:1, moods:["明るい","かわいい"], fit:"large", d:"良い子を歌う曲。" },
+      { t:"未来ハジマリ", g:"ロージークロニクル", y:2025, tier:1, moods:["明るい","爽やか"], fit:"large", d:"未来の始まりの曲。" },
+      { t:"薔薇より美しい人生", g:"ロージークロニクル", y:2025, tier:1, moods:["大人っぽい","演劇的"], fit:"harmony", d:"人生を薔薇に例えた曲。" },
+      { t:"Do-Did-Done", g:"BEYOOOOONDS", y:2025, tier:1, moods:["かっこいい","ダンス"], fit:"large", d:"BEYOOOOONDSのダンス曲。" },
+      { t:"Happy Charge", g:"小関舞×森戸知沙希", y:2025, tier:1, moods:["明るい","かわいい"], fit:"small", d:"小関舞と森戸知沙希のコラボ曲。" },
+      { t:"また、あなたに恋焦がれているんだ", g:"OCHA NORMA", y:2026, tier:1, moods:["切ない","大人っぽい"], fit:"large", d:"再びの恋心の曲。" },
+      { t:"禁断少女", g:"Juice=Juice", y:2018, tier:1, moods:["かっこいい","大人っぽい"], fit:"large", d:"禁断の魅力の曲。" },
+      { t:"自己☆SHOW☆TIME", g:"BEYOOOOONDS", y:2025, tier:1, moods:["明るい","演劇的"], fit:"large", d:"自己紹介のショータイム曲。" },
+      { t:"雨の降らない星では愛せないだろう?", g:"モーニング娘。", y:2009, tier:1, moods:["バラード","感動"], fit:"harmony", d:"星に願うバラード。" },
+      { t:"Music Voyager", g:"M-line Music", y:2025, tier:1, moods:["爽やか","明るい"], fit:"large", d:"M-line Musicの楽曲。" },
+      { t:"うわさのSEXY GUY", g:"後藤真希", y:2003, tier:1, moods:["かっこいい","大人っぽい"], fit:"solo", d:"後藤真希のソロ曲。" },
+      { t:"シェケナーレ", g:"OCHA NORMA", y:2023, tier:1, moods:["明るい","ダンス"], fit:"large", d:"踊り出すダンス曲。" },
+      { t:"シャニカマー", g:"宮本佳林", y:2026, tier:1, moods:["明るい","ダンス"], fit:"solo", d:"宮本佳林のソロ曲。" },
+      { t:"プラトニック・プラネット", g:"Juice=Juice", y:2022, tier:1, moods:["切ない","爽やか"], fit:"harmony", d:"プラトニックな恋の曲。" },
+      { t:"素肌は熱帯夜", g:"OCHA NORMA", y:2022, tier:1, moods:["大人っぽい","夏"], fit:"large", d:"熱帯夜の色気の曲。" },
+      { t:"だって大凶じゃん☆", g:"ロージークロニクル", y:2026, tier:1, moods:["明るい","個性的"], fit:"small", d:"おみくじ大凶の曲。" }
     ];
     var TIER_NAME = ["定番", "知る人ぞ知る", "発掘"];
     var MIXES = {
@@ -1336,12 +1490,28 @@
     });
 
     /* ---------- STEP 3 : songs ---------- */
+    /* 偏り軽減：前回のプレイで出た曲（最大5曲）を記録しておき、次回の抽選では
+       候補が足りる区分に限りプールから外す。区分ごとの配分（MIXES）は変えない。 */
+    var RECENT_KEY = "haropro-unit-gacha-recent-songs-v1";
+    function loadRecentSongs() {
+      try {
+        var a = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+        if (!Array.isArray(a)) return [];
+        return a.filter(function (i) { return typeof i === "number" && i % 1 === 0 && i >= 0 && i < SONGS.length; });
+      } catch (e) { return []; }
+    }
+    function storeRecentSongs() {
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(state.songs.map(function (x) { return x.idx; }))); } catch (e) {}
+    }
     function drawSongs() {
       var mode = document.querySelector('input[name="mode"]:checked').value;
       var mix = MIXES[mode];
+      var recent = loadRecentSongs();
       var picked = [], used = {};
       [0, 1, 2].forEach(function (tier) {
         var pool = SONGS.map(function (s, i) { return i; }).filter(function (i) { return SONGS[i].tier === tier; });
+        var fresh = pool.filter(function (i) { return recent.indexOf(i) === -1; });
+        if (fresh.length >= mix[tier]) pool = fresh;
         sample(pool, mix[tier]).forEach(function (i) { picked.push(i); used[i] = true; });
       });
       /* order: classics first, then known, hidden last for a reveal feel */
@@ -1349,6 +1519,7 @@
       state.songs = picked.map(function (i) { return { idx: i, unit: null }; });
       state.songsDrawn = true;
       state.order = [];
+      storeRecentSongs();
     }
     function esc(s) {
       return String(s).replace(/[&<>"']/g, function (ch) {
@@ -1418,8 +1589,11 @@ var usedIdx = state.songs.map(function (x) { return x.idx;});
 var pool = SONGS.map(function (x, i) { return i;}).filter(function (i) {
 return SONGS[i].tier === s.tier && usedIdx.indexOf(i) === -1;
 });
+var recentPool = pool.filter(function (i) { return loadRecentSongs().indexOf(i) === -1;});
+if (recentPool.length) pool = recentPool;
 if (!pool.length) { toast("同じ枠の曲がもうありません"); return;}
 ss.idx = sample(pool, 1)[0];
+storeRecentSongs();
 state.order = [];
 state.songTickets--;
 toast("「" + SONGS[ss.idx].t + "」に交換");
