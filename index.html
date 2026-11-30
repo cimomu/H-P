@@ -379,6 +379,12 @@
       }
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
       .hidden { display: none !important; }
+      .viewmode-bar {
+        display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+        background: var(--accent-soft); border: 2px solid var(--accent); border-radius: var(--radius);
+        padding: 10px 14px; margin-bottom: 14px; font-weight: 800; box-shadow: var(--shadow);
+      }
+      .viewmode-bar span { flex: 1; min-width: 180px; }
       .divider { border: none; border-top: 2px dashed var(--line); margin: 22px 0 0; }
       @media (prefers-reduced-motion: reduce) {
         .gcard .inner { transition: none; }
@@ -502,6 +508,10 @@
           <h2>STEP 4 ─ 結果・シェア</h2>
           <p class="small">↑↓で曲順入れ替え</p>
         </div>
+        <div class="viewmode-bar hidden" id="viewModeBar">
+          <span>共有された結果を表示しています</span>
+          <button class="btn primary small" id="playOwnBtn" type="button">自分もガチャを回す</button>
+        </div>
         <div id="resultWrap"></div>
         <div class="poster-wrap">
           <img id="posterImg" alt="完成した編成とセットリストのポスター画像" />
@@ -534,6 +544,7 @@
           <button class="btn" id="savePosterBtn" type="button">画像を保存</button>
           <a class="btn primary" id="xBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xで投稿</a>
           <button class="btn" id="copyTextBtn" type="button">投稿文をコピー</button>
+          <button class="btn" id="copyResultLinkBtn" type="button">結果リンクをコピー</button>
         </div>
       </div>
     </div>
@@ -1312,6 +1323,9 @@
       five: { solo: 10, small: 18, harmony: 28, large: 30, any: 24 }
     };
     var state = null;
+    /* 閲覧モード（結果リンク ?r= で開いたとき）かどうか。
+       true の間は localStorage へ一切保存しない（開いた人の進行中データを守る） */
+    var viewingShared = false;
     function freshState() {
       return {
         drawn: [], revealed: {}, memberTickets: 3, locks: {},
@@ -1332,6 +1346,7 @@
     function saveState() {
       try {
         if (!state) return;
+        if (viewingShared) return; /* 閲覧モードの結果は保存しない */
         var data = {
           v: 1,
           step: currentStep,
@@ -2071,7 +2086,7 @@ return [
 "私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
 "あなたも歴代ハロプロメンバーでユニットを組んでみて👇",
 "#ハロプロユニットガチャ #ハロプロ",
-SHARE_URL
+currentResultLink()
 ].join("\n");
 }
     /* Web Share API用：URLは url パラメータで別に渡すため本文には含めない（重複防止） */
@@ -2154,7 +2169,7 @@ orderedIndices().forEach(function (si2, pos) {
   var dn = document.createElement("button"); dn.type = "button"; dn.className = "sl-btn"; dn.textContent = "\u2193";
   dn.setAttribute("aria-label", sg.t + "を下へ移動"); dn.disabled = pos === state.order.length - 1;
   (function (pp) { dn.addEventListener("click", function () { moveSong(pp, 1); }); })(pos);
-  btns.appendChild(up); btns.appendChild(dn); row.appendChild(btns);
+  btns.appendChild(up); btns.appendChild(dn); if (!viewingShared) row.appendChild(btns);
   slBox.appendChild(row);
 });
 wrap.appendChild(slBox);
@@ -2358,6 +2373,219 @@ list.appendChild(d);
       cachePosterFile();
     }
 
+    /* ================= 結果リンク コーデック =================
+       完成した結果を URL セーフな短い文字列に相互変換する。
+       対象：メンバー11人のインデックス／各メンバーの所属ユニット(0-3)／
+       ユニット名4つ(UTF-8)／楽曲5曲のインデックス／各曲の割当(0-3, 4=全体曲)／
+       セットリスト表示順(0-4の順列)。
+       形式 v1：[version 1byte][数値部をLSBファーストでビットパック 24bytes]
+       [名前部：(長さ1byte+UTF-8bytes)×4][チェックサム1byte] を base64url 化。
+       数値部ビット数 = 11*8 + 11*2 + 5*10 + 5*3 + 5*3 = 190bit → 24byte。
+       デコード時は範囲・重複・人数・順列・チェックサムをすべて検証し、
+       壊れた／古い形式の文字列は null を返す（呼び出し側は通常起動に落とす）。 */
+    /* RESULT-LINK-CODEC-BEGIN */
+    var RESULT_LINK_VERSION = 1;
+    var CODEC_UNIT_SIZES = [1, 2, 3, 5]; /* UNIT_DEFS の solo/duo/trio/five の人数 */
+    function rlUtf8Encode(str) {
+      if (typeof TextEncoder !== "undefined") return Array.prototype.slice.call(new TextEncoder().encode(str));
+      var out = [], bin = unescape(encodeURIComponent(str));
+      for (var i = 0; i < bin.length; i++) out.push(bin.charCodeAt(i) & 0xff);
+      return out;
+    }
+    function rlUtf8Decode(bytes) {
+      if (typeof TextDecoder !== "undefined") return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bytes));
+      var bin = "";
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return decodeURIComponent(escape(bin));
+    }
+    function rlBytesToB64Url(bytes) {
+      var bin = "";
+      for (var i = 0; i < bytes.length; i += 4096) {
+        bin += String.fromCharCode.apply(null, bytes.slice(i, i + 4096));
+      }
+      var b64;
+      if (typeof btoa !== "undefined") b64 = btoa(bin);
+      else b64 = Buffer.from(bytes).toString("base64");
+      return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    function rlB64UrlToBytes(str) {
+      var b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var bin;
+      if (typeof atob !== "undefined") bin = atob(b64);
+      else bin = Buffer.from(b64, "base64").toString("binary");
+      var out = [];
+      for (var i = 0; i < bin.length; i++) out.push(bin.charCodeAt(i) & 0xff);
+      return out;
+    }
+    function rlChecksum(bytes) {
+      var h = 0;
+      for (var i = 0; i < bytes.length; i++) h = (h * 33 + bytes[i] + i + 1) % 256;
+      return h;
+    }
+    function RlBitWriter() { this.bytes = []; this.cur = 0; this.used = 0; }
+    RlBitWriter.prototype.write = function (v, bits) {
+      for (var i = 0; i < bits; i++) {
+        if ((v >> i) & 1) this.cur |= (1 << this.used);
+        this.used++;
+        if (this.used === 8) { this.bytes.push(this.cur); this.cur = 0; this.used = 0; }
+      }
+    };
+    RlBitWriter.prototype.finish = function () {
+      if (this.used > 0) { this.bytes.push(this.cur); this.cur = 0; this.used = 0; }
+      return this.bytes;
+    };
+    function RlBitReader(bytes) { this.bytes = bytes; this.pos = 0; }
+    RlBitReader.prototype.read = function (bits) {
+      var v = 0;
+      for (var i = 0; i < bits; i++) {
+        var byte = this.bytes[this.pos >> 3];
+        if (byte === undefined) return -1;
+        if ((byte >> (this.pos & 7)) & 1) v |= (1 << i);
+        this.pos++;
+      }
+      return v;
+    };
+    function rlIsIntIn(v, min, max) { return typeof v === "number" && v % 1 === 0 && v >= min && v <= max; }
+    /* data: { m:[11], mu:[11], names:[4], s:[5], su:[5], o:[5] } → 文字列 or null */
+    function encodeResultData(data) {
+      try {
+        if (!data || !Array.isArray(data.m) || data.m.length !== 11) return null;
+        if (!Array.isArray(data.mu) || data.mu.length !== 11) return null;
+        if (!Array.isArray(data.names) || data.names.length !== 4) return null;
+        if (!Array.isArray(data.s) || data.s.length !== 5) return null;
+        if (!Array.isArray(data.su) || data.su.length !== 5) return null;
+        if (!Array.isArray(data.o) || data.o.length !== 5) return null;
+        var i;
+        for (i = 0; i < 11; i++) { if (!rlIsIntIn(data.m[i], 0, 255) || !rlIsIntIn(data.mu[i], 0, 3)) return null; }
+        for (i = 0; i < 5; i++) { if (!rlIsIntIn(data.s[i], 0, 1023) || !rlIsIntIn(data.su[i], 0, 4) || !rlIsIntIn(data.o[i], 0, 4)) return null; }
+        var bw = new RlBitWriter();
+        for (i = 0; i < 11; i++) bw.write(data.m[i], 8);
+        for (i = 0; i < 11; i++) bw.write(data.mu[i], 2);
+        for (i = 0; i < 5; i++) bw.write(data.s[i], 10);
+        for (i = 0; i < 5; i++) bw.write(data.su[i], 3);
+        for (i = 0; i < 5; i++) bw.write(data.o[i], 3);
+        var payload = [RESULT_LINK_VERSION].concat(bw.finish());
+        for (i = 0; i < 4; i++) {
+          var nb = rlUtf8Encode(String(data.names[i] == null ? "" : data.names[i]));
+          if (nb.length > 255) return null;
+          payload.push(nb.length);
+          for (var j = 0; j < nb.length; j++) payload.push(nb[j]);
+        }
+        payload.push(rlChecksum(payload));
+        return rlBytesToB64Url(payload);
+      } catch (e) { return null; }
+    }
+    /* 文字列 → data or null（検証に失敗したら必ず null） */
+    function decodeResultData(str) {
+      try {
+        if (typeof str !== "string" || !/^[A-Za-z0-9_-]+$/.test(str)) return null;
+        var bytes = rlB64UrlToBytes(str);
+        /* 最小長：version1 + 数値部24 + 名前長4 + チェックサム1 = 30 */
+        if (!bytes || bytes.length < 30) return null;
+        if (bytes[0] !== RESULT_LINK_VERSION) return null;
+        if (rlChecksum(bytes.slice(0, bytes.length - 1)) !== bytes[bytes.length - 1]) return null;
+        var br = new RlBitReader(bytes.slice(1, 25));
+        var i, v;
+        var m = [], seenM = {};
+        for (i = 0; i < 11; i++) { v = br.read(8); if (!rlIsIntIn(v, 0, MEMBERS.length - 1) || seenM[v]) return null; seenM[v] = true; m.push(v); }
+        var mu = [], counts = [0, 0, 0, 0];
+        for (i = 0; i < 11; i++) { v = br.read(2); if (!rlIsIntIn(v, 0, 3)) return null; counts[v]++; mu.push(v); }
+        for (i = 0; i < 4; i++) { if (counts[i] !== CODEC_UNIT_SIZES[i]) return null; }
+        var s = [], seenS = {};
+        for (i = 0; i < 5; i++) { v = br.read(10); if (!rlIsIntIn(v, 0, SONGS.length - 1) || seenS[v]) return null; seenS[v] = true; s.push(v); }
+        var su = [], allCount = 0, seenU = {};
+        for (i = 0; i < 5; i++) {
+          v = br.read(3); if (!rlIsIntIn(v, 0, 4)) return null;
+          if (v === 4) allCount++; else { if (seenU[v]) return null; seenU[v] = true; }
+          su.push(v);
+        }
+        if (allCount !== 1 || Object.keys(seenU).length !== 4) return null;
+        var o = [], seenO = {};
+        for (i = 0; i < 5; i++) { v = br.read(3); if (!rlIsIntIn(v, 0, 4) || seenO[v]) return null; seenO[v] = true; o.push(v); }
+        var end = bytes.length - 1, off = 25, names = [];
+        for (i = 0; i < 4; i++) {
+          if (off >= end) return null; /* 長さバイトが残っていない */
+          var L = bytes[off++];
+          if (off + L > end) return null;
+          names.push(rlUtf8Decode(bytes.slice(off, off + L)));
+          off += L;
+        }
+        if (off !== end) return null;
+        return { m: m, mu: mu, names: names, s: s, su: su, o: o };
+      } catch (e) { return null; }
+    }
+    /* RESULT-LINK-CODEC-END */
+
+    /* 現在の state（完成した結果）→ コーデック用データ。未完成なら null */
+    function collectResultData() {
+      if (!state || !Array.isArray(state.drawn) || state.drawn.length !== 11) return null;
+      if (!state.songsDrawn || !Array.isArray(state.songs) || state.songs.length !== 5) return null;
+      if (!songsComplete(state)) return null;
+      ensureOrder();
+      if (!state.order || state.order.length !== 5) return null;
+      var mu = [];
+      for (var i = 0; i < state.drawn.length; i++) {
+        var id = state.drawn[i], found = -1;
+        state.units.forEach(function (u, ui) { if (u.members.indexOf(id) !== -1) found = ui; });
+        if (found === -1) return null;
+        mu.push(found);
+      }
+      return {
+        m: state.drawn.slice(),
+        mu: mu,
+        names: state.units.map(function (u) { return String(u.name || "").slice(0, 40); }),
+        s: state.songs.map(function (x) { return x.idx; }),
+        su: state.songs.map(function (x) { return x.unit === "all" ? 4 : x.unit; }),
+        o: state.order.slice()
+      };
+    }
+    function encodeResult() {
+      var d = collectResultData();
+      return d ? encodeResultData(d) : null;
+    }
+    /* その結果への結果リンク（OGPなし中継ページ経由）。未完成時は従来の中継URL */
+    function currentResultLink() {
+      var enc = encodeResult();
+      return enc ? SHARE_URL + "?r=" + enc : SHARE_URL;
+    }
+    /* URL の ?r= を読んでデコードする。無ければ／壊れていれば null */
+    function sharedParamData() {
+      var r = null;
+      try { r = new URLSearchParams(window.location.search || "").get("r"); } catch (e) { r = null; }
+      if (!r) {
+        var mm = /[?&]r=([^&#]+)/.exec(window.location.search || "");
+        if (mm) { try { r = decodeURIComponent(mm[1]); } catch (e) { r = mm[1]; } }
+      }
+      if (!r) return null;
+      return decodeResultData(r);
+    }
+    /* デコード済みデータから閲覧モードに入る（localStorage には保存しない） */
+    function enterViewMode(data) {
+      viewingShared = true;
+      state = freshState();
+      state.history = [];
+      state.drawn = data.m.slice();
+      data.m.forEach(function (id) { state.revealed[id] = true; });
+      state.units.forEach(function (u, ui) { u.name = data.names[ui] || ""; u.members = []; });
+      data.m.forEach(function (id, i) { state.units[data.mu[i]].members.push(id); });
+      state.songs = data.s.map(function (idx, i) { return { idx: idx, unit: data.su[i] === 4 ? "all" : data.su[i] }; });
+      state.songsDrawn = true;
+      state.order = data.o.slice();
+      var bar = $("viewModeBar"); if (bar) bar.classList.remove("hidden");
+      var again = $("againBtn");
+      var backRow = again && again.closest ? again.closest(".btnrow") : null;
+      if (backRow) backRow.classList.add("hidden");
+      var hist = document.querySelector("#step4 .history"); if (hist) hist.classList.add("hidden");
+      var div = document.querySelector("#step4 .divider"); if (div) div.classList.add("hidden");
+      var rt = $("resetTopBtn"); if (rt) rt.classList.add("hidden");
+      var hint = document.querySelector("#step4 .stephead .small");
+      if (hint) hint.textContent = "ポスター画像を保存してシェアできます";
+      renderResult(false);
+      goStep(4);
+      toast("共有された結果を表示しています");
+    }
+
     /* ---------- share actions ---------- */
     /* 「画像を保存」だけ環境分岐にする（iOSはブラウザごとに download の挙動が違うため）。
        前提：ポスターの File（haropro-unit-gacha.png / image/png）は結果表示時点で
@@ -2472,6 +2700,9 @@ list.appendChild(d);
     $("copyTextBtn").addEventListener("click", function () {
       copyText(shareText(), "投稿文をコピーしました ✓");
     });
+    $("copyResultLinkBtn").addEventListener("click", function () {
+      copyText(currentResultLink(), "結果リンクをコピーしました ✓");
+    });
     document.querySelectorAll(".copyLinkBtn").forEach(function (b) {
       b.addEventListener("click", function () {
         copyText(APP_URL, "リンクをコピーしました ✓");
@@ -2486,7 +2717,7 @@ list.appendChild(d);
        X投稿の経路では使わない。 */
     function refreshXLink() {
       var el = $("xBtn");
-      if (el) el.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareTextShort()) + "&url=" + encodeURIComponent(SHARE_URL);
+      if (el) el.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareTextShort()) + "&url=" + encodeURIComponent(currentResultLink());
     }
     refreshXLink();
     function openShare() {
@@ -2514,7 +2745,7 @@ list.appendChild(d);
     $("shareCloseBtn").addEventListener("click", closeShare);
     $("shareModal").addEventListener("click", function (e) { if (e.target === this) closeShare(); });
     /* ---------- リセット（確認ダイアログ付き） ---------- */
-    function askReset() { $("resetModal").classList.remove("hidden"); }
+    function askReset() { if (viewingShared) return; $("resetModal").classList.remove("hidden"); }
     function closeReset() { $("resetModal").classList.add("hidden"); }
     $("resetCancelBtn").addEventListener("click", closeReset);
     $("resetModal").addEventListener("click", function (e) { if (e.target === this) closeReset(); });
@@ -2550,8 +2781,15 @@ list.appendChild(d);
       if (document.visibilityState === "hidden") saveState();
     });
 
-    /* ---------- 起動時：保存済み状態があれば復元 ---------- */
+    /* ---------- 起動時：結果リンク ?r= があれば閲覧モード、無ければ保存済み状態を復元 ---------- */
+    $("playOwnBtn").addEventListener("click", function () {
+      /* クエリ文字列だけを消して同じページを開き直す（パラメータなしの通常状態で最初から遊ぶ。保存データには触れない） */
+      window.location.search = "";
+    });
     (function restoreOnLoad() {
+      var sharedData = sharedParamData();
+      if (sharedData) { enterViewMode(sharedData); return; }
+      /* ?r= が無い／デコード失敗時は従来どおり（壊れたパラメータで止めない） */
       var saved = loadSave();
       if (!saved) { renderHistory(); return; }
       state = saved.state;
