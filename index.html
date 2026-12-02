@@ -386,6 +386,8 @@
       .daily-card .daily-info { flex: 1; min-width: 200px; }
       .daily-card .daily-title { font-weight: 800; font-size: 1.08rem; }
       .daily-card .daily-title .d-date { color: var(--accent); }
+      .daily-pool-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; max-width: 430px; }
+      .daily-pool-opts .opt { padding: 8px 12px; box-shadow: none; }
       .daily-banner {
         display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
         background: var(--gold-soft); border: 2px solid var(--gold); border-radius: var(--radius);
@@ -440,7 +442,13 @@
         <div class="daily-card" id="dailyCard">
           <div class="daily-info">
             <p class="daily-title">📅 今日のガチャ <span class="d-date" id="dailyDateLabel"></span></p>
-            <p class="small">今日は全員おなじ11人と5曲。誰をどのユニットに置くか、編成で差がつきます。</p>
+            <p class="small">プールを選んで引くと、今日はそのプールで全員おなじ11人と5曲。誰をどのユニットに置くか、編成で差がつきます。</p>
+            <div class="daily-pool-opts" id="dailyPoolOpts" role="radiogroup" aria-label="今日のガチャのプール">
+              <label class="opt"><input type="radio" name="dailyPool" value="all" checked />
+                <span class="t">全員</span><span class="d">歴代メンバー全員から</span></label>
+              <label class="opt"><input type="radio" name="dailyPool" value="active" />
+                <span class="t">現役のみ</span><span class="d">現役メンバーだけから</span></label>
+            </div>
           </div>
           <button class="btn gold" id="dailyBtn" type="button">今日のガチャを引く</button>
         </div>
@@ -1360,7 +1368,7 @@
         units: UNIT_DEFS.map(function (d) { return { key: d.key, kind: d.kind, size: d.size, name: "", members: [] }; }),
         selected: [],
         songs: [], songTickets: 2, songsDrawn: false, order: [],
-        dailyDate: null,
+        dailyDate: null, dailyPool: null,
         history: state ? state.history : []
       };
     }
@@ -1372,6 +1380,9 @@
     var SAVE_KEY = "haropro-unit-gacha-save-v1";
     /* 今日のガチャ専用の保存キー（通常ガチャの保存データとは混ぜない） */
     var DAILY_KEY = "haropro-unit-gacha-daily-v1";
+    /* 保存キーは日付＋プール種別ごとに分ける：全員版・現役のみ版・通常ガチャが互いに上書きしない */
+    function dailyStorageKey(dateStr, pool) { return DAILY_KEY + ":" + dateStr + ":" + (pool === "active" ? "active" : "all"); }
+    function dailyPoolLabel(pool) { return pool === "active" ? "現役のみ" : "全員"; }
     var currentStep = 1;
     function radioVal(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
     function saveState() {
@@ -1394,10 +1405,11 @@
           songsDrawn: state.songsDrawn,
           order: state.order,
           dailyDate: state.dailyDate || null,
+          dailyPool: state.dailyPool || null,
           finaleShown: !!state._finaleShown,
           history: state.history.map(function (h) { return { time: h.time instanceof Date ? h.time.toISOString() : h.time, units: h.units, songs: h.songs }; })
         };
-        localStorage.setItem(state.dailyDate ? DAILY_KEY : SAVE_KEY, JSON.stringify(data));
+        localStorage.setItem(state.dailyDate ? dailyStorageKey(state.dailyDate, state.dailyPool) : SAVE_KEY, JSON.stringify(data));
       } catch (e) { /* 保存できない環境では何もしない */ }
     }
     function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
@@ -1568,12 +1580,15 @@
       for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; }
       return a.slice(0, n);
     }
-    /* その日の共通抽選：メンバーは全時代プールから11人、曲はバランス配分
+    /* その日の共通抽選：シードは「日付＋プール種別」。同じ日・同じプールを
+       選んだ人は全員同じ11人・同じ5曲になり、プールが違えば別の結果になる。
+       メンバーはプール（all=全時代／active=現役のみ）から11人、曲はバランス配分
        （定番3＋知る人ぞ知る1＋発掘1）。メンバー→曲の順に1つの乱数列を
        続けて使う。前回曲の除外（RECENT_KEY）は共通化のため適用しない */
-    function dailyDraw(dateStr) {
-      var rng = mulberry32(dailySeed("haropro-daily-v1:" + dateStr));
-      var members = seededSample(MEMBERS, 11, rng).map(function (m) { return m.id; });
+    function dailyDraw(dateStr, pool) {
+      var rng = mulberry32(dailySeed("haropro-daily-v1:" + dateStr + ":" + (pool === "active" ? "active" : "all")));
+      var source = pool === "active" ? MEMBERS.filter(function (m) { return m.active; }) : MEMBERS;
+      var members = seededSample(source, 11, rng).map(function (m) { return m.id; });
       var mix = MIXES.balance, picked = [];
       [0, 1, 2].forEach(function (tier) {
         var pool = SONGS.map(function (s, i) { return i; }).filter(function (i) { return SONGS[i].tier === tier; });
@@ -1622,14 +1637,19 @@
        進行データは通常ガチャとは別のキー（DAILY_KEY）に日付つきで保存し、
        通常の保存データには一切触らない。同じ日なら何度開いても、
        決定的抽選＋保存済みの編成・割当がそのまま復元される */
-    function clearDailySave() { try { localStorage.removeItem(DAILY_KEY); } catch (e) {} }
-    function loadDailySave(dateStr, draw) {
+    function clearDailySave(dateStr, pool) {
+      var ds = dateStr || (state && state.dailyDate), pl = pool || (state && state.dailyPool);
+      if (!ds) return;
+      try { localStorage.removeItem(dailyStorageKey(ds, pl)); } catch (e) {}
+    }
+    function loadDailySave(dateStr, pool, draw) {
       var raw = null;
-      try { raw = localStorage.getItem(DAILY_KEY); } catch (e) { return null; }
+      try { raw = localStorage.getItem(dailyStorageKey(dateStr, pool)); } catch (e) { return null; }
       if (!raw) return null;
       try {
         var d = JSON.parse(raw);
         if (!d || d.v !== 1 || d.dailyDate !== dateStr) throw new Error("date");
+        if ((d.dailyPool === "active" ? "active" : "all") !== (pool === "active" ? "active" : "all")) throw new Error("pool");
         var drawn = validIdArray(d.drawn, MEMBERS.length);
         if (!drawn || drawn.length !== 11) throw new Error("drawn");
         for (var i = 0; i < 11; i++) if (drawn[i] !== draw.members[i]) throw new Error("members");
@@ -1654,7 +1674,7 @@
         var step = (typeof d.step === "number" && d.step >= 1 && d.step <= 4) ? Math.floor(d.step) : 1;
         if (step === 4 && !songsComplete({ songs: songs })) step = 3;
         return { units: d.units, songs: songs, order: order, revealed: d.revealed, step: step };
-      } catch (e) { clearDailySave(); return null; }
+      } catch (e) { clearDailySave(dateStr, pool); return null; }
     }
     function applyDailyUI() {
       var daily = !!state.dailyDate;
@@ -1662,21 +1682,23 @@
       var banner = $("dailyBanner");
       if (banner) {
         banner.classList.toggle("hidden", !daily);
-        if (daily) $("dailyBannerLabel").textContent = "今日のガチャ（" + dailyLabel(state.dailyDate, false) + "）";
+        if (daily) $("dailyBannerLabel").textContent = "今日のガチャ（" + dailyLabel(state.dailyDate, false) + "・" + dailyPoolLabel(state.dailyPool) + "）";
       }
       var po = $("poolOpts"); if (po) po.classList.toggle("hidden", daily);
       var db = $("drawBtn"); if (db) db.classList.toggle("hidden", daily);
       var mo = $("modeOpts"); if (mo) mo.classList.toggle("hidden", daily);
       var dsb = $("drawSongsBtn"); if (dsb) dsb.classList.toggle("hidden", daily);
-      var dsn = $("dailySongNote"); if (dsn) dsn.classList.toggle("hidden", !daily);
+      var dsn = $("dailySongNote"); if (dsn) { dsn.classList.toggle("hidden", !daily); if (daily) dsn.textContent = "📅 今日の5曲は全員共通です（プール：" + dailyPoolLabel(state.dailyPool) + "）。どのユニットに歌わせるかだけ決めよう。"; }
     }
     function startDaily() {
       var dateStr = jstDateStr();
-      var draw = dailyDraw(dateStr);
-      var saved = loadDailySave(dateStr, draw);
+      var pool = radioVal("dailyPool") === "active" ? "active" : "all";
+      var draw = dailyDraw(dateStr, pool);
+      var saved = loadDailySave(dateStr, pool, draw);
       var keepHistory = state.history;
       state = freshState(); state.history = keepHistory;
       state.dailyDate = dateStr;
+      state.dailyPool = pool;
       state.drawn = draw.members.slice();
       state.memberTickets = 0; /* 全員共通を守るため、メンバー引き直しは不可 */
       state.songTickets = 0;   /* 曲の引き直しも不可 */
@@ -1701,7 +1723,7 @@
       if (step >= 3) renderSongs();
       if (step === 4) renderResult(false);
       goStep(step);
-      toast(saved ? "今日のガチャの続きです（全員共通）" : "今日のガチャ：" + dailyLabel(dateStr, false) + "・全員おなじ11人！");
+      toast(saved ? "今日のガチャ（" + dailyPoolLabel(pool) + "）の続きです（全員共通）" : "今日のガチャ：" + dailyLabel(dateStr, false) + "・" + dailyPoolLabel(pool) + "プールで全員おなじ11人！");
     }
     $("dailyBtn").addEventListener("click", startDaily);
     $("exitDailyBtn").addEventListener("click", function () {
@@ -2260,7 +2282,7 @@ return ids;
 /* 詳細（メンバー名・曲名）はポスター画像が担う。投稿文は短文＋リンクのみでXの文字数制限に収める */
 if (state && state.dailyDate) {
 return [
-"【今日のガチャ " + dailyLabel(state.dailyDate, true) + "】私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
+"【今日のガチャ " + dailyLabel(state.dailyDate, true) + "・" + dailyPoolLabel(state.dailyPool) + "】私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
 "今日は全員おなじ11人＆5曲！あなたはどう組んだ？👇",
 "#ハロプロユニットガチャ #ハロプロ",
 currentResultLink()
@@ -2277,7 +2299,7 @@ currentResultLink()
     function shareTextShort() {
 if (state && state.dailyDate) {
 return [
-"【今日のガチャ " + dailyLabel(state.dailyDate, true) + "】私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
+"【今日のガチャ " + dailyLabel(state.dailyDate, true) + "・" + dailyPoolLabel(state.dailyPool) + "】私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
 "今日は全員おなじ11人＆5曲！あなたはどう組んだ？👇",
 "#ハロプロユニットガチャ #ハロプロ"
 ].join("\n");
@@ -2340,7 +2362,7 @@ return ids.map(function (id) { var m = memberById(id); return '<span class="chip
 function renderResult(recordHistory) {
 var wrap = $("resultWrap"); wrap.innerHTML = "";
 var hero = document.createElement("div"); hero.className = "score-hero";
-hero.innerHTML = '<div><h3>完成！</h3>' + (state.dailyDate ? '<p class="result-daily">📅 今日のガチャ ― ' + dailyLabel(state.dailyDate, true) + '（全員共通の11人・5曲）</p>' : '') + '</div>';
+hero.innerHTML = '<div><h3>完成！</h3>' + (state.dailyDate ? '<p class="result-daily">📅 今日のガチャ ― ' + dailyLabel(state.dailyDate, true) + '・プール：' + dailyPoolLabel(state.dailyPool) + '（全員共通の11人・5曲）</p>' : '') + '</div>';
 wrap.appendChild(hero);
 /* --- Setlist with reorder controls --- */
 ensureOrder();
@@ -2532,7 +2554,7 @@ list.appendChild(d);
       x.font = "800 46px 'M PLUS Rounded 1c', sans-serif";
       x.fillText("ハロプロ ユニットガチャ", 56, 76);
       x.font = "700 30px 'M PLUS Rounded 1c', sans-serif";
-      x.fillText(state.dailyDate ? "今日のガチャ ― 私のドリーム編成＆セットリスト" : "私のドリーム編成＆セットリスト", 56, 128);
+      x.fillText(state.dailyDate ? "今日のガチャ（" + dailyPoolLabel(state.dailyPool) + "） ― 私のドリーム編成＆セットリスト" : "私のドリーム編成＆セットリスト", 56, 128);
       var yy = headerH + 34;
       blocks.forEach(function (b) {
         x.fillStyle = cardBg;
@@ -2560,7 +2582,7 @@ list.appendChild(d);
       x.font = "700 24px 'M PLUS Rounded 1c', sans-serif";
       if (state.dailyDate) {
         var dp = state.dailyDate.split("-");
-        x.fillText("今日のガチャ　" + (+dp[0]) + "/" + (+dp[1]) + "/" + (+dp[2]) + "　#ハロプロユニットガチャ #ハロプロ", 56, H - 38);
+        x.fillText("今日のガチャ（" + dailyPoolLabel(state.dailyPool) + "）　" + (+dp[0]) + "/" + (+dp[1]) + "/" + (+dp[2]) + "　#ハロプロユニットガチャ #ハロプロ", 56, H - 38);
       } else {
         var now = new Date();
         x.fillText(now.getFullYear() + "/" + (now.getMonth() + 1) + "/" + now.getDate() + "　#ハロプロユニットガチャ #ハロプロ", 56, H - 38);
@@ -2947,7 +2969,7 @@ list.appendChild(d);
     $("resetModal").addEventListener("click", function (e) { if (e.target === this) closeReset(); });
     $("resetOkBtn").addEventListener("click", function () {
       closeReset();
-      if (state.dailyDate) { clearDailySave(); window.location.reload(); return; }
+      if (state.dailyDate) { clearDailySave(state.dailyDate, state.dailyPool); window.location.reload(); return; }
       clearSave();
       var keepHistory = state.history;
       state = freshState(); state.history = keepHistory;
