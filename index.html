@@ -2279,18 +2279,16 @@ return ids;
        告知用に残す。「リンクをコピー」は本体URLのまま。 */
     var SHARE_URL = "https://cimomu.github.io/H-P/go.html";
     function shareText() {
-/* 詳細（メンバー名・曲名）はポスター画像が担う。投稿文は短文＋リンクのみでXの文字数制限に収める */
+/* 投稿文はハッシュタグだけ（半角スペース区切り）。説明文や感想風の文は入れず、
+   ユーザーが自分で書き足す前提の素の投稿文にする。詳細はポスター画像が担う。
+   コピー版は従来どおり末尾に結果リンクを含める */
 if (state && state.dailyDate) {
 return [
-"【今日のガチャ " + dailyLabel(state.dailyDate, true) + "・" + dailyPoolLabel(state.dailyPool) + "】私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
-"今日は全員おなじ11人＆5曲！あなたはどう組んだ？👇",
-"#ハロプロユニットガチャ #ハロプロ",
+"#ハロプロユニットガチャ #ハロプロ #今日のガチャ",
 currentResultLink()
 ].join("\n");
 }
 return [
-"私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
-"あなたも歴代ハロプロメンバーでユニットを組んでみて👇",
 "#ハロプロユニットガチャ #ハロプロ",
 currentResultLink()
 ].join("\n");
@@ -2298,17 +2296,9 @@ currentResultLink()
     /* Web Share API用：URLは url パラメータで別に渡すため本文には含めない（重複防止） */
     function shareTextShort() {
 if (state && state.dailyDate) {
-return [
-"【今日のガチャ " + dailyLabel(state.dailyDate, true) + "・" + dailyPoolLabel(state.dailyPool) + "】私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
-"今日は全員おなじ11人＆5曲！あなたはどう組んだ？👇",
-"#ハロプロユニットガチャ #ハロプロ"
-].join("\n");
+return "#ハロプロユニットガチャ #ハロプロ #今日のガチャ";
 }
-return [
-"私のドリーム編成＆セットリストが完成🎤 詳しくは画像で！",
-"あなたも歴代ハロプロメンバーでユニットを組んでみて👇",
-"#ハロプロユニットガチャ #ハロプロ"
-].join("\n");
+return "#ハロプロユニットガチャ #ハロプロ";
 }
  var posterCanvas = null;
  var posterBlob = null;
@@ -2930,7 +2920,7 @@ list.appendChild(d);
        「結果をシェア」でダイアログを開き、プレビュー＋3ボタンだけ。
        「Xで投稿」は素の <a> リンクで、クリック時に非同期処理を一切挟まない。
        href は結果が描画されるたびに計算して埋め込んでおく
-       （text=短文＋ハッシュタグ、url=公開URLに分離。text にURLは含めない）。
+       （text=ハッシュタグのみ、url=公開URLに分離。text にURLは含めない）。
        ※ navigator.share を使うのは「画像を保存」の分岐1（ファイル共有シート）だけ。
        X投稿の経路では使わない。 */
     function refreshXLink() {
