@@ -2802,8 +2802,12 @@ list.appendChild(d);
        cachePosterFile() が Blob から先に作って posterFile にキャッシュ済み。
        クリック時に canvas の非同期生成（toBlob等）は挟まない。
        優先順位：
-       1) navigator.canShare({files:[file]}) が true なら navigator.share({files:[file]})
+       1) navigator.canShare({files:[file], text}) が true なら
+          navigator.share({files:[file], text: shareText()})
           → iOSの共有シート（「画像を保存」含む）＝ユーザーの言う保存ウィンドウ。
+          text はハッシュタグ＋結果リンク（「投稿文をコピー」と同じ文）。
+          iOSのXアプリは共有シート経由で画像＋テキスト両方を受け取る
+          （2026-12-07に調色マスターで実機確認）。
           reject／例外時は握りつぶさずフォールバックへ（AbortError＝ユーザーが
           閉じた場合はフォールバックしない）。
        2) LINE内ブラウザ等 download が効かない環境では、画像ページへ遷移させず
@@ -2857,10 +2861,10 @@ list.appendChild(d);
       /* 分岐1：ファイル共有シート */
       if (posterFile && navigator.share && typeof navigator.canShare === "function") {
         var canShareFiles = false;
-        try { canShareFiles = navigator.canShare({ files: [posterFile] }); } catch (e) { canShareFiles = false; }
+        try { canShareFiles = navigator.canShare({ files: [posterFile], text: shareText() }); } catch (e) { canShareFiles = false; }
         if (canShareFiles) {
           try {
-            var sharePromise = navigator.share({ files: [posterFile] });
+            var sharePromise = navigator.share({ files: [posterFile], text: shareText() });
             if (sharePromise && typeof sharePromise.catch === "function") {
               sharePromise.then(function () {}, function (err) {
                 if (err && err.name === "AbortError") return;
