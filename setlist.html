@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ハロ曲、伏せ字セットリスト｜自由入力・ピンク版</title>
+<style>
+:root {
+  --paper: #FFFFFF;     /* ガチャ結果と同じ白い紙 */
+  --cue-paper: #FDF3F8;  /* 曲順の淡いピンク枠 */
+  --cue-rule: #E6CDD8;   /* 演目欄の区切り */
+  --poster-head: #C30865; /* 保存画像の題字のみ */
+  --surface: #FFFFFF;    /* 文字入力、選択肢 */
+  --ink: #201F26;        /* 見出し・本文 */
+  --muted: #5F5963;      /* 補助文、説明 */
+  --rule: #D8D0C3;       /* 1pxの区切り */
+  --control: #746D75;    /* 入力欄・操作境界でコントラストが必要な場合 */
+  --accent: #B80C61;     /* 主操作・曲番。ガチャの曲名・番号と同色 */
+  --on-accent: #FFFFFF;  /* 主ボタン文字 */
+  --focus: #B80C61;      /* 2pxのフォーカス輪郭。装飾ではなく状態通知 */
+  --ok: #236447;        /* 正解・完了。状態名も表示 */
+  --error: #962F2D;     /* 不正解・失敗。状態名も表示 */
+  --font-ui: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif;
+  --font-heading: var(--font-ui);
+  --font-body: var(--font-ui);
+  --font-numeric: var(--font-ui);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --border: 1px solid var(--rule);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --shadow-max: 0 2px 8px rgba(0,0,0,0.08);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);margin:0;font:400 1rem/1.55 var(--font-body);overflow-wrap:anywhere}
+main{margin:auto;padding:24px 16px 32px;max-width:592px}
+h1,h2,p,ol{margin:0}
+h1,h2{font-family:var(--font-heading);font-weight:800;line-height:1.25}
+h1{font-size:clamp(1.5rem,6.5vw,1.75rem)}
+h1 span{display:inline-block;max-width:100%}
+h2{font-size:1.5rem}
+button,input,textarea{font:inherit;min-width:0;max-width:100%;min-height:44px;border:1px solid var(--control);background:var(--surface);color:var(--ink);border-radius:var(--radius-md);padding:8px 12px}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{font-weight:700;line-height:1.4}
+button:disabled{cursor:default;color:var(--muted);border-color:var(--rule);background:none}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.quiet{color:var(--muted);font-size:.875rem;font-weight:500;border:0;text-decoration:underline;text-underline-offset:.22em;padding:8px 0;background:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:.22em}
+.note,footer,small,.meta,summary{font-size:.875rem;color:var(--muted)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+nav.pair{margin:16px 0 24px;gap:0}
+nav button{border-radius:0 var(--radius-md) var(--radius-md) 0;background:none}
+nav button:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md);border-right-color:transparent}
+nav button:first-child[aria-pressed="true"]{border-right-color:var(--accent)}
+nav button[aria-pressed="true"]{background:var(--cue-paper);color:var(--accent);border-color:var(--accent)}
+.score, .meta,.rail,.tabnum{font-family:var(--font-numeric);font-variant-numeric:tabular-nums lining-nums}
+.sheet{display:grid;grid-template-columns:clamp(3.25rem,15vw,4rem) minmax(0,1fr);border:1px solid transparent;border-radius:var(--radius-lg);background:var(--cue-paper);margin-bottom:16px}
+.rail{padding:16px 4px;text-align:center;border-right:1px solid var(--cue-rule);font-size:clamp(1.75rem,8.4vw,2.25rem);line-height:1;font-weight:800;color:var(--accent)}
+.rail small{display:block;font-weight:500;margin-top:8px;line-height:1.25}
+.line{padding:16px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline}
+#clue{margin:12px 0 4px}
+.letters{display:flex;flex-wrap:wrap;gap:8px 4px;align-content:start;font-size:clamp(1.125rem,5.4vw,1.5rem);line-height:1.4;font-weight:800}
+.letters span{display:inline-flex;align-items:center;justify-content:center;width:1.23em;min-height:1.5em}
+.letters .blank{border-bottom:2px solid var(--ink)}
+.letters .space{color:var(--muted);font-weight:400;font-size:.8em}
+#mix{font-size:clamp(1.25rem,6vw,1.5rem);line-height:1.55;letter-spacing:.09em;font-weight:800;word-break:break-all;margin-top:8px}
+#mix .sp{font-weight:400;color:var(--muted)}
+#clue:empty{margin:0}
+#help p+p{margin-top:12px}
+#help p{font-size:.875rem}
+#meter{white-space:nowrap}
+#answer[aria-invalid='true']{border-color:var(--error)}
+#answer{width:100%;min-height:52px;font-size:max(16px,1.125rem);margin-top:8px;line-height:1.4}
+#guess label{font-size:1rem;color:var(--ink);font-weight:700}
+#guide{margin-top:8px}
+#message,#shareStatus,#codeError{font-size:.875rem}
+#message:not(:empty),#codeError:not(:empty),#shareStatus:not(:empty){margin-top:8px}
+#message:empty{min-height:0}
+.bad{color:var(--error)}
+.good{color:var(--ok)}
+#actions{margin-top:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+#actions button{min-height:48px}
+.aux{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:4px}
+#confirm{margin-top:12px}
+#confirm .pair{margin-top:8px}
+#solution{margin-top:8px}
+#displayTitle{margin:8px 0;font-size:clamp(1.25rem,5.4vw,1.5rem);line-height:1.4;word-break:break-word;text-wrap:pretty}
+#artist{font-size:1rem}
+#reason{font-weight:800;font-size:1.125rem}
+#other{margin-top:4px}
+#next,#again{width:100%;min-height:48px}
+#progress{display:flex;gap:12px;font-weight:700}
+#progress span{font-size:.875rem}
+details{border-top:var(--border);margin-top:16px}
+summary{padding:12px 0;min-height:44px;font-weight:500}
+#replay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#replay p{grid-column:1/-1}
+#code{width:100%;font:400 max(16px,1rem)/1.4 var(--font-numeric)}
+#final{margin-top:24px}
+#final h2{margin-bottom:12px}
+.score{font-weight:800;font-size:1.25rem}
+#record{display:grid;gap:6px;padding-left:0;margin:16px 0;list-style:none}
+#record li{display:grid;grid-template-columns:3rem 2.5rem minmax(0,1fr);align-items:center;gap:12px;min-height:44px;padding:8px 0;border-radius:var(--radius-md);background:var(--cue-paper)}
+#record li strong{font-size:1.125rem;text-align:center;color:var(--accent)}
+#record li span{border-left:1px solid var(--cue-rule);font-weight:700;text-align:center}
+#shareText{margin:8px 0;width:100%;min-height:136px;resize:vertical;display:block;font-size:max(1rem,16px)}
+#poster{display:block;width:100%;margin-top:12px}
+#native{width:100%;margin-top:8px}
+#nextGacha{color:var(--accent);font-weight:700}
+#afterPlay{margin-top:4px}
+#download{font-weight:700}
+#review a{display:flex}
+#review ol{padding-left:24px}
+#review li{border-top:var(--border);padding-top:8px}
+footer{margin-top:24px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:360px){.line{padding:12px}.pair button{padding-inline:8px}#replay{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:660px){main{padding-top:48px}.line{padding:24px}}
+@media(max-height:490px){main{padding-top:8px}nav.pair{margin:8px 0}.sheet{margin-bottom:8px}.line{padding:8px 12px}#actions{margin-top:8px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><span>ハロ曲、</span><wbr><span id="heading">伏せ字セットリスト</span></h1>
+  <nav class="pair" id="modeNav" aria-label="遊び方" hidden>
+    <button id="masked" aria-pressed="true">伏せ字</button>
+    <button id="anagram" aria-pressed="false">アナグラム</button>
+  </nav>
+</header>
+<p id="startup" class="note" role="status">ゲームが表示されない場合は、HTMLをダウンロードして Chrome や Edge で開いてください。</p>
+<section id="play" aria-labelledby="prompt" hidden>
+  <div class="sheet">
+    <div class="rail" aria-hidden="true"><span id="track"></span><small>曲目</small></div>
+    <div class="line">
+      <h2 id="prompt" tabindex="-1" class="sr"></h2>
+      <div class="meta"><span id="count"></span><span id="progress"></span></div>
+      <div id="puzzle">
+        <div id="mix" aria-hidden="true"></div>
+        <div id="clue" class="letters" aria-hidden="true"></div>
+        <p id="spoken" class="sr"></p><p id="announce" class="sr" role="status"></p>
+      </div>
+      <div id="solution" hidden>
+        <p id="reason"></p>
+        <h2 id="displayTitle"></h2>
+        <p id="artist"></p>
+        <p id="other" class="note"></p>
+        <a class="note" id="source" target="_blank" rel="noopener noreferrer">公式の曲目を見る</a>
+      </div>
+    </div>
+  </div>
+  <form id="guess" novalidate>
+    <div class="meta"><label for="answer" id="label"></label><span id="meter"></span></div>
+    <input id="answer" type="text" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="spoken guide meter message">
+    <p class="note" id="guide"></p>
+    <p id="message" role="status"></p>
+    <div class="pair" id="actions">
+      <button id="hint" type="button">ヒントで1字</button>
+      <button class="primary" id="check" type="button">答え合わせ</button>
+    </div>
+    <div class="aux">
+      <button class="quiet" type="button" id="shuffle">もう一度混ぜる</button>
+      <button class="quiet" type="button" id="giveUp">答えを見る</button>
+    </div>
+    <div id="confirm" hidden>
+      <p>この曲をパスして、答えを見る？</p>
+      <div class="pair"><button id="cancel" type="button">考え直す</button><button type="button" id="pass">パスする</button></div>
+    </div>
+  </form>
+  <button id="next" class="primary" hidden></button>
+</section>
+<section id="final" hidden>
+  <h2 tabindex="-1" id="endTitle">終演</h2>
+  <p class="score" id="score"></p>
+  <ol id="record"></ol>
+  <button class="primary" id="again">別の5曲で遊ぶ</button>
+  <p id="afterPlay"><a id="nextGacha" href="./">次はユニットを引く</a></p>
+  <details id="review"><summary>曲名を振り返る（答えあり）</summary><ol id="titles"></ol><details id="sources"><summary>全49曲の出典（ネタバレあり）</summary><ol id="refs"></ol></details></details>
+  <details id="sharing" open>
+    <summary>成績をシェア（曲名なし）</summary>
+    <div class="pair"><button id="copy">文面をコピー</button><button id="save">画像を保存</button></div>
+    <button id="native" hidden>共有する</button>
+    <p id="shareStatus" role="status"></p>
+    <textarea id="shareText" readonly aria-label="共有する文面" rows="5"></textarea>
+    <div id="preview" hidden><img id="poster" alt="曲名を含まない5曲の成績表"><a id="download" download>画像をダウンロード</a><p class="note">保存できないときは画像を長押ししてください。</p></div>
+  </details>
+</section>
+<details id="codes" hidden>
+  <summary>再戦コードで遊ぶ</summary>
+  <form id="replay" novalidate>
+    <p class="note" id="codeNote">自由入力版のコードで同じ5曲に挑戦。該当モードは1曲目から始まります。</p>
+    <input id="code" aria-label="再戦コード" placeholder="F4-M-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="codeNote codeError">
+    <button type="submit">再戦する</button>
+  </form>
+  <p class="bad" id="codeError" role="alert"></p>
+</details>
+<details id="help" hidden>
+  <summary>遊び方・判定について</summary>
+  <p>1セット5曲。下線は1文字、␣は空白です。伏せ字では数字や記号が最初から見えます。数字や記号がない曲は最初から2字公開します。ヒントは1字ずつ、最後の1字は自力で。</p>
+  <p>曲名をそのまま、または空欄の文字だけを続けて入力します。英字の大小・全角半角、ひらがなとカタカナ、空白の有無は問いません。漢字は曲名どおりに。</p>
+  <p id="bankInfo"></p>
+  <p>○ ヒントなし　△ ヒントあり　× パス。何度でも入力でき、モードを替えてもこのページを閉じるまでは続きから遊べます。</p>
+</details>
+<footer>ハロプロファンによる非公式・非商用の試作・自由入力／ピンク版</footer>
+</main>
+<script>
+'use strict';
+// 2026-12-17 公式曲目と照合済みの2版から、同じ曲名を重複させずに継承。
+const BANK = [
+["m1","ザ☆ピ〜ス！","モーニング娘。","/release/550/"],
+["m2","LOVEマシーン","モーニング娘。","/release/1055/"],
+["m3","恋のダンスサイト","モーニング娘。","/release/1055/"],
+["m4","恋愛レボリューション21","モーニング娘。","/release/1054/"],
+["b1","眼鏡の男の子","BEYOOOOONDS","/release/6039/"],
+["b2","ニッポンノD・N・A！","BEYOOOOONDS","/release/6039/"],
+["b3","Go Waist","BEYOOOOONDS","/release/6039/"],
+["b4","文化祭実行委員長の恋","BEYOOOOONDS","/release/6039/"],
+["b5","笑止千万","BEYOOOOONDS","/release/7704/"],
+["b6","勝利のセンタク","BEYOOOOONDS","/release/7704/"],
+["a1","愛・魔性","アンジュルム","/release/6702/"],
+["a2","ハデにやっちゃいな！","アンジュルム","/release/6702/"],
+["a3","愛すべきべき Human Life","アンジュルム","/release/6702/"],
+["a4","アイノケダモノ","アンジュルム","/release/6973/"],
+["a5","同窓生","アンジュルム","/release/6973/"],
+["o1","恋のクラウチングスタート","OCHA NORMA","/release/6720/"],
+["o2","お祭りデビューだぜ！","OCHA NORMA","/release/6720/"],
+["r1","だって大凶じゃん☆","ロージークロニクル","/rosychronicle/release/7717/"],
+["t1","初恋サンライズ","つばきファクトリー","/release/5808/"],
+["t2","表面張力～Surface Tension～","つばきファクトリー","/release/5808/"],
+["a6","アンドロイドは夢を見るか？","アンジュルム","/release/7419/"],
+["a7","光のうた","アンジュルム","/release/7419/"],
+["a8","BaBaBa Burning Love！","アンジュルム","/release/7673/"],
+["o3","ダントツで愛して","OCHA NORMA","/release/7665/"],
+["o4","また、あなたに恋焦がれているんだ","OCHA NORMA","/release/7665/"],
+["r2","なじられたって泣けない 愛されたって泣けない","ロージークロニクル","/rosychronicle/release/7717/"],
+["j1","華麗なるリベンジャー","Juice=Juice","/release/7714/"],
+["j2","Fiesta! Fiesta!","Juice=Juice","/release/5371/"],
+["j3","プライド・ブライト","Juice=Juice","/release/6991/"],
+["j4","ロマンスの途中","Juice=Juice","/release/1656/"],
+["beyo1_1","フックの法則","BEYOOOOONDS","/release/7272/"],
+["beyo1_2","ビタミンME","BEYOOOOONDS","/release/6790/"],
+["mm1_2","青春コレクション","モーニング娘。","/release/782/"],
+["juice1_0","微炭酸","Juice=Juice","/release/5872/"],
+["juice1_1","背伸び","Juice=Juice","/release/5268/"],
+["juice1_2","如雨露","Juice=Juice","/release/5268/"],
+["ang1_0","大器晩成","アンジュルム","/release/4015/"],
+["ang1_1","臥薪嘗胆","アンジュルム","/release/6005/"],
+["ang1_2","次々続々","アンジュルム","/release/6005/"],
+["mm2_0","モーニングコーヒー","モーニング娘。","/release/2378/"],
+["mm2_1","サマーナイトタウン","モーニング娘。","/release/577/"],
+["mm2_2","気まぐれプリンセス","モーニング娘。","/release/751/"],
+["beyo2_1","激辛LOVE","BEYOOOOONDS","/release/6419/"],
+["rosy1_0","ガオガオガオ","ロージークロニクル","/release/7447/"],
+["rosy1_1","夏のイナズマ","ロージークロニクル","/release/7459/"],
+["rosy1_2","未来ハジマリ","ロージークロニクル","/release/7418/"],
+["tsubaki1_0","涙のヒロイン降板劇","つばきファクトリー","/release/6585/"],
+["tsubaki1_1","雨宿りのエピローグ","つばきファクトリー","/tsubakifactory/release/7134/"],
+["tsubaki1_2","就活センセーション","つばきファクトリー","/release/5808/"]
+];
+const $=id=>document.getElementById(id), N=5, CURRENT='F4', SOURCE='https://helloproject.com';
+const segment=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'grapheme'}):null;
+function chars(v){
+  const n=v.normalize('NFC');
+  return segment?Array.from(segment.segment(n),p=>p.segment):Array.from(n);
+}
+function fold(c){
+  return c.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/gu,s=>String.fromCharCode(s.charCodeAt(0)-96)).replace(/[〜～]/g,'~');
+}
+const isLetter=c=>/\p{L}/u.test(c), isSpace=c=>/\s/u.test(c), isNum=c=>/\p{N}/u.test(c);
+const norm=t=>fold(t).replace(/\s+/gu,'');
+const songs=BANK.map(([id,title,group,path])=>{
+  const s=chars(title), shape=s.map(c=>isLetter(c)?'□':fold(c)).join('');
+  return {id,title,group,source:SOURCE+path,s,shape};
+});
+const name=m=>m==='M'?'伏せ字':'アナグラム';
+const pad=i=>String(i).padStart(2,'0');
+const base=n=>n.toString(36).toUpperCase();
+function encode(m,n,v=CURRENT){
+  const k=v+'-'+m+'-'+base(n).padStart(6,'0');
+  let hash=17; for(const c of k)hash=(hash*19+c.charCodeAt(0))%36;
+  return k+'-'+base(hash);
+}
+function parse(raw){
+  const s=raw.normalize('NFKC').toUpperCase().trim(), x=/^(F[34])-([MA])-([0-9A-Z]{6})-[0-9A-Z]$/.exec(s);
+  if(!x)return null;
+  const v=x[1],m=x[2],seed=parseInt(x[3],36);
+  return encode(m,seed,v)===s?{m,seed,v}:null;
+}
+function rand(seed){
+  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+}
+function toss(list,r){
+  const a=list.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function mixTitle(s,r,prev=[]){
+  const plain=s.filter(isLetter).join(''), last=prev.filter(isLetter).join('');
+  for(let i=0;i<80;i++){
+    const a=toss(s,r), letters=a.filter(isLetter).join('');
+    if(letters===plain||letters===last||isSpace(a[0])||isSpace(a[a.length-1]))continue;
+    if(i<30&&a.filter((c,j)=>c!==s[j]).length<Math.ceil(s.length*.75))continue;
+    return a;
+  }
+  for(let i=1;i<s.length;i++){
+    const a=[...s.slice(i),...s.slice(0,i)], letters=a.filter(isLetter).join('');
+    if(letters!==plain&&letters!==last)return a;
+  }
+  return s.slice().reverse();
+}
+function make(m,seed,v=CURRENT){
+  const r=rand(seed), pool=toss(songs,r), used=[], qs=[];
+  const pick=fn=>pool.find(t=>!used.includes(t.shape)&&fn(t));
+  for(let i=0;i<N;i++){
+    const t=(i===0?pick(t=>m==='M'?/[☆！!?？、・〜～0-9]/u.test(t.title)&&t.s.length<=12:t.s.length>=5&&t.s.length<=8&&!/\s/u.test(t.title)):null)
+       ||(i===1?pick(t=>t.s.length<=6):null)
+       ||(i===2?pick(t=>/[☆！!?？、・〜～0-9]/u.test(t.title)):null)
+       ||(i===4?pick(t=>t.s.length>=9):null)||pick(()=>true);
+    used.push(t.shape);
+    const positions=t.s.map((_,j)=>j).filter(j=>isLetter(t.s[j]));
+    const order=toss(positions,r);
+    if(order.length>3&&(order[0]===positions[0]||order[0]===positions.at(-1))){
+      const mid=order.findIndex(j=>j!==positions[0]&&j!==positions.at(-1));[order[0],order[mid]]=[order[mid],order[0]];
+    }
+    const fixed=t.s.map(c=>m==='M'?!isLetter(c):isSpace(c));
+    // Keep F3 conditions for older replay codes. Whitespace alone does not count as a clue.
+    const start=(v==='F4'&&m==='M'&&!t.s.some(c=>!isLetter(c)&&!isSpace(c)))?order.splice(0,Math.max(0,Math.min(2,order.length-1))):[];
+    for(const j of start)fixed[j]=true;
+    qs.push({t,order,fixed,start,mix:m==='A'?mixTitle(t.s,r):[],h:0,tries:0,input:'',ended:false,mark:'',got:null,changes:0});
+  }
+  return {m,seed,v,qs,i:0};
+}
+function randomSeed(){return crypto.getRandomValues(new Uint32Array(1))[0]%(36**6)}
+function fresh(m,prev){
+  let round;
+  for(let i=0;i<80;i++){
+    round=make(m,randomSeed());
+    if(!prev||round.qs.every(q=>!prev.qs.some(p=>p.t.id===q.t.id)))break;
+  }
+  return round;
+}
+const runs={};let current;
+let composing=false,imeEnter=false,imeSettling=false,settleTimer,pendingCheck=null,waitingTimer;
+const now=()=>current.qs[current.i];
+const opened=q=>q.fixed.map((v,i)=>v||q.order.slice(0,q.h).includes(i));
+function evaluate(q,m,value){
+  const v=norm(value);
+  if(!v)return null;
+  const shown=opened(q), t=q.t;
+  function fits(a){
+    const all=a.s, rest=all.filter((c,i)=>!shown[i]);
+    const choices=[all,rest,all.filter(c=>isLetter(c)||isNum(c)),rest.filter(c=>isLetter(c)||isNum(c))];
+    if(m==='M')choices.push(all.filter(isLetter));
+    return choices.some(x=>v===norm(x.join('')));
+  }
+  if(fits(t))return t;
+  if(m==='A')return null;
+  return songs.find(a=>a.shape===t.shape&&a.s.every((c,i)=>!shown[i]||fold(c)===fold(t.s[i]))&&fits(a))||null;
+}
+const input=$('answer');
+function el(tag,s,cls){
+  const e=document.createElement(tag);e.textContent=s;if(cls)e.className=cls;return e;
+}
+function msg(text,error=false){$('message').textContent=text;$('message').className=error?'bad':'note'}
+function puzzle(){
+  const q=now(), t=q.t, a=current.m==='A', shown=opened(q);
+  const mix=$('mix'), clue=$('clue');
+  mix.replaceChildren();clue.replaceChildren();mix.hidden=!a;
+  if(a)for(const c of q.mix)mix.append(el('span',isSpace(c)?'␣':c,isSpace(c)?'sp':''));
+  if(!a||q.h>0)t.s.forEach((c,i)=>clue.append(el('span',shown[i]?(isSpace(c)?'␣':c):'',shown[i]?(isSpace(c)?'space':'given'):'blank')));
+  const voice=arr=>arr.map(c=>isSpace(c)?'空白':c).join('、');
+  $('spoken').textContent=(a?'混ざった曲名：'+voice(q.mix)+'。':'')+((!a||q.h>0)?'曲名の並び：'+voice(t.s.map((c,i)=>shown[i]?c:'空欄')):'');
+  $('label').textContent=a?'並べ直した曲名は？':'この曲名は？';
+  $('guide').textContent=(a&&q.h===0?'空白・記号は省略OK。':('曲名全部でも、空欄の'+shown.filter(v=>!v).length+'字だけでもOK。'));
+  $('hint').disabled=q.h>=q.order.length-1;
+  $('hint').textContent=$('hint').disabled?'ヒント終了':'ヒントで1字';
+  $('shuffle').hidden=!a;
+  input.placeholder='曲名を入力';
+  meter();
+}
+function meter(){
+  $('meter').textContent=composing?'変換中':chars(input.value).length+'字 / 最大'+now().t.s.length+'字';
+}
+function inputChange(){
+  if(composing){meter();return}
+  const q=now(), max=q.t.s.length;
+  let v=input.value, arr=chars(v), overflow=false;
+  if(arr.length>max){
+    v=v.normalize('NFKC').trim().replace(/\s+/gu,' ');
+    if(chars(v).length>max)v=v.replace(/\s+/gu,'');
+    arr=chars(v);
+    if(arr.length>max){overflow=true;v=arr.slice(0,max).join('')}
+    if(input.value!==v)input.value=v;
+  }
+  q.input=v;q.clipped=overflow;meter();
+  input.removeAttribute('aria-invalid');
+  msg(overflow?'上限は'+max+'字です。余分な文字を除きました。': '',overflow);
+  $('confirm').hidden=true;
+}
+function resetConfirm(){$('confirm').hidden=true}
+function show(round,focus=false){
+  current=round;runs[round.m]=round;
+  $('announce').textContent='';$('heading').textContent=round.m==='M'?'伏せ字セットリスト':'曲名アナグラム';
+  clearIME();input.removeAttribute('aria-invalid');
+  $('masked').setAttribute('aria-pressed',round.m==='M');$('anagram').setAttribute('aria-pressed',round.m==='A');
+  $('play').hidden=round.i===N;$('final').hidden=round.i!==N;
+  $('preview').hidden=true;$('review').open=false;
+  $('shareStatus').textContent='';$('codes').open=false;
+  if(round.i===N){done();return}
+  const q=now();
+  $('track').textContent=pad(round.i+1);
+  $('prompt').textContent=name(current.m)+'、全5曲の'+(round.i+1)+'曲目。'+q.t.s.length+'文字';
+  $('count').textContent=q.t.s.length+'文字';
+  $('progress').textContent=(round.i===N-1?'トリ':'全5曲')+(q.h?'・ヒント'+q.h+'字':'');
+  $('puzzle').hidden=q.ended;$('solution').hidden=!q.ended;$('guess').hidden=q.ended;$('next').hidden=!q.ended;
+  resetConfirm();msg('');
+  if(!q.ended){
+    input.value=q.input;puzzle();
+    if(focus)$('prompt').focus({preventScroll:true});
+  }else{
+    const song=q.got||q.t, alt=q.got&&q.got.id!==q.t.id;
+    $('reason').textContent=q.got?(alt?'別解で正解！':q.h?'正解！':'ヒントなしで正解！'):'パス';
+    $('reason').className=q.got?'good':'bad';
+    $('displayTitle').textContent=song.title;$('artist').textContent=song.group;
+    $('source').href=song.source;$('other').textContent=alt?'同じ並びの出題曲は「'+q.t.title+'」（'+q.t.group+'）。':'';
+    $('next').textContent=current.i===N-1?'成績を見る':'次の曲へ';
+    if(focus)$('next').focus({preventScroll:true});
+  }
+  if(focus)window.scrollTo(0,0);
+}
+function cancelCheck(){
+  pendingCheck=null;clearTimeout(waitingTimer);
+}
+function clearIME(){
+  cancelCheck();clearTimeout(settleTimer);composing=false;imeEnter=false;imeSettling=false;
+}
+function finish(got){
+  const q=now();if(!q||q.ended)return;
+  q.got=got;q.mark=got?(q.h?'△':'○'):'×';q.ended=true;show(current,true);
+}
+$('masked').onclick=()=>show(runs.M||fresh('M'));
+$('anagram').onclick=()=>show(runs.A||fresh('A'));
+// IME's Enter confirms text. A click (or activation on the button itself) is a separate grading intent.
+function settleIME(){
+  imeSettling=true;clearTimeout(settleTimer);
+  settleTimer=setTimeout(()=>{
+    if(composing)return;
+    imeSettling=false;
+    if(!now()||now().ended)return;
+    const q=now(), submit=pendingCheck===q;
+    inputChange();
+    if(submit)grade();
+  },40);
+}
+input.addEventListener('compositionstart',()=>{
+  clearTimeout(settleTimer);imeSettling=false;composing=true;meter();
+});
+input.addEventListener('compositionend',()=>{
+  composing=false;settleIME();
+});
+input.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(e.isComposing||composing||e.keyCode===229){
+    imeEnter=true;
+    return; // Deliberately let the OS finish this conversion.
+  }
+  e.preventDefault();
+  if(e.repeat||imeSettling||imeEnter)return;
+  grade();
+});
+input.addEventListener('keyup',e=>{if(e.key==='Enter'||!e.isComposing)imeEnter=false});
+input.addEventListener('blur',()=>{imeEnter=false});
+input.addEventListener('input',e=>{
+  if(e.isComposing||composing){meter();return}
+  if(imeSettling){settleIME();return}
+  if(e.inputType==='insertCompositionText'&&input.value===now()?.input)return;
+  inputChange();
+});
+$('guess').onsubmit=e=>{
+  e.preventDefault();
+  if(!composing&&!imeSettling&&!imeEnter)grade();
+};
+$('check').onclick=()=>{
+  const q=now();
+  if(!q||q.ended)return;
+  if(!composing&&!imeSettling){grade();return}
+  pendingCheck=q;
+  input.removeAttribute('aria-invalid');
+  msg('変換が確定したら答え合わせします。');
+  clearTimeout(waitingTimer);
+  waitingTimer=setTimeout(()=>{
+    if(pendingCheck===q&&now()===q&&composing)msg('入力欄で変換を確定すると、自動で答え合わせします。');
+  },800);
+};
+function grade(){
+  const q=now();
+  if(!q||q.ended||composing||imeSettling)return;
+  cancelCheck();
+  // Some IMEs commit their value before they dispatch the last input event.
+  if(input.value!==q.input)inputChange();
+  resetConfirm();
+  if(!norm(input.value)){
+    input.setAttribute('aria-invalid','true');
+    msg('まだ入力されていません。曲名を入れてください。',true);
+    input.focus({preventScroll:true});return;
+  }
+  if(q.clipped){q.clipped=false;msg('余分な文字を取り除きました。入力を確認してもう一度押してください。',true);return}
+  const hit=evaluate(q,current.m,input.value);
+  if(hit){finish(hit);return}
+  q.tries++;
+  input.setAttribute('aria-invalid','true');
+  msg('不正解。入力を直してもう一度。',true);
+  input.focus({preventScroll:true});
+}
+$('hint').onclick=()=>{
+  const q=now();if(composing||!q||q.ended||q.h>=q.order.length-1)return;
+  const pos=q.order[q.h++];resetConfirm();puzzle();input.removeAttribute('aria-invalid');
+  $('progress').textContent=(current.i===N-1?'トリ':'全5曲')+'・ヒント'+q.h+'字';
+  msg('');$('announce').textContent=(pos+1)+'文字目は「'+q.t.s[pos]+'」。';
+};
+$('shuffle').onclick=()=>{
+  const q=now();if(composing||!q||q.ended)return;
+  q.mix=mixTitle(q.t.s,rand(current.seed+997*(++q.changes)),q.mix);resetConfirm();puzzle();msg('');
+};
+$('giveUp').onclick=()=>{$('confirm').hidden=false;$('cancel').focus()};
+$('cancel').onclick=()=>{resetConfirm();input.focus()};
+$('pass').onclick=()=>finish(null);
+$('next').onclick=()=>{if(now()?.ended){current.i++;show(current,true)}};
+$('again').onclick=()=>show(fresh(current.m,current),true);
+$('replay').onsubmit=e=>{
+  e.preventDefault();const p=parse($('code').value);
+  if(!p){$('codeError').textContent=/^F[12]-/i.test($('code').value.normalize('NFKC').trim())?'F1・F2は三択版専用です。自由入力版はF3かF4から始まります。':'F3かF4から始まるコードを確認してください。';return}
+  $('code').value='';$('codeError').textContent='';show(make(p.m,p.seed,p.v),true);
+};
+function stats(){
+  const qs=current.qs;
+  return {right:qs.filter(q=>q.got).length,clean:qs.filter(q=>q.mark==='○').length,hints:qs.reduce((s,q)=>s+q.h,0),code:encode(current.m,current.seed,current.v)};
+}
+$('sources').ontoggle=()=>{
+  if(!$('sources').open||$('refs').childElementCount)return;
+  for(const t of songs.slice().sort((a,b)=>a.group.localeCompare(b.group,'ja')||a.title.localeCompare(b.title,'ja'))){
+    const li=el('li',''), a=el('a',t.title+' / '+t.group,'note');
+    a.href=t.source;a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('refs').append(li);
+  }
+};
+function done(){
+  $('sources').open=false;
+  const {right,clean,hints,code}=stats(), qs=current.qs, tab=name(current.m);
+  $('endTitle').textContent='終演　'+tab;
+  $('score').textContent='正解 '+right+' / 5曲　ヒントなし '+clean+'曲';
+  $('record').replaceChildren();$('titles').replaceChildren();
+  qs.forEach((q,i)=>{
+    const li=document.createElement('li');
+    li.append(el('strong',pad(i+1)),el('span',q.mark,q.got?'good':'bad'),document.createTextNode(q.got?(q.h?'ヒント '+q.h+'字':'ヒントなし'):'パス'+(q.h?'（ヒント '+q.h+'字）':'')));
+    $('record').append(li);
+    const title=el('li',''), t=q.got||q.t, anchor=el('a',t.group+' の公式曲目','note');
+    anchor.href=t.source;anchor.rel='noopener noreferrer';anchor.target='_blank';
+    title.append(el('strong',t.title),anchor);
+    if(t.id!==q.t.id)title.append(el('p','出題曲：'+q.t.title+' / '+q.t.group,'note'));
+    $('titles').append(title);
+  });
+  const row=qs.map(q=>q.mark).join(' ');
+  $('shareText').value=['ハロ曲、'+$('heading').textContent,row+'　正解 '+right+'/5曲','○ 自力　△ ヒントあり　× パス','ヒントは計'+hints+'字。何字でいける？','再戦コード '+code,'#ハロ曲セットリスト'].join('\n');
+  $('native').hidden=typeof navigator.share!=='function';
+  $('endTitle').focus({preventScroll:true});window.scrollTo(0,0);
+}
+$('copy').onclick=async()=>{
+  const ta=$('shareText'),s=ta.value;
+  let ok=false;
+  try{await navigator.clipboard.writeText(s);ok=true}catch(e){
+    ta.focus();ta.select();ta.setSelectionRange(0,s.length);
+    try{ok=document.execCommand('copy')}catch(e){}
+  }
+  $('shareStatus').textContent=ok?'文面をコピーしました。':'文面を選択しました。手動でコピーしてください。';
+};
+$('native').onclick=async()=>{
+  try{await navigator.share({text:$('shareText').value})}
+  catch(e){$('shareStatus').textContent=e.name==='AbortError'?'共有を取り消しました。':'文面をコピーして共有してください。'}
+};
+function makePng(){
+  const {right,clean,hints,code}=stats(), c=document.createElement('canvas');
+  c.width=1080;c.height=1184;
+  const g=c.getContext('2d'), css=getComputedStyle(document.documentElement);
+  const color=k=>css.getPropertyValue('--'+k).trim();
+  function text(v,x,y,size,weight=700,ink='ink'){
+    g.font=weight+' '+size+'px '+color('font-ui');g.fillStyle=color(ink);g.fillText(v,x,y,1080-x-72);
+  }
+  function panel(x,y,w,h,r){
+    g.fillStyle=color('cue-paper');g.beginPath();g.moveTo(x+r,y);
+    g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);
+    g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill();
+  }
+  g.fillStyle=color('paper');g.fillRect(0,0,c.width,c.height);
+  g.fillStyle=color('poster-head');g.fillRect(0,0,c.width,146);
+  text('ハロ曲、'+(current.m==='M'?'伏せ字セットリスト':'曲名アナグラム'),72,100,56,800,'on-accent');
+  text('正解 '+right+' / 5曲　ヒントなし '+clean+'曲',72,216,48);
+  current.qs.forEach((q,i)=>{
+    const y=254+i*114;
+    panel(72,y,936,100,20);
+    text(pad(i+1),94,y+78,60,800,'accent');text(q.mark,258,y+76,56,700,q.got?'ok':'error');
+    text(q.got?(q.h?'ヒント '+q.h+'字':'ヒントなし'):'パス'+(q.h?'（ヒント '+q.h+'字）':''),372,y+73,44,700);
+  });
+  text('ヒントは計'+hints+'字。何字でいける？',72,924,42);
+  text('再戦コード　'+code,72,1012,48,800);
+  text('ハロプロファンによる非公式・非商用の試作',72,1112,30,500,'muted');
+  return c.toDataURL('image/png');
+}
+$('save').onclick=()=>{
+  try{
+    const url=makePng(), a=$('download');$('poster').src=url;a.href=url;a.download='Hello-Setlist-'+stats().code+'.png';
+    $('preview').hidden=false;a.click();$('shareStatus').textContent='画像を表示しました。保存できない場合は長押しを。';
+  }catch(e){$('shareStatus').textContent='画像を作れませんでした。文面をコピーしてください。'}
+};
+$('bankInfo').textContent='収録した'+songs.length+'曲を判定します。伏せ字では、記号の位置と開いた文字が合う別の収録曲も正解です。';
+if(location.protocol==='file:')$('nextGacha').href='https://cimomu.github.io/H-P/';
+show(fresh('M'));
+$('startup').hidden=true;$('modeNav').hidden=false;$('codes').hidden=false;$('help').hidden=false;
+</script>
+</body>
+</html>
+
+
+
