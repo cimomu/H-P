@@ -182,7 +182,7 @@
         background: var(--surface2); color: var(--ink); border-radius: 999px; padding: 5px 6px 5px 12px;
         font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; min-height: 38px;
       }
-      .chip .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .chip .dot { width: 9px; height: 9px; outline: 1px solid rgba(32,31,38,.36); border-radius: 50%; flex: none; }
       .chip.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
       .chip .mini {
         border: none; background: var(--surface); color: var(--ink2); border-radius: 999px; cursor: pointer;
@@ -311,6 +311,7 @@
       .unit-songs { margin-top: 8px; font-size: .88rem; }
       .unit-songs .s { display: block; padding: 3px 0; }
       .poster-wrap { margin-top: 16px; text-align: center; }
+      .poster-wrap .poster-next { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 3px; }
       .poster-wrap img { max-width: 340px; width: 100%; border-radius: var(--radius); border: 2px solid var(--line); box-shadow: var(--shadow); }
       .share-guide {
         max-width: 560px; margin: 14px auto 0; text-align: left;
@@ -372,6 +373,15 @@
       .save-overlay-card img { width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--line); display: block; margin-top: 10px; -webkit-touch-callout: default; }
       .save-overlay-hint { font-weight: 800; font-size: 1.02rem; line-height: 1.6; margin: 10px 0 2px; color: var(--ink); }
       .save-overlay-hint b { color: var(--accent); }
+      /* 閉じる／共有は画像の長さにかかわらず表示。リセットダイアログには適用しない。 */
+      #shareModal .modal-card, #saveOverlay .modal-card {
+        display: flex; flex-direction: column; min-height: 0;
+        max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px);
+      }
+      #shareModal .modal-card > :not(.poster-share-preview),
+      #saveOverlay .modal-card > :not(.poster-share-preview) { flex: none; }
+      .poster-share-preview { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+      .poster-share-preview:focus-visible { outline-offset: -2px; }
       .toast {
         position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
         background: var(--ink); color: var(--bg); font-weight: 800; font-size: .9rem;
@@ -551,10 +561,11 @@
         </div>
         <div id="resultWrap"></div>
         <div class="poster-wrap">
-          <img id="posterImg" alt="完成した編成とセットリストのポスター画像" />
+          <img id="posterImg" alt="演奏順に曲名と出演者を記載したセットリスト画像" />
           <div class="btnrow" style="justify-content:center">
             <button class="btn gold" id="openShareBtn" type="button">結果をシェア</button>
           </div>
+          <a class="poster-next small" href="./setlist.html">次は曲名を当てる</a>
         </div>
         <hr class="divider" />
         <div class="history">
@@ -575,8 +586,10 @@
           <p class="modal-title" id="shareModalTitle" style="flex:1">結果をシェア</p>
           <button class="btn small ghost" id="shareCloseBtn" type="button" aria-label="シェアダイアログを閉じる">✕</button>
         </div>
-        <img id="sharePosterImg" alt="完成した編成とセットリストのポスター画像" style="width:100%; border-radius:10px; border:2px solid var(--line); margin:8px 0" />
-        <p class="small">共有シートでXを選ぶと、画像とハッシュタグが入った状態で投稿できます。画像だけ保存したいときは、シート内の「画像を保存」を選んでください。</p>
+        <div class="poster-share-preview" tabindex="0" role="region" aria-label="セットリスト画像のプレビュー">
+          <img id="sharePosterImg" alt="演奏順に曲名と出演者を記載したセットリスト画像" style="width:100%; border-radius:10px; border:2px solid var(--line); margin:8px 0" />
+          <p class="small">共有シートでXを選ぶと、画像とハッシュタグが入った状態で投稿できます。画像だけ保存したいときは、シート内の「画像を保存」を選んでください。</p>
+        </div>
         <div class="btnrow" style="justify-content:center">
           <button class="btn gold" id="shareBtn" type="button">共有する</button>
         </div>
@@ -588,9 +601,11 @@
           <p class="modal-title" id="saveOverlayTitle" style="flex:1; text-align:left">画像を保存</p>
           <button class="btn small ghost" id="saveOverlayCloseBtn" type="button" aria-label="保存案内を閉じる">✕</button>
         </div>
-        <p class="save-overlay-hint">画像を<b>長押し</b>すると保存できます</p>
-        <p class="small">下の画像を長押しして、メニューから「写真に追加」または「画像を保存」を選んでください。</p>
-        <img id="saveOverlayImg" alt="完成した編成とセットリストのポスター画像（長押しで保存）" />
+        <div class="poster-share-preview" tabindex="0" role="region" aria-label="長押しで保存できるセットリスト画像">
+          <p class="save-overlay-hint">画像を<b>長押し</b>すると保存できます</p>
+          <p class="small">下の画像を長押しして、メニューから「写真に追加」または「画像を保存」を選んでください。</p>
+          <img id="saveOverlayImg" alt="演奏順に曲名と出演者を記載したセットリスト画像（長押しで保存）" />
+        </div>
         <div class="btnrow" style="justify-content:center">
           <button class="btn" id="saveOverlayCloseBtn2" type="button">閉じる</button>
         </div>
@@ -614,20 +629,33 @@
        現役フラグは2026-11-30にハロー！プロジェクト公式情報（helloproject.com の所属アーティスト一覧・卒業発表）と全件照合済み
        2026-12-02追記：ハロプロ研修生からアンジュルム13期として加入した坂本葵花・吉田光里を現役で追加（総数163人・現役71人）
        2026-12-11追記：小田さくら卒業に伴い現役フラグを0に（総数163人・現役70人） */
+    /* 参照 2026-12-17： https://helloproject.com/_astro/_member_-index.css
+       --color-<各グループのslug>-primary。公式サイトでグループを識別するための色で、
+       個人のメンバーカラーや過去所属当時の色指定ではない。掲載のない所属は要確認の無彩色。 */
+    var UNLISTED_COLOR = "#696969";
     var FAMILY = {
-      mm:      { label: "モーニング娘。", color: "#e0342f" },
-      angerme: { label: "アンジュルム", color: "#f08300" },
-      juice:   { label: "Juice=Juice", color: "#78b928" },
-      tsubaki: { label: "つばきファクトリー", color: "#ec6a9c" },
-      berryz:  { label: "Berryz工房", color: "#d9a400" },
-      cute:    { label: "℃-ute", color: "#0097c7" },
-      country: { label: "カントリー・ガールズ", color: "#43aa8b" },
-      kobushi: { label: "こぶしファクトリー", color: "#9c6644" },
-      beyo:    { label: "BEYOOOOONDS", color: "#5b7fc4" },
-      ocha:    { label: "OCHA NORMA", color: "#00a99d" },
-      rosy:    { label: "ロージークロニクル", color: "#d6336c" },
-      solo:    { label: "ソロ", color: "#7d5ba6" }
+      mm:      { label: "モーニング娘。", color: "#d92c1b" },
+      angerme: { label: "アンジュルム", color: "#1d91cd" },
+      juice:   { label: "Juice=Juice", color: "#7263aa" },
+      tsubaki: { label: "つばきファクトリー", color: "#ef93bb" },
+      berryz:  { label: "Berryz工房", color: UNLISTED_COLOR },
+      cute:    { label: "℃-ute", color: UNLISTED_COLOR },
+      country: { label: "カントリー・ガールズ", color: UNLISTED_COLOR },
+      kobushi: { label: "こぶしファクトリー", color: UNLISTED_COLOR },
+      beyo:    { label: "BEYOOOOONDS", color: "#20a239" },
+      ocha:    { label: "OCHA NORMA", color: "#f1881a" },
+      rosy:    { label: "ロージークロニクル", color: "#f5d11f" },
+      solo:    { label: "ソロ", color: UNLISTED_COLOR }
     };
+    function groupColor(m) {
+      var family=FAMILY[m.fam];
+      // 抽選では同じ系統でも、スマイレージにアンジュルムの色を付けない。
+      return family && m.group === family.label ? family.color : UNLISTED_COLOR;
+    }
+    function badgeInk(m) {
+      var color=groupColor(m);
+      return (color===FAMILY.mm.color || color===FAMILY.juice.color || color===UNLISTED_COLOR) ? "#fff" : "#000";
+    }
     var MEMBERS = [
       ["中澤裕子","モーニング娘。","mm",1997,0],["安倍なつみ","モーニング娘。","mm",1997,0],
       ["飯田圭織","モーニング娘。","mm",1998,0],["矢口真里","モーニング娘。","mm",1998,0],
@@ -1758,10 +1786,10 @@
         card.innerHTML =
           '<div class="inner">' +
             '<div class="face back"><span class="spark s1">✦</span><span class="q">?</span><span class="lbl">HELLO! PROJECT</span><span class="spark s2">✦</span></div>' +
-            '<div class="face front"><div class="band" style="background:' + FAMILY[m.fam].color + '"></div>' +
+            '<div class="face front"><div class="band" style="background:' + groupColor(m) + '"></div>' +
               '<div class="body"><div class="name">' + m.name + '</div>' +
               '<div class="grp">' + m.group + "／" + m.year + "年デビュー</div>" +
-              '<div class="meta"><span class="badge grp" style="background:' + FAMILY[m.fam].color + '">' + m.group + '</span>' +
+              '<div class="meta"><span class="badge grp" style="background:' + groupColor(m) + ';color:' + badgeInk(m) + '">' + m.group + '</span>' +
               (m.active ? '<span class="badge act">現役</span>' : '<span class="badge og">OG</span>') +
               '<span class="badge">' + eraOf(m.year) + '</span></div>' +
             '</div></div>' +
@@ -1850,7 +1878,7 @@
       main.type = "button";
       main.className = "chip-main";
       var selOrder = selectedIds().indexOf(m.id);
-      main.innerHTML = (selOrder !== -1 ? '<span class="sel-num">' + (selOrder + 1) + '</span>' : '') + '<span class="dot" style="background:' + FAMILY[m.fam].color + '"></span>' + esc(m.name);
+      main.innerHTML = (selOrder !== -1 ? '<span class="sel-num">' + (selOrder + 1) + '</span>' : '') + '<span class="dot" style="background:' + groupColor(m) + '"></span>' + esc(m.name);
       main.setAttribute("aria-label", m.name + (selOrder !== -1 ? "（選択中）" : "を選択"));
       main.setAttribute("aria-pressed", selOrder !== -1 ? "true" : "false");
       if (opts.static) { main.disabled = true; main.style.cursor = "default"; }
@@ -2333,8 +2361,9 @@ currentResultLink()
    if (posterObjectUrl) { try { URL.revokeObjectURL(posterObjectUrl); } catch (e) {} posterObjectUrl = null; }
    if (!posterCanvas || !posterCanvas.toBlob) return;
    try {
-     posterCanvas.toBlob(function (blob) {
-       if (!blob) return;
+     var currentCanvas = posterCanvas;
+     currentCanvas.toBlob(function (blob) {
+       if (!blob || currentCanvas !== posterCanvas) return; // 並べ替え前の遅延結果で上書きしない
        posterBlob = blob;
        try { posterFile = new File([blob], "haropro-unit-gacha.png", { type: "image/png" }); } catch (e) { posterFile = null; }
        applyPosterBlobUrl();
@@ -2342,7 +2371,7 @@ currentResultLink()
    } catch (e) {}
  }
     function memberChipsHtml(ids) {
-return ids.map(function (id) { var m = memberById(id); return '<span class="chip static"><span class="dot" style="background:' + FAMILY[m.fam].color + '"></span>' + m.name + ' <span class="small">(' + m.group + ')</span></span>';}).join("");
+return ids.map(function (id) { var m = memberById(id); return '<span class="chip static"><span class="dot" style="background:' + groupColor(m) + '"></span>' + m.name + ' <span class="small">(' + m.group + ')</span></span>';}).join("");
 }
 function renderResult(recordHistory) {
 var wrap = $("resultWrap"); wrap.innerHTML = "";
@@ -2423,157 +2452,149 @@ list.appendChild(d);
 }
 
  /* ---------- poster (canvas) ---------- */
-    function roundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-    function wrapText(ctx, text, x, y, maxW, lh) {
-      var chars = text.split(""), line = "", yy = y;
-      for (var i = 0; i < chars.length; i++) {
-        var test = line + chars[i];
-        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = chars[i]; yy += lh; }
-        else line = test;
-      }
-      if (line) ctx.fillText(line, x, yy);
-      return yy + lh;
-    }
+    /* 曲番が唯一の並び順。全体曲を含め、曲名・ユニット・出演者をひとつの段にする。 */
     function drawPoster() {
-      var W = 1080;
-      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var ink = dark ? "#f7ecf2" : "#2b1220";
-      var sub = dark ? "#c4a9b8" : "#6d5561";
-      var cardBg = dark ? "#2e212b" : "#fdf3f8";
-      var F_TITLE = "800 28px 'M PLUS Rounded 1c', sans-serif";
-      var F_NAME = "700 29px 'M PLUS Rounded 1c', sans-serif";
-      var F_SONG = "500 27px 'M PLUS Rounded 1c', sans-serif";
-      var F_LIST = "700 27px 'M PLUS Rounded 1c', sans-serif";
+      var W = 1080, left = 48, right = W-left, labelX = left+82, bodyX = 222, bodyW = right-30-bodyX;
+      var rowGap=14, inset=22;
+      var palette = { page:"#FFFFFF", card:"#FDF3F8", ink:"#201F26", sub:"#5F5963", title:"#B80C61", header:"#C30865" };
+      var font = 'px "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif';
+      function face(px, weight) { return (weight || 700) + " " + px + font; }
       var mc = document.createElement("canvas").getContext("2d");
-      function tokenizeForWrap(text) {
-        var s = String(text), toks = [], i = 0;
-        while (i < s.length) {
-          var m = s.slice(i).match(/^[A-Za-z0-9]+(?:[=\u0027\u2019.\-][A-Za-z0-9]+)*/);
-          if (m) { toks.push(m[0]); i += m[0].length; }
-          else { toks.push(s[i]); i++; }
+      function width(text, f) { mc.font = f; return mc.measureText(text).width; }
+      var fSong = face(44,800), fName = face(36), fUnit = face(36), fLegend = face(28);
+      var segmenter = typeof Intl !== "undefined" && Intl.Segmenter ?
+        new Intl.Segmenter("ja", {granularity:"word"}) : null;
+      function lines(text, f, space) {
+        if (width(text, f) <= space) return [text];
+        var toks = segmenter ? Array.from(segmenter.segment(text), function (t) { return t.segment; })
+          : text.match(/[a-zA-Z0-9]+(?:[-'=’\.][a-zA-Z0-9]+)*|./gu);
+        var pieces = [];
+        toks.forEach(function (token) {
+          if (width(token, f) > space) pieces.push.apply(pieces, Array.from(token));
+          else pieces.push(token);
+        });
+        // 熟語・英単語と句読点を分けず、最後の1字だけが次の行に残らないようにする。
+        var dp = [], n = pieces.length;
+        dp[n] = {cost:0, rows:[]};
+        for (var i=n-1; i>=0; i--) {
+          var best = Infinity, candidate = "";
+          for (var j=i; j<n; j++) {
+            candidate += pieces[j];
+            var value = candidate.trim(), w = width(value,f);
+            if (w > space && j > i) break;
+            var cost = dp[j+1].cost + space*space + Math.pow(space-w,2);
+            if (/^[、。，．,.!?！？ーっッぁぃぅぇぉゃゅょァィゥェォャュョ」』）】…・:：)]/u.test(value) ||
+                /[「『（【(]$/u.test(value)) cost += space*space*2;
+            if (cost < best) {
+              best = cost;
+              dp[i] = {cost:cost,rows:value ? [value].concat(dp[j+1].rows) : dp[j+1].rows};
+            }
+          }
         }
-        var merged = [];
-        for (var k = 0; k < toks.length; k++) {
-          if ((toks[k] === "\u0027" || toks[k] === "\u2019") && k + 1 < toks.length) { toks[k + 1] = toks[k] + toks[k + 1]; continue; }
-          merged.push(toks[k]);
-        }
-        return merged;
+        return dp[0].rows;
       }
-      function linesOf(text, font, maxW) {
-        mc.font = font;
-        /* Fix5: wrap only at token boundaries; English words (BEYOOOOONDS, Juice=Juice, '14 etc.) are single tokens and never split */
-        var toks = tokenizeForWrap(text), out = [], line = "";
-        for (var i = 0; i < toks.length; i++) {
-          var tok = toks[i], cand = line + tok;
-          if (mc.measureText(cand).width > maxW && line) { out.push(line); line = tok; }
-          else line = cand;
+      // 一つの氏名は改行しない。複数行にわたっても人数の偏りを抑える。
+      function pack(items, max, gap) {
+        var rows = [], row = [], total = 0;
+        items.forEach(function (item) {
+          if (row.length && total + gap + item.w > max) {
+            rows.push(row); row=[]; total=0;
+          }
+          total += (row.length ? gap : 0) + item.w;
+          row.push(item);
+        });
+        if (row.length) rows.push(row);
+        for (var i=rows.length-1; i>0; i--) {
+          var a=rows[i-1], b=rows[i];
+          while (a.length > b.length + 1 && a[a.length-1].w + b.reduce(function (w,it) { return w+gap+it.w; },0) <= max)
+            b.unshift(a.pop());
         }
-        if (line) out.push(line);
-        return out.length ? out : [""];
+        return rows;
       }
-      function fillFitted(ctx2, txt, fx, fy, font, maxW) {
-        ctx2.font = font;
-        var wdt = ctx2.measureText(txt).width;
-        if (wdt > maxW) {
-          var mm = font.match(/(\d+)px/);
-          var sz = mm ? parseInt(mm[1], 10) : 28;
-          var ns = Math.max(15, Math.floor(sz * maxW / wdt));
-          ctx2.font = font.replace(/\d+px/, ns + "px");
-        }
-        ctx2.fillText(txt, fx, fy);
-        ctx2.font = font;
+      function artist(text,color,f) { return { text:text, color:color, w:29+width(text,f) }; }
+      var used = Object.create(null);
+      var blocks = orderedIndices().map(function (sidx,pos) {
+        var slot = state.songs[sidx], song = SONGS[slot.idx];
+        var u = slot.unit === "all" ? null : state.units[slot.unit];
+        var ids = u ? u.members : allMemberIds();
+        var members = ids.map(function (id) {
+          var m=memberById(id), col=groupColor(m);
+          used[col]=true;
+          return artist(m.name,col,fName);
+        });
+        var kind = u ? u.kind : "全体曲";
+        var title = u && u.name.trim() ? u.name.trim() : "";
+        var titles = lines(song.t,fSong,bodyW);
+        var unitLines = title ? lines(title,fUnit,bodyW) : [];
+        var rows = pack(members,bodyW,24);
+        return { no:("0"+(pos+1)).slice(-2),
+          song:titles, kind:kind, unit:unitLines, names:rows,
+          h:2*inset+titles.length*58+12+unitLines.length*48+rows.length*50 };
+      });
+      var legend = [];
+      Object.keys(FAMILY).forEach(function (key) {
+        var family=FAMILY[key];
+        if (family.color !== UNLISTED_COLOR && used[family.color])
+          legend.push(artist(family.label,family.color,fLegend));
+      });
+      if (used[UNLISTED_COLOR]) legend.push(artist("その他",UNLISTED_COLOR,fLegend));
+      var keyRows = pack(legend,bodyW,26);
+      var headerH=145, listTop=headerH+20;
+      var H=listTop+blocks.reduce(function (h,b) {return h+b.h;},0)+Math.max(0,blocks.length-1)*rowGap+34+keyRows.length*42+78;
+      var c=document.createElement("canvas"); c.width=W; c.height=H;
+      var x=c.getContext("2d");
+      x.fillStyle=palette.page; x.fillRect(0,0,W,H);
+      x.textBaseline="middle";
+      function print(value,px,py,f,col,limit,align) {
+        x.font=f; x.textAlign=align||"left"; x.fillStyle=col;
+        x.fillText(value,px,py,limit);
       }
-      var innerW = W - 152;
-      var blocks = [];
-      var as = allSong();
-      if (as) {
-        var s0 = SONGS[as.idx];
-        blocks.push({
-          kind: "全体曲",
-          title: "♪「" + s0.t + "」（" + s0.y + "年）",
-          names: allMemberIds().map(function (id) { var m = memberById(id); return m.name; }).join("／"),
-          song: "全員11人で歌う全体曲"
+      function panel(y,h) {
+        var r=20;
+        x.beginPath();
+        x.moveTo(left+r,y);
+        x.arcTo(right,y,right,y+h,r);
+        x.arcTo(right,y+h,left,y+h,r);
+        x.arcTo(left,y+h,left,y,r);
+        x.arcTo(left,y,right,y,r);
+        x.closePath();
+        x.fillStyle=palette.card; x.fill();
+      }
+      function drawRow(items,start,cy,f,gap) {
+        items.forEach(function (it) {
+          x.beginPath(); x.arc(start+9,cy,9,0,Math.PI*2);
+          x.fillStyle=it.color; x.fill(); x.strokeStyle="rgba(32,31,38,0.36)"; x.lineWidth=2; x.stroke();
+          print(it.text,start+29,cy,f,palette.ink,it.w-29);
+          start+=it.w+gap;
         });
       }
-      state.units.forEach(function (u, ui) {
-        var my = songsForUnit(ui);
-        blocks.push({
-          kind: u.kind,
-          title: u.name.trim() ? u.name.trim() : u.kind + "ユニット",
-          names: u.members.map(function (id) { var m = memberById(id); return m.name; }).join("／"),
-          song: my.length ? "♪「" + SONGS[my[0].idx].t + "」（" + SONGS[my[0].idx].y + "年）" : "担当曲なし"
-        });
+      var now=new Date(), d=state.dailyDate ? state.dailyDate.split("-") : [now.getFullYear(),now.getMonth()+1,now.getDate()];
+      var date=+d[0]+"/"+(+d[1])+"/"+(+d[2]);
+      x.fillStyle=palette.header; x.fillRect(0,0,W,headerH);
+      print("ハロプロ ユニットガチャ",left,55,face(48,800),palette.page,740);
+      print(date,right,55,face(30),palette.page,240,"right");
+      print(state.dailyDate ? "今日のガチャ（"+dailyPoolLabel(state.dailyPool)+"）のセットリスト" : "私のセットリスト",left,111,face(30),palette.page,right-left);
+      var top=listTop;
+      blocks.forEach(function (b,i) {
+        panel(top,b.h);
+        var y=top+inset;
+        print(b.no,labelX,y+29,face(64,800),palette.title,126,"center");
+        b.song.forEach(function (s) { print(s,bodyX,y+29,fSong,palette.title,bodyW); y+=58; });
+        y+=12;
+        print(b.kind,labelX,y+25,fUnit,palette.sub,132,"center");
+        b.unit.forEach(function (s) { print(s,bodyX,y+24,fUnit,palette.sub,bodyW); y+=48; });
+        b.names.forEach(function (row) { drawRow(row,bodyX,y+25,fName,24); y+=50; });
+        top+=b.h+(i<blocks.length-1 ? rowGap : 0);
       });
-      blocks.forEach(function (b) {
-        b.titleLines = linesOf(b.kind + "　" + b.title, F_TITLE, innerW);
-        b.nameLines = linesOf(b.names, F_NAME, innerW);
-        b.songLines = linesOf(b.song, F_SONG, innerW);
-        b.h = 46 + (b.titleLines.length - 1) * 38 + 48 + (b.nameLines.length - 1) * 40 + 44 + (b.songLines.length - 1) * 37 + 28;
-      });
-      var listLines = [];
-      orderedIndices().forEach(function (sidx, pos) {
-        var ss = state.songs[sidx];
-        var s = SONGS[ss.idx];
-        var who = ss.unit === "all" ? "全員（全体曲）" : unitLabel(ss.unit);
-        var txt = (pos + 1) + ".「" + s.t + "」 → " + who;
-        linesOf(txt, F_LIST, W - 112).forEach(function (l) { listLines.push(l); });
-      });
-      var headerH = 168;
-      var blocksH = 0;
-      blocks.forEach(function (b) { blocksH += b.h + 12; });
-      var H = headerH + 34 + blocksH + 30 + 52 + listLines.length * 40 + 92;
-      var c = document.createElement("canvas"); c.width = W; c.height = H;
-      var x = c.getContext("2d");
-      x.fillStyle = dark ? "#241a22" : "#ffffff"; x.fillRect(0, 0, W, H);
-      x.fillStyle = "#e6007e"; x.fillRect(0, 0, W, headerH);
-      x.fillStyle = "#ffffff";
-      x.font = "800 46px 'M PLUS Rounded 1c', sans-serif";
-      x.fillText("ハロプロ ユニットガチャ", 56, 76);
-      x.font = "700 30px 'M PLUS Rounded 1c', sans-serif";
-      x.fillText(state.dailyDate ? "今日のガチャ（" + dailyPoolLabel(state.dailyPool) + "） ― 私のドリーム編成＆セットリスト" : "私のドリーム編成＆セットリスト", 56, 128);
-      var yy = headerH + 34;
-      blocks.forEach(function (b) {
-        x.fillStyle = cardBg;
-        roundRect(x, 48, yy, W - 96, b.h, 18); x.fill();
-        var cur = yy + 46;
-        x.font = F_TITLE; x.fillStyle = "#e6007e";
-        b.titleLines.forEach(function (l, li) { if (li) cur += 38; fillFitted(x, l, 76, cur, F_TITLE, innerW); });
-        cur += 48;
-        x.font = F_NAME; x.fillStyle = ink;
-        b.nameLines.forEach(function (l, li) { if (li) cur += 40; fillFitted(x, l, 76, cur, F_NAME, innerW); });
-        cur += 44;
-        x.font = F_SONG; x.fillStyle = sub;
-        b.songLines.forEach(function (l, li) { if (li) cur += 37; fillFitted(x, l, 76, cur, F_SONG, innerW); });
-        yy += b.h + 12;
-      });
-      yy += 18;
-      x.fillStyle = "#e6007e";
-      x.font = "800 30px 'M PLUS Rounded 1c', sans-serif";
-      x.fillText("セットリスト（全5曲）", 56, yy + 30);
-      yy += 52;
-      x.fillStyle = ink;
-      x.font = F_LIST;
-      listLines.forEach(function (l) { yy += 40; fillFitted(x, l, 56, yy - 10, F_LIST, W - 112); });
-      x.fillStyle = sub;
-      x.font = "700 24px 'M PLUS Rounded 1c', sans-serif";
-      if (state.dailyDate) {
-        var dp = state.dailyDate.split("-");
-        x.fillText("今日のガチャ（" + dailyPoolLabel(state.dailyPool) + "）　" + (+dp[0]) + "/" + (+dp[1]) + "/" + (+dp[2]) + "　#ハロプロユニットガチャ #ハロプロ", 56, H - 38);
-      } else {
-        var now = new Date();
-        x.fillText(now.getFullYear() + "/" + (now.getMonth() + 1) + "/" + now.getDate() + "　#ハロプロユニットガチャ #ハロプロ", 56, H - 38);
-      }
-      posterCanvas = c;
+      top+=34;
+      print("所属",left+30,top+21,fLegend,palette.sub,140);
+      keyRows.forEach(function (row) { drawRow(row,bodyX,top+21,fLegend,26); top+=42; });
+      print("#ハロプロユニットガチャ #ハロプロ",left,H-40,face(28),palette.sub,690);
+      print("非公式・ファン制作",right,H-40,face(28,500),palette.sub,280,"right");
+      posterCanvas=c;
       cachePosterFile();
     }
+
 
     /* ================= 結果リンク コーデック =================
        完成した結果を URL セーフな短い文字列に相互変換する。
@@ -2927,8 +2948,10 @@ list.appendChild(d);
       if (posterObjectUrl) { img.src = posterObjectUrl; }
       else if (posterBlob) { applyPosterBlobUrl(); if (posterObjectUrl) img.src = posterObjectUrl; }
       else if (posterCanvas) {
-        posterCanvas.toBlob(function (blob) {
-          if (!blob) { img.src = posterCanvas.toDataURL("image/png"); return; }
+        var currentCanvas = posterCanvas;
+        currentCanvas.toBlob(function (blob) {
+          if (currentCanvas !== posterCanvas) return;
+          if (!blob) { img.src = currentCanvas.toDataURL("image/png"); return; }
           posterBlob = blob;
           try { posterFile = new File([blob], "haropro-unit-gacha.png", { type: "image/png" }); } catch (e) {}
           applyPosterBlobUrl();
